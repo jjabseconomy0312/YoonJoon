@@ -14,6 +14,7 @@
     --text:#16181f; --text2:#3d4354; --muted:#7a8296;
     --accent:#3d5afe; --accent-soft:#e7ebff; --accent-ink:#2b41c9;
     --exam:#e0443f; --school:#7b48d8; --vac:#0f9d8a; --holiday:#d98700; --personal:#6b7280;
+    --academy:#0e9bd6;
     --up:#e0443f; --down:#2f6fed;
     --shadow:0 1px 2px rgba(18,24,40,.05), 0 10px 30px rgba(18,24,40,.07);
     --shadow-sm:0 1px 2px rgba(18,24,40,.06);
@@ -29,6 +30,7 @@
       --text:#e9ecf4; --text2:#c3c9d8; --muted:#8d95a8;
       --accent:#8b9cff; --accent-soft:#252c4a; --accent-ink:#b6c2ff;
       --exam:#ff736e; --school:#b193ff; --vac:#3dd6bf; --holiday:#f5b83d; --personal:#9aa3b6;
+      --academy:#5cc8f5;
       --up:#ff736e; --down:#74a9ff;
       --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45);
       --shadow-sm:0 1px 2px rgba(0,0,0,.4);
@@ -180,12 +182,52 @@
   .dot.c-vac{background:var(--vac)}
   .dot.c-holiday{background:var(--holiday)}
   .dot.c-personal{background:var(--personal)}
+  .dot.c-academy{background:var(--academy)}
   .dots .more{font-size:8px; font-weight:700; color:var(--muted); margin-left:1px}
 
   .legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line)}
   .legend span{display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--muted); font-weight:600}
   .legend i{width:7px; height:7px; border-radius:50%; display:block}
   .legend .band{width:12px; height:7px; border-radius:3px; background:rgba(15,157,138,.28)}
+
+  /* ---------- 서윤 학원 시간표 ---------- */
+  .aca-card{margin-bottom:12px; padding:13px 14px 14px}
+  .aca-sum{display:flex; flex-wrap:wrap; gap:6px; margin:-2px 0 10px}
+  .aca-chip{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:11.5px; font-weight:700; color:var(--text2);
+    background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:4px 9px;
+    font-variant-numeric:tabular-nums;
+  }
+  .aca-chip b{font-weight:800; color:var(--c, var(--academy))}
+  .aca-week{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px}
+  .aca-tile{
+    display:flex; flex-direction:column; align-items:center; gap:1px; text-align:center;
+    background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:7px 2px 8px;
+    min-width:0;
+  }
+  .aca-tile .d{display:flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:var(--muted)}
+  .aca-tile .d .now{font-style:normal; font-size:9px; font-weight:800; color:#fff; background:var(--academy); border-radius:5px; padding:0 3px; line-height:1.45}
+  .aca-tile .s{font-size:12.5px; font-weight:800; color:var(--c, var(--academy)); letter-spacing:-.2px}
+  .aca-tile .t{font-size:10.5px; font-weight:800; color:var(--text2); line-height:1.25; font-variant-numeric:tabular-nums}
+  .aca-tile .t em{font-style:normal; font-weight:600; color:var(--muted)}
+  .aca-tile.on{border-color:var(--academy); background:rgba(14,155,214,.09); box-shadow:inset 0 0 0 1px var(--academy)}
+  .aca-tile.off{opacity:.55}
+  .aca-tile.off .s{color:var(--muted)}
+  @media (prefers-color-scheme: dark){ .aca-tile.on{background:rgba(92,200,245,.13)} }
+  @media (min-width:760px){
+    .aca-sum, .aca-week{max-width:860px}
+  }
+  @media (min-width:900px){
+    .aca-card{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 20px}
+    .aca-card .card-h{grid-column:1; grid-row:1; flex-direction:column; align-items:flex-start; gap:2px; margin:0}
+    .aca-card .card-h .sub{font-size:11.5px}
+    .aca-sum{grid-column:1; grid-row:2; flex-direction:column; align-items:flex-start; margin:9px 0 0}
+    .aca-week{grid-column:2; grid-row:1 / span 2; max-width:none}
+  }
+  .tagaca{font-size:9.5px; font-weight:800; color:var(--academy); background:rgba(14,155,214,.12); padding:1.5px 5px; border-radius:5px}
+  @media (prefers-color-scheme: dark){ .tagaca{background:rgba(92,200,245,.16)} }
+  .evitem.aca{border-left:3px solid var(--academy)}
 
   /* ---------- day panel ---------- */
   .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px}
@@ -501,6 +543,14 @@
 
   <!-- ============ TAB 1 : 달력 ============ -->
   <section class="pane on" id="pane-cal">
+    <div class="card aca-card">
+      <div class="card-h">
+        <h2>🏫 서윤 학원 시간표</h2>
+        <span class="sub">월~금 · 매주 반복</span>
+      </div>
+      <div class="aca-sum" id="acaSum"></div>
+      <div class="aca-week" id="acaWeek"></div>
+    </div>
     <div class="cal-layout">
       <div>
         <div class="card cal-card">
@@ -523,6 +573,7 @@
             <span><i class="dot c-vac"></i>방학</span>
             <span><i class="dot c-holiday"></i>공휴일</span>
             <span><i class="dot c-personal"></i>개인</span>
+            <span><i class="dot c-academy"></i>학원</span>
             <span><i class="band"></i>두 아이 방학 겹침</span>
           </div>
         </div>
@@ -693,8 +744,8 @@
 
   /* ================= 데이터 ================= */
   const KIDS = { sy: { name: "서윤", full: "서윤(태랑중2)" }, sj: { name: "서준", full: "서준(태랑초6)" }, all: { name: "공통" } };
-  const CATS = { exam: { label: "시험" }, school: { label: "학교" }, vac: { label: "방학" }, holiday: { label: "공휴일" }, personal: { label: "개인" } };
-  const CAT_ORDER = { exam: 0, school: 1, vac: 2, holiday: 3, personal: 4 };
+  const CATS = { exam: { label: "시험" }, school: { label: "학교" }, vac: { label: "방학" }, holiday: { label: "공휴일" }, personal: { label: "개인" }, academy: { label: "학원" } };
+  const CAT_ORDER = { exam: 0, school: 1, vac: 2, holiday: 3, personal: 4, academy: 5 };
 
   // NEIS 기준 기본 학사일정 — localStorage에 절대 쓰지 않는다(초기 진입 시 덮어쓰기 방지)
   const BASE_EVENTS = [
@@ -727,6 +778,19 @@
 
   const MONTHS = ["2026-12", "2027-01", "2027-02"];
 
+  // 서윤 주간 학원 시간표 — 매주 반복. 시간이 바뀌면 이 배열만 고치면 됩니다.
+  const ACADEMY = {
+    kid: "sy",
+    items: [
+      { dow: 1, subject: "영어", from: "19:00", to: "22:00" },
+      { dow: 2, subject: "수학", from: "20:00", to: "22:00" },
+      { dow: 3, subject: "수학", from: "20:00", to: "22:00" },
+      { dow: 4, subject: "영어", from: "19:00", to: "22:00" },
+      { dow: 5, subject: "수학", from: "20:00", to: "22:00" }
+    ]
+  };
+  const ACA_COLOR = { "영어": "var(--accent)", "수학": "var(--school)" };
+
   // 기말고사 범위·기출 데이터 — downloads/seoyoon-finals-2026-2 의 문항과 같습니다.
   /*EXAM_DATA_START*/
   const EXAM_DATA = [{"id":"ko","name":"국어","weight":"30%","method":"선택형 100%(100점)","scope":"1(2) 문학 속의 삶 · 2(1) 글과 자료 평가하며 읽기 · 2(2) 복합양식 자료를 활용하여 글 쓰기 · 4(1) 점검하고 조정하며 읽기 · 4(2) 현실을 재현하는 매체 자료","caution":"1(2) 문학 속의 삶은 국어B(김봉규 선생님) 9월 진도라 중간고사 범위였을 수 있습니다. 기말 평가계획에는 3(2)·4(1)·4(2)·2(1)·2(2)가 잡혀 있으니, 문학 감상 문항은 참고용으로 푸세요.","colors":"#3d5afe","checklist":[{"id":"ko-1","text":"1(2) 문학 속의 삶 — 작품에 반영된 사회·문화적 상황 파악"},{"id":"ko-2","text":"2(1) 글과 자료 평가하며 읽기 — 타당성·신뢰성 평가"},{"id":"ko-3","text":"2(1) 표현 방법의 적절성 — 그래프·통계의 왜곡 찾기"},{"id":"ko-4","text":"2(2) 복합양식 자료를 활용하여 글 쓰기 — 자료 선별과 출처 표시"},{"id":"ko-5","text":"4(1) 점검하고 조정하며 읽기 — 읽기 과정 점검 질문 만들기"},{"id":"ko-6","text":"4(1) 독서 상황·수준에 맞는 글 선정하기"},{"id":"ko-7","text":"4(2) 현실을 재현하는 매체 자료 — 광고의 선택과 배제"},{"id":"ko-8","text":"3(2) 갈등을 조정하는 대화 — 감정·바람을 진솔하게 표현하기"}],"questions":[{"id":"ko-01","unit":"1(2) 문학 속의 삶","level":"기본","type":"mc","stem":"다음 글을 읽고 물음에 답하시오.\n\n아버지는 새벽 네 시에 일어나 도시락을 쌌다. 굴뚝에서 뿜어 나온 연기가 골짜기를 덮으면, 골목 어귀에 모인 아낙들이 그 연기를 한참 올려다보았다. “오늘도 무사해야 할 텐데.” 탄광촌의 아침은 그렇게 시작되었다. 아이들은 연기가 걷히는 시간을 세며 학교에 갔다. 마을 사람들은 서로의 집 형편을 몰라도, 굴뚝의 연기만은 함께 보았다.\n\n이 작품에 반영된 사회·문화적 상황으로 가장 적절한 것은?","table":null,"choices":["전쟁으로 가족이 흩어지고 이산의 아픔을 겪는 모습이 나타난다.","산업화 과정에서 형성된 탄광촌 사람들의 삶과 공동체적 연대가 나타난다.","외국인 노동자가 늘어나며 다문화 가정이 생겨나는 모습이 나타난다.","정보화 사회로 접어들며 새로운 매체가 일상에 자리 잡는 모습이 나타난다.","농촌을 떠나 도시에서 새로운 직업을 구하는 청년의 좌절이 나타난다."],"answer":2,"answerText":"","explain":"굴뚝의 연기, 탄광촌, 새벽에 도시락을 싸는 아버지, 연기를 함께 올려다보는 이웃의 모습에서 산업화 시기 탄광촌 공동체의 삶과 연대가 드러난다. 전쟁·이산, 다문화, 정보화, 도시 이주는 이 글의 배경과 맞지 않는다."},{"id":"ko-02","unit":"1(2) 문학 속의 삶","level":"보통","type":"mc","stem":"위 글에서 사회·문화적 상황이 인물의 삶에 영향을 준 방식으로 가장 적절한 것은?","table":null,"choices":["공동체가 겪는 불안이 인물의 일상과 정서에 스며들어 있다.","인물의 갈등이 오로지 개인의 성격 차이에서 비롯된다.","인물이 시대 상황과 무관하게 개인의 행복만을 추구한다.","사회적 상황이 배경으로만 제시되고 인물과 상호 작용하지 않는다.","시대적 배경이 구체적으로 드러나지 않아 사회·문화적 상황을 알 수 없다."],"answer":1,"answerText":"","explain":"‘오늘도 무사해야 할 텐데’라는 이웃의 말과 연기를 함께 바라보는 장면은, 위험한 노동을 하는 공동체의 불안이 인물들의 일상과 정서에 자연스럽게 배어 있음을 보여 준다. 배경은 인물의 삶과 분리된 장식이 아니라 정서를 만들어 내는 힘으로 작용한다."},{"id":"ko-03","unit":"2(1) 글과 자료 평가하며 읽기","level":"보통","type":"mc","stem":"다음 자료를 평가한 내용으로 가장 적절한 것은?\n\n<자료> ○○시는 ‘관내 중학생 500명’을 대상으로 하루 독서 시간을 조사하였다. 조사는 2026년 9월 한 달 동안 온라인 설문으로 실시되었고, 결과는 시 교육청 누리집에 공개되었다. 응답자 가운데 62%가 ‘하루 30분 미만’이라고 답했다.","table":null,"choices":["자료의 신뢰성을 판단하려면 조사 대상과 시기, 방법을 먼저 확인해야 한다.","교육청이 공개한 자료이므로 조사 방법을 따질 필요가 없다.","응답자 수가 많을수록 신뢰도가 낮아지므로 500명은 부적절하다.","퍼센트로 제시된 자료는 신뢰할 수 없으므로 수치를 쓰지 않아야 한다.","조사 결과가 공개되었으므로 표본이 대표성을 갖는지는 문제되지 않는다."],"answer":1,"answerText":"","explain":"자료의 신뢰성은 누가(조사 대상), 언제·어떻게(시기·방법), 얼마나 대표성 있게 조사했는지를 확인해 판단한다. 공개 여부나 기관의 이름만으로 신뢰성이 보장되지 않는다."},{"id":"ko-04","unit":"2(1) 표현 방법의 적절성","level":"심화","type":"mc","stem":"다음 광고 자료를 평가한 내용으로 적절하지 않은 것은?\n\n<자료> “우리 학원 수강생의 95%가 성적이 올랐습니다!” 광고의 그래프는 세로축을 90점부터 시작해 92점에서 95점으로의 변화를 가파른 상승처럼 보이게 하였다. 조사 대상은 ‘수강생 가운데 설문에 응답한 40명’이었다.","table":null,"choices":["세로축을 90점부터 시작해 작은 변화가 크게 보이도록 과장하였다.","설문에 응답한 학생만을 대상으로 삼아 전체 수강생의 결과로 일반화하기 어렵다.","‘성적이 올랐다’의 판단 기준(어떤 시험, 몇 점 상승)이 제시되어 있지 않다.","수강생 수와 응답자 수를 함께 밝혀 독자가 스스로 판단하게 해야 한다.","수치가 정확히 제시되었으므로 광고의 표현 방식은 문제가 없다."],"answer":5,"answerText":"","explain":"수치가 정확해도 축을 임의로 잘라 과장하거나, 응답자만 골라 전체로 일반화하면 독자를 오도한다. 따라서 ⑤가 적절하지 않은 평가이다."},{"id":"ko-05","unit":"2(1) 글과 자료 평가하며 읽기","level":"보통","type":"mc","stem":"다음 글의 주장과 근거를 평가한 내용으로 가장 적절한 것은?\n\n“우리 학교에도 교내 자전거 대여소를 만들어야 한다. 서울시가 운영하는 공공 자전거의 이용 건수가 지난해보다 20% 늘었기 때문이다.”","table":null,"choices":["근거가 주장과 전혀 관련이 없으므로 주장은 성립하지 않는다.","다른 지역의 사례가 우리 학교에도 해당하는지 뒷받침할 근거가 더 필요하다.","수치가 제시되었으므로 근거의 타당성을 더 따질 필요가 없다.","주장이 분명하지 않으므로 근거를 먼저 바꾸어야 한다.","이용 건수가 늘었다는 사실만으로 우리 학교 학생의 요구가 증명된다."],"answer":2,"answerText":"","explain":"서울시 공공 자전거 이용 증가는 관련 있는 근거이긴 하지만, 우리 학교의 통학 거리·학생 수요·주차 공간 같은 조건이 다르므로 그대로 적용할 수 있는지 확인하는 근거가 더 필요하다."},{"id":"ko-06","unit":"2(2) 복합양식 자료를 활용하여 글 쓰기","level":"보통","type":"mc","stem":"‘학교 급식 잔반 줄이기’를 주장하는 글을 쓰려고 한다. 복합양식 자료를 활용하는 방법으로 적절하지 않은 것은?","table":null,"choices":["통계 자료를 쓸 때에는 조사 기관과 조사 시기를 함께 밝힌다.","사진이나 그림은 주장과 관련 있는 것만 골라 배치한다.","자료의 내용을 그대로 옮겨 오고 출처는 생략한다.","그래프의 수치와 글의 내용이 어긋나지 않게 한다.","자료가 뜻하는 바를 독자가 알 수 있도록 짧은 설명을 덧붙인다."],"answer":3,"answerText":"","explain":"복합양식 자료를 활용할 때에는 출처를 밝혀 신뢰성을 확보해야 한다. 자료를 그대로 옮기고 출처를 생략하면 표절이 되고, 독자가 자료의 근거를 확인할 수도 없다."},{"id":"ko-07","unit":"2(2) 복합양식 자료를 활용하여 글 쓰기","level":"심화","type":"short","stem":"다음 조건에 맞게 2~3문장으로 쓰시오.\n\n<조건> ① 다음 통계 자료를 1개 이상 활용할 것 ② 자료의 출처를 밝힐 것 ③ 급식 잔반을 줄이자는 주장을 담을 것\n\n<자료> 교육부 조사(2025)에 따르면, 우리나라 학교 급식의 1인당 하루 평균 잔반량은 100g이었다.","table":null,"choices":[],"answer":0,"answerText":"예시 답안: 교육부 조사(2025)에 따르면 우리나라 학교 급식의 1인당 하루 평균 잔반량은 100g이다. 이는 학생 한 명이 하루에 밥 한 공기 가까운 양을 버린다는 뜻이다. 그러므로 우리 학교도 먹을 만큼만 받는 급식 문화를 만들어 잔반을 줄여야 한다.","explain":"채점 기준 — ① 자료의 수치(1인당 하루 100g)를 활용했는가 ② 출처(교육부, 2025)를 밝혔는가 ③ 잔반을 줄이자는 주장이 분명한가. 세 요소가 모두 드러나면 만점."},{"id":"ko-08","unit":"4(1) 점검하고 조정하며 읽기","level":"기본","type":"mc","stem":"설명하는 글을 읽는 도중에 자신의 읽기 과정을 점검하기 위한 질문으로 가장 적절한 것은?","table":null,"choices":["이 글에는 모두 몇 개의 문단이 있는가?","내가 이 글을 읽는 목적은 무엇이고, 핵심 내용을 제대로 파악했는가?","이 글을 쓴 사람은 몇 살인가?","이 글에서 가장 긴 문장은 어느 것인가?","이 글의 글자 수는 몇 자인가?"],"answer":2,"answerText":"","explain":"읽기 과정 점검은 읽기 목적에 비추어 이해가 되었는지, 모르는 부분은 없는지, 전략을 바꿀 필요는 없는지를 스스로 묻는 활동이다. 문단 수·글자 수·글쓴이의 나이는 점검 질문으로 적절하지 않다."},{"id":"ko-09","unit":"4(1) 독서 상황·수준에 맞는 글 선정","level":"보통","type":"mc","stem":"환경 공학에 관심이 많은 학생이 진로 탐색을 위해 읽을 책을 고르려 한다. 가장 적절한 선정 기준은?","table":null,"choices":["친구들이 재미있다고 말한 소설을 고른다.","내용이 어려워도 두꺼운 전문 서적을 고른다.","관심 분야이면서 설명이 쉽고 출처가 분명한 책을 고른다.","표지가 눈에 띄는 책을 고른다.","가장 최근에 팔린 책이면 분야는 상관하지 않는다."],"answer":3,"answerText":"","explain":"독서 상황과 수준에 맞는 글을 고를 때에는 관심·목적에 맞는지, 이해 가능한 수준인지, 정보의 출처가 믿을 만한지를 함께 살핀다."},{"id":"ko-10","unit":"4(2) 현실을 재현하는 매체 자료","level":"보통","type":"mc","stem":"다음 광고를 분석한 내용으로 가장 적절한 것은?\n\n화장품 광고는 모델의 얼굴만 크게 비추고, 사용 전후 사진의 촬영 조건(조명·보정 여부)은 밝히지 않았다. 배경 음악은 밝고 빠른 곡을 사용했다.","table":null,"choices":["현실을 있는 그대로 전달하므로 객관적인 정보라고 볼 수 있다.","일부만 선택해 보여 주고 조건을 숨겨 실제보다 좋아 보이게 한다.","배경 음악은 제품의 효능과 직접 관련이 있으므로 근거가 된다.","얼굴을 크게 보여 주었으므로 정보의 누락은 없다.","사용 전후 사진은 항상 같은 조건에서 촬영되므로 문제가 없다."],"answer":2,"answerText":"","explain":"매체 자료는 대상을 재현할 때 무엇을 선택하고 무엇을 배제하는지에 따라 의미가 달라진다. 촬영 조건을 숨기고 결과만 클로즈업하면 실제보다 좋아 보이게 하는 재현이다."}]},{"id":"en","name":"영어","weight":"30%","method":"선택형 80%(80점) + 서·논술형 20%(20점)","scope":"Lesson 7. Let's Enjoy Festivals · Lesson 8. Time Travel — 교과서는 동아출판(윤정미)","caution":"서·논술형 20%가 있으므로 어법 문제뿐 아니라 <조건> 영작(어순·시제·철자)까지 손으로 써 보세요.","colors":"#0f9d8a","checklist":[{"id":"en-1","text":"L7 어휘 — festival, parade, harvest, lantern, tradition"},{"id":"en-2","text":"L7 의사소통 — 선호 묻고 답하기 / 이유 묻고 답하기"},{"id":"en-3","text":"L7 문법 — 가주어 it (It is ~ to부정사)"},{"id":"en-4","text":"L7 문법 — 5형식 call A B (목적어 + 명사)"},{"id":"en-5","text":"L7 본문 — Seasonal Festivals Around the World"},{"id":"en-6","text":"L8 어휘 — whisper, calm, panic, huge, foolish"},{"id":"en-7","text":"L8 문법 — 현재완료 (경험·완료·계속)"},{"id":"en-8","text":"L8 문법 — -thing + 형용사 어순"},{"id":"en-9","text":"L8 문법 — to부정사의 형용사적 용법 / 목적격보어"},{"id":"en-10","text":"L8 본문 — A Butterfly That Changed the Future"},{"id":"en-11","text":"서술형 — 조건 영작 (현재완료 + such)"}],"questions":[{"id":"en-01","unit":"L7 어휘","level":"기본","type":"mc","stem":"다음 영영풀이에 해당하는 단어는?\n\na public celebration in which many people walk or march through the streets, often with music and costumes","table":null,"choices":["parade","harvest","lantern","tradition","season"],"answer":1,"answerText":"","explain":"parade = 거리 행진, 퍼레이드. harvest(수확), lantern(등), tradition(전통), season(계절)은 뜻이 다르다."},{"id":"en-02","unit":"L8 어휘","level":"기본","type":"mc","stem":"다음 영영풀이에 해당하는 단어는?\n\nto speak in a very quiet voice so that only people close to you can hear","table":null,"choices":["shout","whisper","announce","scream","breathe"],"answer":2,"answerText":"","explain":"whisper = 속삭이다. shout·scream은 큰 소리로 외치다, announce는 알리다, breathe는 숨 쉬다."},{"id":"en-03","unit":"L7 문법 가주어 it","level":"보통","type":"mc","stem":"다음 두 문장의 의미가 같도록 빈칸에 들어갈 말을 바르게 짝지은 것은?\n\nTo learn about other cultures is interesting.\n= ____ is interesting ____ ____ about other cultures.","table":null,"choices":["It – learn","It – to learn","That – to learn","It – learning","This – learn"],"answer":2,"answerText":"","explain":"to부정사(진주어)가 주어로 오면 길어지므로 It을 가주어로 두고 진주어 to learn을 뒤로 보낸다. → It is interesting to learn about other cultures."},{"id":"en-04","unit":"L7 문법 call A B","level":"보통","type":"mc","stem":"다음 중 어법상 옳은 문장은?","table":null,"choices":["People call it the Splash Festival.","People call it as the Splash Festival.","People call the Splash Festival to it.","People call it is the Splash Festival.","People call it the Splash Festival is fun."],"answer":1,"answerText":"","explain":"call은 5형식 동사로 call + 목적어 + 목적격 보어(명사) 형태를 쓴다. People call it the Splash Festival. (사람들은 그것을 물축제라고 부른다.)"},{"id":"en-05","unit":"L7 의사소통","level":"기본","type":"mc","stem":"대화의 빈칸에 들어갈 말로 가장 적절한 것은?\n\nA: Which do you like more, spring or fall?\nB: ______________________\nA: Why do you like it more?\nB: The cool weather is perfect for hiking.","table":null,"choices":["I like spring.","I like fall more.","I do not like either of them.","That sounds like a good idea.","Yes, I like hiking very much."],"answer":2,"answerText":"","explain":"이유로 ‘선선한 날씨가 하이킹에 좋다’고 답했으므로 가을을 더 좋아한다는 답이 와야 한다. Which do you like more?에는 I like fall more.로 답한다."},{"id":"en-06","unit":"L8 현재완료","level":"기본","type":"mc","stem":"빈칸에 들어갈 말로 가장 적절한 것은?\n\nA: Have you ever ____ a traditional lantern festival?\nB: Yes, I have. I went to one last year.","table":null,"choices":["see","saw","seen","seeing","to see"],"answer":3,"answerText":"","explain":"현재완료 Have you ever + 과거분사 형태로 경험을 묻는다. see – saw – seen이므로 seen이 맞고, last year처럼 과거를 나타내는 말이 있으면 대답은 과거시제로 한다."},{"id":"en-07","unit":"L8 현재완료 vs 과거시제","level":"보통","type":"mc","stem":"다음 중 어법상 틀린 문장은?","table":null,"choices":["I have visited Jeju three times.","She has lived here since 2020.","We have met him yesterday.","Have you finished your homework?","He has just arrived at the station."],"answer":3,"answerText":"","explain":"yesterday처럼 끝난 과거 시점을 나타내는 부사와 현재완료는 함께 쓸 수 없다. We met him yesterday.로 써야 한다."},{"id":"en-08","unit":"L8 -thing + 형용사","level":"보통","type":"mc","stem":"빈칸에 들어갈 말로 옳은 것은?\n\nA: Is there ____ in the box?\nB: Yes, there is a small gift for you.","table":null,"choices":["anything interesting","interesting anything","anything interested","interested anything","any interesting thing"],"answer":1,"answerText":"","explain":"-thing으로 끝나는 대명사를 수식하는 형용사는 뒤에 온다. (anything interesting) 또한 ‘흥미로운’은 interesting, ‘흥미를 느끼는’은 interested이다."},{"id":"en-09","unit":"L8 to부정사","level":"심화","type":"mc","stem":"다음 문장에서 to부정사의 쓰임과 같은 것은?\n\nKai wants Sora to follow his instructions.","table":null,"choices":["I want to travel around the world.","My mom asked me to clean my room.","It is fun to swim in the sea.","I have a lot of work to do today.","He made his brother laugh."],"answer":2,"answerText":"","explain":"wants Sora to follow는 목적격보어로 쓰인 to부정사(5형식)이다. ② asked me to clean도 같은 쓰임. ①은 목적어, ③은 진주어, ④는 형용사적 용법, ⑤는 원형 부정사이다."},{"id":"en-10","unit":"L7 본문 독해","level":"보통","type":"mc","stem":"다음 글의 주제로 가장 적절한 것은?\n\nFestivals around the world celebrate the seasons in different ways. In Thailand, people pour water on each other during Songkran to wash away bad luck. In Germany, Oktoberfest began as a wedding celebration and now welcomes millions of visitors every fall. In Korea, families gather on Chuseok to share food and give thanks for the harvest. These festivals show that people everywhere mark the changing seasons with food, music, and time together.","table":null,"choices":["세계 여러 나라 축제가 계절을 기념하는 다양한 방식","태국 물축제가 관광객에게 인기 있는 이유","독일 축제 음식의 종류와 조리법","추석에 가족이 모이는 이유와 세배 예절","축제를 준비할 때 필요한 안전 수칙"],"answer":1,"answerText":"","explain":"첫 문장과 마지막 문장이 글의 주제를 밝히고, 태국·독일·한국의 축제가 각각 계절을 기념하는 방식의 예로 제시된다."},{"id":"en-11","unit":"L8 본문 독해","level":"심화","type":"mc","stem":"다음 글의 내용과 일치하지 않는 것은?\n\nIn 1961, Edward Lorenz typed numbers into a weather computer. When he restarted the program, he used numbers rounded to three decimal places instead of six. The result was a completely different forecast. A tiny change in the starting numbers had changed the whole picture. He called this the butterfly effect: a small choice now can change the future in a big way.","table":null,"choices":["로런츠는 날씨를 계산하는 컴퓨터 프로그램을 사용하였다.","프로그램을 다시 시작할 때 그는 소수점 아래 자릿수를 줄여 입력하였다.","숫자를 조금 바꾸었더니 예보 결과가 완전히 달라졌다.","그는 작은 변화가 미래를 크게 바꿀 수 있다고 설명하였다.","처음 입력한 숫자를 그대로 다시 넣었더니 같은 결과가 나왔다."],"answer":5,"answerText":"","explain":"그는 소수점 아래 여섯 자리 대신 세 자리로 반올림한 숫자를 넣었고, 그 결과 예보가 완전히 달라졌다. 같은 숫자를 넣어 같은 결과가 나왔다는 내용은 없다."},{"id":"en-12","unit":"서술형 — 현재완료 + such","level":"심화","type":"short","stem":"다음 우리말을 <조건>에 맞게 영작하시오.\n\n‘나는 그렇게 아름다운 축제를 한 번도 본 적이 없다.’\n<조건> ① 현재완료를 쓸 것 ② such를 쓸 것 ③ 8단어 이상으로 쓸 것","table":null,"choices":[],"answer":0,"answerText":"I have never seen such a beautiful festival.","explain":"경험을 나타내는 현재완료(have + p.p.)와 ‘그렇게 ~한’의 such + (a/an) + 형용사 + 명사 어순을 모두 써야 한다. never의 위치는 have와 p.p. 사이이다."}]},{"id":"ma","name":"수학","weight":"30%","method":"선택형 100%(100점)","scope":"7. 도형의 닮음과 피타고라스 정리(닮음의 뜻·성질, 삼각형의 닮음 조건, 평행선 사이 선분의 길이의 비, 무게중심, 닮음의 활용, 피타고라스 정리) · 8. 경우의 수와 확률","caution":"수행평가 ‘삼각형의 닮음 조건(20점)’이 따로 있으니, 닮음 조건을 말로 설명하는 연습(AA·SAS·SSS)을 꼭 해 두세요.","colors":"#7b48d8","checklist":[{"id":"ma-1","text":"닮음의 뜻과 닮은 도형의 성질 (닮음비, 넓이비·부피비)"},{"id":"ma-2","text":"삼각형의 닮음 조건 (AA·SAS·SSS) 판별"},{"id":"ma-3","text":"평행선 사이의 선분의 길이의 비"},{"id":"ma-4","text":"삼각형 두 변의 중점 연결 / 중점연결정리"},{"id":"ma-5","text":"삼각형의 무게중심과 넓이"},{"id":"ma-6","text":"닮음의 활용 (직각삼각형, 사다리꼴)"},{"id":"ma-7","text":"피타고라스 정리와 직각삼각형 판별"},{"id":"ma-8","text":"피타고라스 정리 활용 (높이·넓이·대각선)"},{"id":"ma-9","text":"경우의 수 (합의 법칙·곱의 법칙, 이웃하여 서는 경우)"},{"id":"ma-10","text":"확률의 뜻과 기본 성질 (여사건, 비복원)"}],"questions":[{"id":"ma-01","unit":"닮은 도형의 성질","level":"기본","type":"mc","stem":"다음 중 항상 서로 닮은 도형인 것은?","table":null,"choices":["두 직사각형","두 마름모","두 등변사다리꼴","한 변의 길이가 다른 두 정삼각형","두 부채꼴"],"answer":4,"answerText":"","explain":"정삼각형은 세 각이 모두 60°로 같고 세 변의 길이의 비도 같으므로 크기와 관계없이 항상 닮음이다. 직사각형·마름모·등변사다리꼴·부채꼴은 각이나 변의 비가 달라질 수 있다."},{"id":"ma-02","unit":"닮음비와 넓이의 비","level":"보통","type":"mc","stem":"△ABC ∽ △DEF이고 AB = 6cm, DE = 9cm이다. △ABC의 넓이가 20cm²일 때, △DEF의 넓이는?","table":null,"choices":["30cm²","40cm²","45cm²","50cm²","60cm²"],"answer":3,"answerText":"","explain":"닮음비가 6 : 9 = 2 : 3이므로 넓이의 비는 2² : 3² = 4 : 9이다. 20 : (△DEF) = 4 : 9에서 △DEF = 45cm²."},{"id":"ma-03","unit":"삼각형의 닮음 조건","level":"보통","type":"mc","stem":"다음 조건 중 두 삼각형 △ABC와 △DEF가 닮음임을 알 수 있는 것은?","table":null,"choices":["∠A = ∠D, ∠B = ∠E","AB = 6, BC = 8, ∠B = 40°, DE = 9, EF = 12, ∠E = 50°","AB : DE = BC : EF = 2 : 3, ∠C = ∠F","∠A = ∠D, AB : DE = BC : EF","∠A = 50°, ∠B = 60°, ∠D = 60°, ∠E = 70°"],"answer":1,"answerText":"","explain":"두 각의 크기가 각각 같으면 닮음(AA 닮음)이다. ②는 끼인각이 다르고, ③은 두 변의 비와 끼인각이 아닌 각을 비교해 SAS가 되지 않으며, ④는 끼인각 ∠B와 ∠E가 같은지 알 수 없고, ⑤는 대응하는 각이 같지 않다."},{"id":"ma-04","unit":"평행선 사이 선분의 비","level":"기본","type":"mc","stem":"△ABC에서 DE ∥ BC이고 AD = 4cm, DB = 6cm, AE = 6cm일 때, EC의 길이는?","table":null,"choices":["6cm","7.5cm","8cm","9cm","10cm"],"answer":4,"answerText":"","explain":"DE ∥ BC이므로 AD : DB = AE : EC, 4 : 6 = 6 : EC에서 4 × EC = 36, EC = 9cm."},{"id":"ma-05","unit":"삼각형 두 변의 중점 연결","level":"보통","type":"mc","stem":"△ABC에서 AB, AC의 중점을 각각 M, N이라 하자. MN = 8cm, ∠AMN = 70°일 때, BC의 길이와 ∠B의 크기를 차례로 나열한 것은?","table":null,"choices":["16cm, 70°","16cm, 110°","8cm, 70°","16cm, 55°","8cm, 110°"],"answer":1,"answerText":"","explain":"삼각형의 두 변의 중점을 연결한 선분은 나머지 변과 평행하고 길이는 그 절반이다. BC = 2 × 8 = 16cm이고, MN ∥ BC이므로 동위각으로 ∠B = ∠AMN = 70°."},{"id":"ma-06","unit":"무게중심","level":"심화","type":"mc","stem":"넓이가 90cm²인 △ABC의 무게중심을 G, 변 BC의 중점을 M이라 할 때, △GBM의 넓이는?","table":null,"choices":["10cm²","15cm²","20cm²","22.5cm²","30cm²"],"answer":2,"answerText":"","explain":"무게중심과 세 꼭짓점을 이은 선분은 삼각형의 넓이를 삼등분하므로 △GBC = 90 ÷ 3 = 30cm². M이 BC의 중점이므로 △GBM = 30 ÷ 2 = 15cm²."},{"id":"ma-07","unit":"닮음의 활용 (직각삼각형)","level":"보통","type":"mc","stem":"∠A = 90°인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 H라 한다. BH = 4cm, CH = 9cm일 때, AH의 길이는?","table":null,"choices":["5cm","6cm","6.5cm","7cm","8cm"],"answer":2,"answerText":"","explain":"△HBA ∽ △HAC (AA 닮음)이므로 BH : AH = AH : CH, 즉 AH² = BH × CH = 4 × 9 = 36. AH > 0이므로 AH = 6cm."},{"id":"ma-08","unit":"피타고라스 정리","level":"기본","type":"mc","stem":"세 변의 길이가 다음과 같은 삼각형 중 직각삼각형인 것은?","table":null,"choices":["4cm, 5cm, 6cm","6cm, 8cm, 10cm","5cm, 7cm, 9cm","7cm, 9cm, 11cm","8cm, 11cm, 14cm"],"answer":2,"answerText":"","explain":"가장 긴 변의 제곱이 나머지 두 변의 제곱의 합과 같으면 직각삼각형이다. 6² + 8² = 36 + 64 = 100 = 10²이므로 ②만 직각삼각형이다."},{"id":"ma-09","unit":"피타고라스 정리 활용","level":"보통","type":"mc","stem":"두 변의 길이가 13cm, 밑변의 길이가 10cm인 이등변삼각형의 넓이는?","table":null,"choices":["48cm²","60cm²","65cm²","120cm²","130cm²"],"answer":2,"answerText":"","explain":"밑변에 수선을 내리면 밑변이 5cm씩 나뉜다. 높이 h는 h² + 5² = 13², h² = 144, h = 12cm. 넓이 = 10 × 12 ÷ 2 = 60cm²."},{"id":"ma-10","unit":"경우의 수","level":"보통","type":"mc","stem":"A, B를 포함한 5명이 한 줄로 설 때, A와 B가 이웃하여 서는 경우의 수는?","table":null,"choices":["24","36","48","60","120"],"answer":3,"answerText":"","explain":"A와 B를 한 묶음으로 보면 4명을 한 줄로 세우는 경우의 수는 4! = 24이고, 묶음 안에서 A, B가 자리를 바꾸는 경우가 2가지이므로 24 × 2 = 48."},{"id":"ma-11","unit":"확률","level":"심화","type":"mc","stem":"빨간 공 4개와 파란 공 3개가 들어 있는 주머니에서 공을 한 개씩 두 번 꺼낼 때, 두 번 모두 빨간 공이 나올 확률은? (단, 꺼낸 공은 다시 넣지 않는다.)","table":null,"choices":["1/7","2/7","3/7","4/7","8/49"],"answer":2,"answerText":"","explain":"처음에 빨간 공이 나올 확률은 4/7, 그다음 남은 6개 중 빨간 공 3개에서 나올 확률은 3/6 = 1/2이다. 4/7 × 1/2 = 2/7."},{"id":"ma-12","unit":"닮음의 활용 (사다리꼴)","level":"심화","type":"short","stem":"AD ∥ EF ∥ BC인 사다리꼴 ABCD에서 AD = 8cm, BC = 16cm, AE : EB = 3 : 1이다. 대각선 AC와 EF의 교점을 G라 할 때, EF의 길이를 풀이 과정과 함께 구하시오.","table":null,"choices":[],"answer":0,"answerText":"14cm — △ABC에서 EG ∥ BC이므로 EG : BC = AE : AB = 3 : 4, EG = 16 × 3/4 = 12cm. △CDA에서 GF ∥ AD이고 CG : CA = BE : BA = 1 : 4이므로 GF = 8 × 1/4 = 2cm. 따라서 EF = EG + GF = 12 + 2 = 14cm.","explain":"채점 기준 — ① EG를 구하는 비례식(3:4) ② GF를 구하는 비례식(1:4) ③ EG + GF로 EF를 구함. 각 단계 3점, 답 1점."},{"id":"ma-13","unit":"피타고라스 정리 활용","level":"보통","type":"short","stem":"가로 8m, 세로 6m인 직사각형 모양의 운동장에 대각선으로 안전 펜스를 세우려 한다. 필요한 펜스의 길이를 풀이 과정과 함께 구하시오.","table":null,"choices":[],"answer":0,"answerText":"10m — 직사각형의 대각선의 길이를 x라 하면 x² = 8² + 6² = 64 + 36 = 100이고 x > 0이므로 x = 10(m)이다.","explain":"채점 기준 — 피타고라스 정리를 세운 식 6점, 계산과 답 4점. 단위(m)를 쓰지 않으면 1점 감점."}]},{"id":"sc","name":"과학","weight":"30%","method":"선택형 100%(100점)","scope":"Ⅴ. 식물과 에너지(광합성·호흡) · Ⅵ. 동물과 에너지(중간 이후: 배설·세포호흡) · Ⅶ. 전기와 자기(중간 이후: 전자기력·전동기) · Ⅷ. 별과 우주(연주시차·등급·별의 색과 표면 온도·우리은하·우주 팽창)","caution":"1학년 범위인 ‘Ⅴ. 힘의 작용’은 2학년 평가계획에 없으니 공부하지 않아도 됩니다. 수행평가로 전압-전류 실험, 소화 과정, 전자기력, 시차 실험이 반영되니 보고서 내용도 다시 보세요.","colors":"#e0443f","checklist":[{"id":"sc-1","text":"Ⅴ. 광합성 — 조건(빛·이산화탄소·물)과 산물(포도당·산소)"},{"id":"sc-2","text":"Ⅴ. 광합성 — 녹말 검출(아이오딘-아이오딘화칼륨) 실험 해석"},{"id":"sc-3","text":"Ⅴ. 식물의 호흡 — 미토콘드리아, 밤낮 모두 일어남"},{"id":"sc-4","text":"Ⅵ. 세포 호흡 — 유기물 분해, 에너지·이산화탄소·물"},{"id":"sc-5","text":"Ⅵ. 배설 — 사구체 여과와 세뇨관 재흡수"},{"id":"sc-6","text":"Ⅵ. 배설 — 콩팥·허파·피부·간의 배설물"},{"id":"sc-7","text":"Ⅶ. 전자기력 — 전류·자기장과 힘의 방향, 세기"},{"id":"sc-8","text":"Ⅶ. 전동기 — 코일이 계속 회전하는 원리(정류자)"},{"id":"sc-9","text":"Ⅷ. 연주시차 — 시차와 거리의 관계"},{"id":"sc-10","text":"Ⅷ. 등급 — 겉보기 등급·절대 등급과 밝기 차"},{"id":"sc-11","text":"Ⅷ. 별의 색과 표면 온도"},{"id":"sc-12","text":"Ⅷ. 우리은하의 구조와 우주 팽창(허블 법칙)"}],"questions":[{"id":"sc-01","unit":"Ⅴ. 광합성의 조건","level":"기본","type":"mc","stem":"잎을 하루 동안 암처리한 뒤, 잎의 일부를 알루미늄 포일로 감싸 빛을 차단하고 6시간 동안 햇빛에 두었다. 이어서 잎을 에탄올에 넣고 물중탕으로 탈색한 후 아이오딘-아이오딘화칼륨 용액을 떨어뜨렸더니, 포일로 싼 부분은 갈색, 나머지 부분은 청람색으로 변했다. 이 실험으로 알 수 있는 것은?","table":null,"choices":["광합성에는 이산화탄소가 필요하다.","광합성에는 빛이 필요하다.","광합성은 밤에만 일어난다.","호흡은 빛이 있을 때만 일어난다.","녹말은 뿌리에만 저장된다."],"answer":2,"answerText":"","explain":"빛을 차단한 부분에서는 녹말이 만들어지지 않아 갈색(아이오딘 반응 없음)으로, 빛을 받은 부분에서는 녹말이 생겨 청람색으로 나타났다. 따라서 광합성에는 빛이 필요하다."},{"id":"sc-02","unit":"Ⅴ. 광합성의 산물","level":"기본","type":"mc","stem":"광합성으로 만들어진 포도당에 대한 설명으로 옳은 것은?","table":null,"choices":["잎에서 녹말로 바뀌어 저장되거나 다른 기관으로 운반된다.","호흡에 쓰이지 않고 모두 밖으로 내보내진다.","빛이 없는 밤에만 만들어진다.","산소와 결합해 물을 만든다.","뿌리에서만 만들어져 잎으로 운반된다."],"answer":1,"answerText":"","explain":"광합성으로 만들어진 포도당은 잎에서 녹말로 바뀌어 저장되거나, 설탕 등으로 바뀌어 체관을 통해 다른 기관으로 운반되어 생장과 호흡에 쓰인다."},{"id":"sc-03","unit":"Ⅴ. 식물의 호흡","level":"보통","type":"mc","stem":"식물의 호흡에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["미토콘드리아에서 일어난다.","산소를 이용해 유기물을 분해하고 에너지를 얻는다.","낮과 밤 모두 일어난다.","호흡 결과 이산화탄소와 물이 만들어진다.","호흡은 빛이 있을 때만 일어난다."],"answer":5,"answerText":"","explain":"호흡은 빛과 관계없이 하루 종일 일어난다. 낮에는 광합성량이 호흡량보다 많아 겉으로 보면 산소를 내보내는 것처럼 보일 뿐이다."},{"id":"sc-04","unit":"Ⅵ. 세포 호흡","level":"보통","type":"mc","stem":"동물의 세포 호흡에 대한 설명으로 가장 적절한 것은?","table":null,"choices":["산소를 이용해 유기물을 분해하여 에너지를 얻는다.","이산화탄소를 이용해 포도당을 만든다.","빛에너지를 화학 에너지로 바꾼다.","세포질에서만 일어나고 미토콘드리아와는 관계없다.","물을 분해해 산소를 만든다."],"answer":1,"answerText":"","explain":"세포 호흡은 미토콘드리아에서 산소를 이용해 유기물(포도당)을 분해하고, 에너지와 함께 이산화탄소·물을 만드는 과정이다. 포도당 합성은 광합성이다."},{"id":"sc-05","unit":"Ⅵ. 오줌의 생성","level":"보통","type":"mc","stem":"콩팥에서 오줌이 만들어지는 과정에 대한 설명으로 옳은 것은?","table":null,"choices":["사구체에서 여과된 물질이 모두 오줌으로 나간다.","세뇨관에서 여과된 물질을 모두 다시 흡수한다.","사구체에서 여과된 후 세뇨관에서 필요한 물질을 재흡수한다.","오줌은 콩팥에서 만들어져 간으로 이동한다.","재흡수는 사구체에서 일어난다."],"answer":3,"answerText":"","explain":"사구체에서 혈액 성분이 여과되어 보먼주머니로 들어가고, 세뇨관을 지나며 포도당·아미노산·필요한 물과 무기염류가 모세혈관으로 재흡수된다. 남은 것이 오줌이 된다."},{"id":"sc-06","unit":"Ⅵ. 배설 기관","level":"기본","type":"mc","stem":"배설 기관과 그 기관에서 내보내는 배설물의 연결로 옳지 않은 것은?","table":null,"choices":["콩팥 — 오줌","허파 — 이산화탄소와 수증기","피부 — 땀","간 — 요소","콩팥 — 요소"],"answer":4,"answerText":"","explain":"간은 암모니아로부터 요소를 만들어 콩팥으로 보내지만, 요소 자체를 몸 밖으로 내보내는 배설 기관은 콩팥이다. 간은 배설 기관이라기보다 요소를 만드는 기관이다."},{"id":"sc-07","unit":"Ⅵ. 배설","level":"심화","type":"short","stem":"콩팥에서 오줌이 만들어지는 과정을 ‘여과’와 ‘재흡수’라는 말을 모두 사용하여 두 문장 이상으로 설명하시오.","table":null,"choices":[],"answer":0,"answerText":"콩팥의 사구체에서 혈액이 여과되어 보먼주머니로 물, 요소, 포도당, 무기염류 등이 빠져나간다. 이어서 세뇨관을 지나면서 포도당, 아미노산, 필요한 물과 무기염류가 모세혈관으로 재흡수되고, 남은 물질이 오줌이 되어 요관을 통해 방광으로 이동한다.","explain":"채점 기준 — ① 사구체에서의 여과 ② 세뇨관에서의 재흡수 ③ 재흡수되는 물질(포도당·아미노산·물 등)을 예로 들었는가. 세 요소를 모두 쓰면 만점."},{"id":"sc-08","unit":"Ⅶ. 전자기력","level":"보통","type":"mc","stem":"자기장 속에 놓인 도선에 전류가 흐를 때 도선이 받는 힘(전자기력)에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["전류의 세기가 셀수록 힘이 커진다.","자기장이 셀수록 힘이 커진다.","전류의 방향을 반대로 하면 힘의 방향도 반대가 된다.","도선이 자기장과 나란히 놓일 때 힘이 가장 크다.","전류의 방향과 자기장의 방향을 모두 반대로 하면 힘의 방향은 그대로다."],"answer":4,"answerText":"","explain":"도선이 자기장과 나란히 놓이면 힘을 받지 않고, 자기장과 수직일 때 힘이 가장 크다. 전류·자기장의 방향을 각각 반대로 하면 힘의 방향은 두 번 바뀌어 원래와 같아진다."},{"id":"sc-09","unit":"Ⅶ. 전동기","level":"보통","type":"mc","stem":"전동기의 코일이 계속해서 회전할 수 있는 까닭으로 가장 적절한 것은?","table":null,"choices":["코일에 흐르는 전류의 세기가 계속 커지기 때문이다.","정류자가 전류의 방향을 바꾸어 코일이 받는 힘의 방향이 바뀌기 때문이다.","자기장의 세기가 계속 세지기 때문이다.","코일의 재질이 바뀌기 때문이다.","전류가 흐르지 않아도 자기장만으로 회전하기 때문이다."],"answer":2,"answerText":"","explain":"코일이 반 바퀴 돌면 힘의 방향이 반대가 되어 더 돌지 못하게 되는데, 정류자가 그 순간 전류의 방향을 바꾸어 힘의 방향을 다시 돌려 주므로 계속 회전한다."},{"id":"sc-10","unit":"Ⅷ. 연주시차","level":"보통","type":"mc","stem":"두 별의 연주 시차를 측정하였더니 별 A는 0.2″, 별 B는 0.1″이었다. 이에 대한 설명으로 옳은 것은?","table":{"head":["별","연주 시차"],"rows":[["A","0.2″"],["B","0.1″"]]},"choices":["A가 B보다 지구에서 멀다.","B가 A보다 지구에서 가깝다.","연주 시차가 클수록 별까지의 거리가 가깝다.","두 별의 겉보기 등급은 반드시 같다.","연주 시차로는 별까지의 거리를 알 수 없다."],"answer":3,"answerText":"","explain":"연주 시차는 가까운 별일수록 크게 나타난다. 시차가 0.2″인 A가 0.1″인 B보다 가깝다."},{"id":"sc-11","unit":"Ⅷ. 별의 등급","level":"보통","type":"mc","stem":"겉보기 등급이 1등급인 별과 6등급인 별의 밝기 차이는?","table":null,"choices":["2배","5배","10배","50배","100배"],"answer":5,"answerText":"","explain":"등급이 5차이 나면 밝기는 100배(약 2.5배씩 5번) 차이 난다. 등급이 작을수록 밝은 별이다."},{"id":"sc-12","unit":"Ⅷ. 별의 색과 표면 온도","level":"기본","type":"mc","stem":"별의 색과 표면 온도의 관계에 대한 설명으로 옳은 것은?","table":null,"choices":["푸른색 별이 붉은색 별보다 표면 온도가 높다.","붉은색 별이 푸른색 별보다 표면 온도가 높다.","색과 표면 온도는 관계가 없다.","노란색 별의 표면 온도가 가장 높다.","모든 별의 표면 온도는 같다."],"answer":1,"answerText":"","explain":"별의 색은 표면 온도에 따라 달라진다. 푸른색(약 2만 K 이상) → 흰색 → 노란색 → 주황색 → 붉은색(약 3천 K) 순으로 표면 온도가 낮아진다."},{"id":"sc-13","unit":"Ⅷ. 우주 팽창","level":"심화","type":"short","stem":"세 은하까지의 거리와 후퇴 속도를 조사하였다. (1) 이 표에서 알 수 있는 규칙을 쓰고, (2) 이 규칙이 우주 팽창을 어떻게 뒷받침하는지 서술하시오.","table":{"head":["은하","거리(Mpc)","후퇴 속도(km/s)"],"rows":[["A","100","7,000"],["B","200","14,000"],["C","400","28,000"]]},"choices":[],"answer":0,"answerText":"(1) 은하까지의 거리가 2배가 되면 후퇴 속도도 2배가 된다. 즉 은하의 후퇴 속도는 거리에 비례한다(허블 법칙). (2) 모든 은하가 우리은하로부터 멀어지고, 멀리 있는 은하일수록 빠르게 멀어진다는 것은 은하 사이의 공간 자체가 팽창하고 있음을 뜻한다.","explain":"채점 기준 — (1) 거리와 후퇴 속도가 비례한다는 규칙 6점 (2) 은하가 멀어지는 것이 공간 자체의 팽창을 뜻한다는 설명 6점."}]},{"id":"tg","name":"기술·가정","weight":"50%","method":"선택형 100%(100점) · 중간고사 없음","scope":"기술 Ⅳ. 건설 기술과 건설 구조물(의미와 발달·종류와 혁신·건설 과정과 관리) · 가정 Ⅲ-3. 청소년의 진로설계, Ⅰ. 가족의 이해와 건강한 가족(변화하는 가족·가족 문화의 변화·대인 관계와 갈등 해결·성폭력과 가정폭력 대처)","caution":"중간고사가 없어 반영 비율이 50%로 가장 큽니다. 기술 3단원과 가정 3개 단원이 골고루 나오니 용어(사장교·현수교, BIM, 발달 과업, 뉴노멀)를 정확히 외우세요.","colors":"#d98700","checklist":[{"id":"tg-1","text":"Ⅳ-1-1. 건설 기술의 의미와 발달 과정"},{"id":"tg-2","text":"Ⅳ-1-2. 건설 구조물의 종류와 특성 (교량·댐·터널·항만)"},{"id":"tg-3","text":"Ⅳ-1-2. 건설 구조물의 혁신 사례 (BIM·모듈러·3D 프린팅)"},{"id":"tg-4","text":"Ⅳ-1-3. 건설 과정(계획→설계→시공→유지관리)과 관리"},{"id":"tg-5","text":"Ⅳ-2-1. 건축 구조물 문제 해결과 안전·지속가능성"},{"id":"tg-6","text":"Ⅲ-3. 전 생애적 관점의 진로 설계와 발달 과업"},{"id":"tg-7","text":"Ⅲ-3. 진로 설계 과정(자기 이해→직업 탐색→의사 결정→실행)"},{"id":"tg-8","text":"Ⅰ-1. 변화하는 가족과 가족 문화 (뉴노멀)"},{"id":"tg-9","text":"Ⅰ-2. 대인 관계의 이해와 갈등 해결 (I-메시지)"},{"id":"tg-10","text":"Ⅰ-3. 성폭력·가정폭력의 이해와 대처"}],"questions":[{"id":"tg-01","unit":"건설 기술의 의미와 발달","level":"기본","type":"mc","stem":"건설 기술의 발달 과정을 시대 순으로 바르게 나열한 것은?","table":null,"choices":["돌과 흙을 쌓은 구조물 → 나무와 흙으로 만든 움집 → 철근 콘크리트 구조물 → 스마트 건설","나무와 흙으로 만든 움집 → 돌과 흙을 쌓은 구조물 → 철근 콘크리트 구조물 → 스마트 건설","철근 콘크리트 구조물 → 움집 → 스마트 건설 → 돌과 흙을 쌓은 구조물","움집 → 철근 콘크리트 구조물 → 돌과 흙을 쌓은 구조물 → 스마트 건설","스마트 건설 → 철근 콘크리트 구조물 → 움집 → 돌을 쌓은 구조물"],"answer":2,"answerText":"","explain":"인류는 나무·흙·짚으로 움집을 짓는 데서 시작해 돌과 흙을 쌓아 성벽·피라미드 등을 만들었고, 산업 혁명 이후 철과 콘크리트를 이용한 대형 구조물, 최근에는 정보 통신 기술을 활용한 스마트 건설로 발전하였다."},{"id":"tg-02","unit":"건설 구조물의 종류","level":"보통","type":"mc","stem":"건설 구조물과 그 특징의 연결로 옳지 않은 것은?","table":null,"choices":["현수교 — 케이블이 주탑에 매달려 교량의 무게를 지지한다.","사장교 — 주탑에서 비스듬히 뻗은 케이블이 상판을 직접 지지한다.","아치 댐 — 아치 모양으로 물의 압력을 양쪽 기슭에 전달한다.","터널 — 산이나 바다 밑을 지나도록 굴착하여 만든 통로이다.","중력식 댐 — 물의 압력을 케이블로 지지한다."],"answer":5,"answerText":"","explain":"중력식 댐은 콘크리트 자체의 무게(중력)로 물의 압력을 버티는 구조이다. 케이블로 지지하는 것은 현수교·사장교이다."},{"id":"tg-03","unit":"건설 구조물의 혁신","level":"보통","type":"mc","stem":"건설 기술의 혁신 사례에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["BIM은 3차원 정보 모델을 이용해 설계·시공·유지관리를 통합 관리한다.","모듈러 건축은 부품을 공장에서 제작해 현장에서 조립한다.","3D 프린팅 건축은 콘크리트 등을 층층이 쌓아 구조물을 만든다.","스마트 건설은 드론·센서·로봇으로 공정과 안전을 관리한다.","BIM은 종이 도면을 대체할 수 없어 설계 단계에서만 쓰인다."],"answer":5,"answerText":"","explain":"BIM은 설계뿐 아니라 시공·유지관리 전 과정에서 활용되며, 도면·자재·공정 정보를 통합해 오류와 비용을 줄인다."},{"id":"tg-04","unit":"건설 과정과 관리","level":"기본","type":"mc","stem":"건설 구조물이 만들어지는 과정을 순서대로 바르게 나열한 것은?","table":null,"choices":["설계 → 계획 → 시공 → 유지관리","계획 → 설계 → 시공 → 유지관리","계획 → 시공 → 설계 → 유지관리","시공 → 계획 → 설계 → 유지관리","설계 → 시공 → 계획 → 유지관리"],"answer":2,"answerText":"","explain":"먼저 필요성과 타당성을 검토하는 계획, 구조 계산과 도면 작성인 설계, 설계에 따라 짓는 시공, 완공 후 점검·보수하는 유지관리 순서로 진행된다."},{"id":"tg-05","unit":"건설 과정과 관리","level":"심화","type":"mc","stem":"지속가능한 건설과 안전한 구조물을 만들기 위한 방법으로 가장 적절한 것은?","table":null,"choices":["공사비를 줄이기 위해 안전 점검 횟수를 줄인다.","친환경 자재를 쓰고, 에너지 효율과 유지관리 계획을 함께 세운다.","공사 기간을 줄이기 위해 설계 검토를 생략한다.","주변 환경과의 조화는 구조물의 안전과 관계없으므로 고려하지 않는다.","유지관리는 비용이 들므로 완공 후에는 하지 않는다."],"answer":2,"answerText":"","explain":"지속가능한 건설은 자재 생산부터 시공·사용·해체까지 환경 영향과 안전, 유지관리를 함께 고려한다. 비용·기간을 이유로 안전 점검이나 설계 검토를 줄이는 것은 부적절하다."},{"id":"tg-06","unit":"Ⅲ-3. 진로 설계와 발달 과업","level":"기본","type":"mc","stem":"전 생애적 관점에서 청소년기의 주요 발달 과업으로 가장 적절한 것은?","table":null,"choices":["자아 정체성을 확립하고 자신의 적성을 탐색한다.","은퇴 후의 여가 생활을 설계한다.","직장에서의 승진을 준비한다.","자녀의 교육을 책임진다.","노후 연금 수령 계획을 세운다."],"answer":1,"answerText":"","explain":"청소년기는 자신이 누구이며 무엇을 잘하는지 탐색하여 자아 정체성을 확립하고, 다양한 직업 세계를 알아보며 진로를 설계하는 시기이다."},{"id":"tg-07","unit":"Ⅲ-3. 진로 설계 과정","level":"보통","type":"mc","stem":"진로 설계 과정을 순서대로 바르게 나열한 것은? (가) 직업 세계 탐색 (나) 자기 이해 (다) 실행과 점검 (라) 진로 의사 결정","table":null,"choices":["(나) → (가) → (라) → (다)","(가) → (나) → (라) → (다)","(나) → (라) → (가) → (다)","(라) → (나) → (가) → (다)","(나) → (가) → (다) → (라)"],"answer":1,"answerText":"","explain":"자기 이해(흥미·적성·가치관)를 바탕으로 직업 세계를 탐색하고, 여러 대안을 비교해 의사 결정을 한 뒤 실행하며 점검·수정한다."},{"id":"tg-08","unit":"Ⅰ-1. 변화하는 가족","level":"보통","type":"mc","stem":"변화하는 가족에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["한부모 가족, 조손 가족, 다문화 가족 등 가족의 형태가 다양해졌다.","1인 가구와 비혼 가구가 늘어나는 등 가족의 범위가 달라지고 있다.","가족 구성원의 역할이 성별에 따라 고정되어 있다는 인식이 줄었다.","가족의 형태가 달라져도 가족 생활의 보편적 가치와 기능은 유지된다.","가족은 반드시 부모와 자녀로 구성되어야 한다."],"answer":5,"answerText":"","explain":"가족은 부모와 자녀라는 하나의 형태로 고정되지 않는다. 다양한 가족 형태를 인정하고, 각 가족의 보편성과 고유한 가치를 존중하는 태도가 필요하다."},{"id":"tg-09","unit":"Ⅰ-2. 대인 관계와 갈등 해결","level":"보통","type":"mc","stem":"친구와의 갈등 상황에서 자신의 감정과 바람을 표현한 말로 가장 적절한 것은?","table":null,"choices":["너는 항상 그렇게 이기적이야.","네가 밥을 먹자는 약속을 자꾸 바꿔서 나는 서운했어. 다음에는 미리 시간을 정해 줬으면 좋겠어.","네가 그랬으니까 내가 화를 내는 건 당연해.","됐어, 다시는 말 안 할게.","너는 왜 그렇게 생각하는지 이해가 안 돼."],"answer":2,"answerText":"","explain":"I-메시지로 상대의 행동을 지적하기보다 그 상황에서 느낀 감정과 바라는 점을 구체적으로 전달하는 표현이 갈등 해결에 도움이 된다. ‘항상’, ‘당연히’ 같은 단정적 표현은 상대를 방어적으로 만든다."},{"id":"tg-10","unit":"Ⅰ-3. 성폭력·가정폭력 대처","level":"보통","type":"mc","stem":"성폭력이나 가정폭력 상황에 대한 대처 방안으로 옳지 않은 것은?","table":null,"choices":["위험할 때에는 안전한 곳으로 이동하고 112에 신고한다.","증거가 될 수 있는 사진이나 대화 기록을 남겨 둔다.","가정폭력 상담 1366에 도움을 요청한다.","상황이 커질까 봐 주변에 알리지 않고 참는다.","믿을 만한 어른이나 선생님에게 알리고 보호를 요청한다."],"answer":4,"answerText":"","explain":"폭력은 참아서 해결되지 않는다. 안전 확보, 신고, 증거 보전, 주변과 전문 기관에 알리기 등 적극적인 대처가 필요하다."}]}];
@@ -747,6 +811,13 @@
   }
   const matchFilter = (ev, f) => (f === "all" ? true : ev.kid === f || ev.kid === "all");
   const eventsOn = (k, f) => getAllEvents().filter(e => matchFilter(e, f) && e.start <= k && k <= e.end);
+
+  // 요일별 학원 일정 — 지금 고른 아이 필터에 서윤이 들어올 때만 나온다.
+  const acaOn = (k) => {
+    if (state.filter !== "all" && state.filter !== ACADEMY.kid) return [];
+    const dow = parseKey(k).getDay();
+    return ACADEMY.items.filter(it => it.dow === dow).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
+  };
 
   function getAcc(kid) {
     const o = lsGet(K_ACC[kid], null) || {};
@@ -815,6 +886,38 @@
     }).join("");
   }
 
+  /* ================= 학원 시간표 ================= */
+  function renderAcademy() {
+    const sumBox = $("#acaSum"), weekBox = $("#acaWeek");
+    if (!sumBox || !weekBox) return;
+    const groups = [];
+    ACADEMY.items.forEach(it => {
+      const key = it.subject + "|" + it.from + "|" + it.to;
+      let g = null;
+      groups.forEach(x => { if (x.key === key) g = x; });
+      if (!g) { g = { key: key, subject: it.subject, from: it.from, to: it.to, dows: [] }; groups.push(g); }
+      if (g.dows.indexOf(it.dow) < 0) g.dows.push(it.dow);
+    });
+    sumBox.innerHTML = groups.map(g =>
+      '<span class="aca-chip" style="--c:' + (ACA_COLOR[g.subject] || "var(--academy)") + '"><b>' + esc(g.subject) + "</b>" +
+        g.dows.sort((a, b) => a - b).map(d => WD[d]).join("·") + " " + g.from + "~" + g.to +
+      "</span>"
+    ).join("");
+    const todayDow = new Date().getDay();
+    weekBox.innerHTML = [1, 2, 3, 4, 5].map(d => {
+      const it = ACADEMY.items.filter(x => x.dow === d)[0];
+      if (!it) {
+        return '<div class="aca-tile off"><span class="d">' + WD[d] + '</span><span class="s">–</span><span class="t">학원 없음</span></div>';
+      }
+      const isToday = d === todayDow;
+      return '<div class="aca-tile' + (isToday ? " on" : "") + '" style="--c:' + (ACA_COLOR[it.subject] || "var(--academy)") + '">' +
+        '<span class="d">' + WD[d] + (isToday ? '<i class="now">오늘</i>' : "") + "</span>" +
+        '<span class="s">' + esc(it.subject) + "</span>" +
+        '<span class="t">' + it.from + "<br><em>~" + it.to + "</em></span>" +
+        "</div>";
+    }).join("");
+  }
+
   /* ================= 달력 ================= */
   function renderCalendar() {
     const parts = state.month.split("-").map(Number), y = parts[0], m = parts[1];
@@ -836,6 +939,7 @@
       const k = y + "-" + pad2(m) + "-" + pad2(d);
       const dow = new Date(y, m - 1, d).getDay();
       const evs = eventsOn(k, state.filter);
+      const aca = acaOn(k);
       const cats = [];
       evs.forEach(e => { if (cats.indexOf(e.cat) < 0) cats.push(e.cat); });
       const isHol = dow === 0 || evs.some(e => e.cat === "holiday");
@@ -846,7 +950,7 @@
       if (k === t) cls += " today";
       if (k === state.selected) cls += " sel";
       if (k >= "2027-01-08" && k <= "2027-01-29") cls += " overlap";
-      let dots = cats.slice(0, 4).map(c => '<i class="dot c-' + c + '"></i>').join("");
+      let dots = (aca.length ? '<i class="dot c-academy"></i>' : "") + cats.slice(0, 4).map(c => '<i class="dot c-' + c + '"></i>').join("");
       if (cats.length > 4) dots += '<i class="more">+' + (cats.length - 4) + "</i>";
       html += '<button class="' + cls + '" data-date="' + k + '" aria-label="' + k + '">' +
         '<span class="dnum">' + d + "</span>" +
@@ -868,22 +972,38 @@
       "</li>";
   }
 
+  // 매주 반복되는 학원 일정 (삭제 불가 — 시간은 ACADEMY 배열에서 관리)
+  function acaItemHTML(it) {
+    return '<li class="evitem aca">' +
+      '<span class="kbadge k-sy">서윤</span>' +
+      '<div class="evmain">' +
+        '<div class="evtitle">' + esc(it.subject) + ' 학원<span class="tagaca">매주</span></div>' +
+        '<div class="evmeta">' + it.from + "~" + it.to + " · 학원</div>" +
+      "</div>" +
+      "</li>";
+  }
+
   function renderDayPanel() {
     const k = state.selected;
     const box = $("#dayPanel");
     if (!k) { box.innerHTML = '<div class="empty">날짜를 선택해 주세요</div>'; return; }
     const d = parseKey(k);
     const evs = eventsOn(k, state.filter).sort((a, b) => (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]) || a.title.localeCompare(b.title, "ko"));
+    const aca = acaOn(k);
     const isOv = k >= "2027-01-08" && k <= "2027-01-29";
+    const counts = [];
+    if (evs.length) counts.push(evs.length + "개 일정");
+    if (aca.length) counts.push("학원 " + aca.length + "개");
+    const listHTML = evs.map(evItemHTML).join("") + aca.map(acaItemHTML).join("");
     box.innerHTML =
       '<div class="panel-head">' +
         "<div>" +
           "<h2>" + (d.getMonth() + 1) + "월 " + d.getDate() + "일 <span class=\"wd\">(" + WD[d.getDay()] + ")</span></h2>" +
-          '<p class="sub">' + (evs.length ? evs.length + "개의 일정" : "등록된 일정 없음") + (isOv ? " · 두 아이 방학 겹침" : "") + "</p>" +
+          '<p class="sub">' + (counts.length ? counts.join(" · ") : "등록된 일정 없음") + (isOv ? " · 두 아이 방학 겹침" : "") + "</p>" +
         "</div>" +
         '<button class="btn sm primary" id="addEventBtn">+ 일정 추가</button>' +
       "</div>" +
-      (evs.length ? '<ul class="evlist">' + evs.map(evItemHTML).join("") + "</ul>" : '<div class="empty small">이 날은 일정이 없습니다.<br>시험·학원·약속을 추가해 두세요.</div>');
+      (listHTML ? '<ul class="evlist">' + listHTML + "</ul>" : '<div class="empty small">이 날은 일정이 없습니다.<br>시험·학원·약속을 추가해 두세요.</div>');
     $("#addEventBtn").onclick = () => openEventForm(k);
   }
 
@@ -966,7 +1086,7 @@
       '<label class="field"><span>날짜</span><input type="date" id="fDate" value="' + dk + '"></label>' +
       '<label class="field"><span>제목</span><input type="text" id="fTitle" maxlength="40" placeholder="예: 수학 학원 보강" autocomplete="off"></label>' +
       '<label class="field"><span>구분</span>' +
-        segHTML("fCat", [{ v: "exam", label: "시험" }, { v: "vac", label: "방학" }, { v: "school", label: "학교" }, { v: "personal", label: "개인" }], cat) + "</label>" +
+        segHTML("fCat", [{ v: "exam", label: "시험" }, { v: "vac", label: "방학" }, { v: "school", label: "학교" }, { v: "academy", label: "학원" }, { v: "personal", label: "개인" }], cat) + "</label>" +
       '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="fSave">저장</button></div>',
       (b) => {
         bindSeg(b, "fKid", v => { kid = v; });
@@ -1432,6 +1552,7 @@
   /* ================= 렌더 ================= */
   function renderAll() {
     renderDday();
+    renderAcademy();
     renderCalendar();
     renderDayPanel();
     renderUpcoming();
