@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>서윤·서준 일정표</title>
+<style>
+  :root{
+    --bg:#eef1f7; --bg2:#f7f9fc;
+    --surface:#ffffff; --surface2:#f4f6fb; --surface3:#eceff7;
+    --line:#e2e6f0; --line2:#d6dbe8;
+    --text:#16181f; --text2:#3d4354; --muted:#7a8296;
+    --accent:#3d5afe; --accent-soft:#e7ebff; --accent-ink:#2b41c9;
+    --exam:#e0443f; --school:#7b48d8; --vac:#0f9d8a; --holiday:#d98700; --personal:#6b7280;
+    --up:#e0443f; --down:#2f6fed;
+    --shadow:0 1px 2px rgba(18,24,40,.05), 0 10px 30px rgba(18,24,40,.07);
+    --shadow-sm:0 1px 2px rgba(18,24,40,.06);
+    --meet-a:#3d5afe; --meet-b:#7a3cff; --meet-ink:#ffffff; --meet-sub:#dbe1ff;
+    --meet-shadow:0 10px 26px rgba(61,90,254,.30);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0e13; --bg2:#11141b;
+      --surface:#171a22; --surface2:#1e222c; --surface3:#252a36;
+      --line:#2a2f3c; --line2:#353b4a;
+      --text:#e9ecf4; --text2:#c3c9d8; --muted:#8d95a8;
+      --accent:#8b9cff; --accent-soft:#252c4a; --accent-ink:#b6c2ff;
+      --exam:#ff736e; --school:#b193ff; --vac:#3dd6bf; --holiday:#f5b83d; --personal:#9aa3b6;
+      --up:#ff736e; --down:#74a9ff;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+      --meet-a:#3a47a8; --meet-b:#5a2f86; --meet-ink:#f2f4ff; --meet-sub:#cbd1ec;
+      --meet-shadow:0 8px 24px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    font-size:15px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,p{margin:0}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+  input,select{font:inherit; color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 14px}
+
+  /* ---------- header ---------- */
+  .hero{
+    background:linear-gradient(175deg, var(--bg2), var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:calc(env(safe-area-inset-top) + 16px) 0 12px;
+  }
+  .hero-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .hero h1{font-size:19px; font-weight:800; letter-spacing:-.4px}
+  .today-label{font-size:12.5px; color:var(--muted); font-weight:600}
+
+  .dday{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px 0 4px}
+  .dday-card{
+    min-width:0;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:10px 12px 11px; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column; gap:1px; position:relative; overflow:hidden;
+  }
+  .dday-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--tone)}
+  .dday-card .dl{font-size:12px; font-weight:700; color:var(--text2); display:flex; align-items:center; gap:4px}
+  .dday-card .dv{font-size:19px; font-weight:800; letter-spacing:-.5px; color:var(--tone)}
+  .dday-card .ds{font-size:11.5px; color:var(--muted); font-weight:500}
+  .dday-card.done .dv{color:var(--muted); font-size:16px}
+
+  /* ---------- 이번 주 만남 시간 ---------- */
+  .meet{
+    display:flex; align-items:center; gap:13px;
+    margin:12px 0 4px; padding:14px 16px;
+    border-radius:16px; border:1px solid rgba(255,255,255,.22);
+    background:linear-gradient(125deg, var(--meet-a), var(--meet-b));
+    color:var(--meet-ink); box-shadow:var(--meet-shadow);
+  }
+  .meet-ic{
+    flex:0 0 auto; width:42px; height:42px; border-radius:13px;
+    display:grid; place-items:center; font-size:21px; line-height:1;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.26);
+  }
+  .meet-tx{min-width:0; display:flex; flex-direction:column; gap:3px}
+  .meet-main{
+    font-size:16px; font-weight:800; letter-spacing:-.3px;
+    color:var(--meet-ink); font-family:inherit;
+  }
+  .meet-sub{font-size:12.5px; font-weight:600; color:var(--meet-sub)}
+  @media (min-width:760px){
+    .meet{padding:16px 20px}
+    .meet-main{font-size:19px}
+    .meet-sub{font-size:13.5px}
+  }
+
+  /* ---------- generic ---------- */
+  main{padding-top:14px}
+  .pane{display:none}
+  .pane.on{display:block}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm); padding:14px;
+  }
+  .card + .card{margin-top:12px}
+  .card-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .card-h h2{font-size:15px; font-weight:800; letter-spacing:-.2px}
+  .card-h .sub{font-size:12px; color:var(--muted)}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    border-radius:11px; padding:9px 13px; font-size:13.5px; font-weight:700;
+    border:1px solid var(--line2); background:var(--surface2); color:var(--text2);
+    transition:transform .08s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.ghost{background:transparent}
+  .btn.danger{background:var(--exam); border-color:var(--exam); color:#fff}
+  .btn.sm{padding:7px 10px; font-size:12.5px; border-radius:9px}
+  .btn.block{width:100%}
+
+  .seg{display:flex; background:var(--surface3); border-radius:11px; padding:3px; gap:2px}
+  .seg button{flex:1; padding:7px 6px; border-radius:8px; font-size:13px; font-weight:700; color:var(--muted)}
+  .seg button.on{background:var(--surface); color:var(--text); box-shadow:var(--shadow-sm)}
+  .seg.kid button.on[data-v="sy"]{color:var(--accent-ink)}
+  .seg.kid button.on[data-v="sj"]{color:var(--vac)}
+
+  .filters{display:flex; gap:6px; margin:10px 0 2px}
+  .chip{
+    padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700;
+    background:var(--surface2); border:1px solid var(--line); color:var(--muted);
+  }
+  .chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- calendar ---------- */
+  .cal-card{padding:12px 12px 8px}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+  .cal-title{font-size:16px; font-weight:800; letter-spacing:-.3px}
+  .icon-btn{
+    width:32px; height:32px; border-radius:10px; font-size:18px; font-weight:700;
+    color:var(--text2); background:var(--surface2); border:1px solid var(--line);
+    display:grid; place-items:center; line-height:1;
+  }
+  .icon-btn:disabled{opacity:.3}
+  .month-chips{display:flex; gap:6px; margin:2px 0 0}
+  .mchip{padding:5px 11px; border-radius:999px; font-size:12px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line)}
+  .mchip.on{background:var(--accent-soft); border-color:transparent; color:var(--accent-ink)}
+  .weekdays{display:grid; grid-template-columns:repeat(7,1fr); margin-top:10px}
+  .weekdays span{text-align:center; font-size:11.5px; font-weight:700; color:var(--muted); padding-bottom:4px}
+  .weekdays span:first-child{color:var(--exam)}
+  .weekdays span:last-child{color:var(--down)}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:3px}
+  .day{
+    position:relative; aspect-ratio:1/1.06; min-height:44px; border-radius:11px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    border:1px solid transparent; background:transparent;
+  }
+  .day.blank{visibility:hidden}
+  .day.overlap{background:rgba(15,157,138,.10)}
+  @media (prefers-color-scheme: dark){ .day.overlap{background:rgba(61,214,191,.12)} }
+  .day .dnum{
+    font-size:13px; font-weight:700; color:var(--text2);
+    width:23px; height:23px; display:grid; place-items:center; border-radius:50%;
+  }
+  .day.sun .dnum, .day.hol .dnum{color:var(--exam)}
+  .day.sat .dnum{color:var(--down)}
+  .day.today .dnum{background:var(--accent); color:#fff}
+  .day.sel{border-color:var(--accent); background:var(--accent-soft)}
+  .day.sel.today .dnum{background:var(--accent-ink)}
+  .dots{display:flex; gap:2.5px; align-items:center; height:5px}
+  .dot{width:5px; height:5px; border-radius:50%; display:block}
+  .dot.c-exam{background:var(--exam)}
+  .dot.c-school{background:var(--school)}
+  .dot.c-vac{background:var(--vac)}
+  .dot.c-holiday{background:var(--holiday)}
+  .dot.c-personal{background:var(--personal)}
+  .dots .more{font-size:8px; font-weight:700; color:var(--muted); margin-left:1px}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line)}
+  .legend span{display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--muted); font-weight:600}
+  .legend i{width:7px; height:7px; border-radius:50%; display:block}
+  .legend .band{width:12px; height:7px; border-radius:3px; background:rgba(15,157,138,.28)}
+
+  /* ---------- day panel ---------- */
+  .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .panel-head h2{font-size:16px; font-weight:800; letter-spacing:-.3px}
+  .panel-head .wd{font-weight:700; color:var(--muted); font-size:13px}
+  .panel-head .sub{font-size:12px; color:var(--muted); margin-top:2px}
+  .evlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .evitem{
+    display:flex; align-items:flex-start; gap:9px;
+    background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:9px 10px;
+  }
+  .kbadge{
+    flex:0 0 auto; font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:7px; margin-top:1px;
+    background:var(--accent-soft); color:var(--accent-ink);
+  }
+  .kbadge.k-sj{background:rgba(15,157,138,.14); color:var(--vac)}
+  @media (prefers-color-scheme: dark){ .kbadge.k-sj{background:rgba(61,214,191,.16)} }
+  .kbadge.k-all{background:rgba(217,135,0,.15); color:var(--holiday)}
+  .evmain{flex:1; min-width:0}
+  .evtitle{font-size:13.5px; font-weight:700; letter-spacing:-.2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .evmeta{font-size:11.5px; color:var(--muted); margin-top:2px}
+  .tagmine{font-size:9.5px; font-weight:800; color:var(--accent-ink); background:var(--accent-soft); padding:1.5px 5px; border-radius:5px}
+  .del{
+    flex:0 0 auto; width:24px; height:24px; border-radius:8px; color:var(--muted);
+    display:grid; place-items:center; font-size:12px; background:transparent;
+  }
+  .del:active{background:var(--surface3)}
+  .empty{text-align:center; color:var(--muted); font-size:13px; padding:22px 8px}
+  .empty.small{padding:14px 8px; font-size:12.5px}
+
+  /* ---------- upcoming ---------- */
+  .uplist{list-style:none; margin:0; padding:0}
+  .upitem{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+  .upitem:first-child{border-top:0}
+  .update{
+    flex:0 0 42px; text-align:center; font-size:11px; font-weight:800; color:var(--muted); line-height:1.15;
+  }
+  .update b{display:block; font-size:13px; color:var(--text2)}
+  .upbody{flex:1; min-width:0}
+  .uptitle{font-size:13.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .upmeta{font-size:11.5px; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ddchip{
+    flex:0 0 auto; font-size:11px; font-weight:800; padding:4px 8px; border-radius:8px;
+    background:var(--surface3); color:var(--text2); min-width:46px; text-align:center;
+  }
+  .ddchip.hot{background:rgba(224,68,63,.13); color:var(--exam)}
+  @media (prefers-color-scheme: dark){ .ddchip.hot{background:rgba(255,115,110,.16)} }
+
+  /* ---------- money ---------- */
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .stat{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:10px 11px}
+  .stat span{display:block; font-size:11.5px; color:var(--muted); font-weight:600}
+  .stat b{display:block; font-size:16px; font-weight:800; letter-spacing:-.4px; margin-top:2px; word-break:break-all}
+  .stat.hero-stat{grid-column:1/-1; background:linear-gradient(135deg, var(--accent-soft), transparent); border-color:transparent}
+  .stat.hero-stat b{font-size:24px; color:var(--accent-ink)}
+  .up{color:var(--up)}
+  .down{color:var(--down)}
+  .flat{color:var(--muted)}
+
+  .rowline{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+  .rowline .lbl{font-size:13px; font-weight:600; color:var(--text2)}
+  .rowline .val{font-size:13.5px; font-weight:800}
+
+  .txlist{list-style:none; margin:6px 0 0; padding:0}
+  .txmonth{font-size:11.5px; font-weight:800; color:var(--muted); padding:12px 2px 5px; letter-spacing:.2px}
+  .tx{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+  .tx .tdate{flex:0 0 42px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .tx .tmain{flex:1; min-width:0}
+  .tx .tlabel{display:block; font-size:13.5px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tx .tsub{display:block; font-size:11px; color:var(--muted); margin-top:1px}
+  .tx .tamt{flex:0 0 auto; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums}
+  .tamt.in{color:var(--accent-ink)}
+  .tamt.out{color:var(--exam)}
+
+  /* ---------- stocks ---------- */
+  .acct-sum{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  .hold{
+    border:1px solid var(--line); background:var(--surface2); border-radius:13px; padding:11px 12px; margin-top:8px;
+  }
+  .hold-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .hold-name{font-size:14px; font-weight:800; letter-spacing:-.2px}
+  .hold-acts{display:flex; gap:4px}
+  .mini-btn{font-size:11px; font-weight:700; color:var(--muted); padding:4px 7px; border-radius:7px; background:var(--surface3)}
+  .hold-mid{font-size:11.5px; color:var(--muted); margin-top:3px}
+  .hold-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:9px; padding-top:9px; border-top:1px dashed var(--line2)}
+  .hold-grid span{display:block; font-size:10px; color:var(--muted); font-weight:700}
+  .hold-grid b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.3px; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  .cash-row{display:flex; align-items:center; gap:8px; margin-top:4px}
+  .cash-row .lbl{font-size:12.5px; font-weight:700; color:var(--text2); flex:0 0 auto}
+  .cash-row .unit{font-size:12px; font-weight:700; color:var(--muted); flex:0 0 auto}
+  .cash-row input{
+    flex:1; min-width:0; text-align:right; font-weight:800; font-size:14px;
+    background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:9px 11px;
+  }
+  input:focus{outline:2px solid var(--accent); outline-offset:-1px}
+
+  /* ---------- footer / tabbar ---------- */
+  .foot{text-align:center; padding:18px 14px 6px}
+  .ask{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    text-decoration:none; color:var(--accent-ink); background:var(--accent-soft);
+    border:1px solid transparent; border-radius:14px; padding:13px 16px;
+    font-size:14px; font-weight:800; letter-spacing:-.2px;
+  }
+  .ask:active{opacity:.8}
+  .note{font-size:11px; color:var(--muted); margin-top:9px; line-height:1.5}
+
+  .tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    display:flex; background:color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px);
+    border-top:1px solid var(--line);
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    max-width:1180px; margin:0 auto;
+  }
+  .tabbtn{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:5px 2px; border-radius:11px; font-size:11px; font-weight:700; color:var(--muted);
+  }
+  .tabbtn .ic{font-size:18px; line-height:1.15}
+  .tabbtn.on{color:var(--accent-ink); background:var(--accent-soft)}
+
+  /* ---------- modal ---------- */
+  .backdrop{
+    position:fixed; inset:0; z-index:40; background:rgba(10,12,18,.45);
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; transition:opacity .18s ease; padding:0;
+  }
+  .backdrop.show{opacity:1}
+  .backdrop[hidden]{display:none}
+  .sheet{
+    width:100%; max-width:520px; background:var(--surface);
+    border-radius:22px 22px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+    transform:translateY(14px); transition:transform .18s ease;
+    max-height:88vh; overflow-y:auto; box-shadow:0 -8px 40px rgba(0,0,0,.25);
+  }
+  .backdrop.show .sheet{transform:translateY(0)}
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .sheet-head h3{font-size:16px; font-weight:800; letter-spacing:-.3px}
+  .field{display:block; margin-bottom:11px}
+  .field > span{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px}
+  .field input{
+    width:100%; background:var(--surface2); border:1px solid var(--line); border-radius:11px;
+    padding:11px 12px; font-size:15px; font-weight:600;
+  }
+  .field input::placeholder{color:var(--muted); font-weight:500}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .modal-actions{display:flex; gap:8px; margin-top:14px}
+  .modal-actions .btn{flex:1; padding:12px}
+  .confirm-msg{font-size:14px; color:var(--text2); line-height:1.55; padding:4px 2px 6px}
+
+  /* ---------- 기말·기출 ---------- */
+  .exam-hero{padding:14px}
+  .exam-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .exam-title{font-size:16px; font-weight:800; letter-spacing:-.3px; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .exam-dday{display:inline-block; font-size:12.5px; font-weight:800; color:#fff; background:var(--exam); border-radius:8px; padding:2px 8px}
+  .exam-dday.past{background:var(--surface3); color:var(--muted)}
+  .exam-sub{font-size:12px; color:var(--muted); margin-top:3px}
+  .badge{
+    font-size:11.5px; font-weight:800; color:var(--holiday); background:rgba(217,135,0,.12);
+    border:1px solid rgba(217,135,0,.28); border-radius:11px; padding:8px 10px; line-height:1.45;
+  }
+  .badge span{display:block; font-weight:600; color:var(--muted); font-size:10.5px; margin-top:1px}
+  .exam-chips{flex-wrap:wrap; margin-top:12px}
+  .subj-grid{display:grid; gap:10px}
+  .subj-card{
+    text-align:left; width:100%; background:var(--surface); border:1px solid var(--line);
+    border-left:3px solid var(--c); border-radius:14px; padding:12px 13px; box-shadow:var(--shadow-sm);
+  }
+  .subj-card:active{background:var(--surface2)}
+  .sc-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .sc-name{font-size:15px; font-weight:800; letter-spacing:-.2px}
+  .sc-w{font-size:11px; font-weight:700; color:var(--muted)}
+  .sc-scope{font-size:11.5px; color:var(--text2); margin-top:5px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .sc-bar{height:5px; border-radius:99px; background:var(--surface3); margin-top:9px; overflow:hidden}
+  .sc-bar i{display:block; height:100%; background:var(--c); border-radius:99px}
+  .sc-foot{display:flex; justify-content:space-between; gap:8px; font-size:11px; font-weight:700; color:var(--muted); margin-top:6px}
+
+  .exam-grid{display:flex; flex-direction:column; gap:12px}
+  .exam-left{display:contents}
+  .exam-range{order:1}
+  .exam-quiz{order:2}
+  .exam-chk{order:3}
+  .kv{display:flex; gap:9px; padding:6px 0; border-top:1px solid var(--line); font-size:12.5px}
+  .kv:first-of-type{border-top:0}
+  .kv span{flex:0 0 58px; font-weight:700; color:var(--muted); font-size:12px}
+  .kv b{flex:1; min-width:0; font-weight:600; color:var(--text2); line-height:1.5; word-break:keep-all}
+  .caution{font-size:11.5px; color:var(--holiday); line-height:1.55; margin-top:8px; background:rgba(217,135,0,.09); border-radius:10px; padding:8px 9px; word-break:keep-all}
+
+  .chklist{display:flex; flex-direction:column; gap:2px}
+  .chk{display:flex; align-items:flex-start; gap:9px; text-align:left; padding:8px 4px; border-radius:9px}
+  .chk:active{background:var(--surface2)}
+  .chk .box{
+    flex:0 0 20px; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line2);
+    display:grid; place-items:center; font-size:12px; font-weight:800; color:#fff; margin-top:1px;
+  }
+  .chk .ct{flex:1; font-size:12.5px; line-height:1.45; color:var(--text2)}
+  .chk.on .box{background:var(--accent); border-color:var(--accent)}
+  .chk.on .ct{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--line2)}
+
+  .score-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:var(--surface2); border-radius:12px; padding:9px 11px}
+  .score-bar > div:first-child{font-size:12.5px; font-weight:700; color:var(--text2)}
+  .score-bar b{font-size:16px; font-weight:800; color:var(--accent-ink)}
+  .score-bar span{font-weight:700; color:var(--muted); font-size:11.5px}
+  .score-acts{display:flex; gap:5px}
+  .exam-note{font-size:11px; color:var(--muted); line-height:1.5; margin:8px 0 2px}
+
+  .qcard{border-top:1px solid var(--line); padding:13px 0 4px; margin-top:4px}
+  .qcard:first-of-type{border-top:0}
+  .qmeta{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:6px}
+  .qnum{font-size:11.5px; font-weight:800; color:#fff; background:var(--accent); border-radius:6px; padding:1.5px 6px}
+  .qtag{font-size:10.5px; font-weight:700; color:var(--muted); background:var(--surface3); border-radius:6px; padding:2px 6px}
+  .qtag.lv{color:var(--accent-ink); background:var(--accent-soft)}
+  .qtag.short{color:var(--holiday); background:rgba(217,135,0,.13)}
+  .qstem{font-size:13.5px; font-weight:600; color:var(--text); line-height:1.55; white-space:normal; word-break:keep-all}
+  .qtable{width:100%; border-collapse:collapse; margin:8px 0 2px; font-size:12px}
+  .qtable th,.qtable td{border:1px solid var(--line); padding:5px 7px; text-align:center}
+  .qtable th{background:var(--surface2); font-weight:800; color:var(--text2); font-size:11.5px}
+  .choices{display:flex; flex-direction:column; gap:5px; margin-top:9px}
+  .choice{
+    display:flex; align-items:flex-start; gap:7px; text-align:left;
+    background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:8px 10px;
+    font-size:13px; color:var(--text2); line-height:1.45;
+  }
+  .choice:active{background:var(--surface3)}
+  .choice .cnum{flex:0 0 auto; font-weight:800; color:var(--muted)}
+  .choice .ctext{flex:1; min-width:0}
+  .choice.answer{border-color:var(--vac); background:rgba(15,157,138,.10)}
+  .choice.answer .cnum{color:var(--vac)}
+  @media (prefers-color-scheme: dark){ .choice.answer{background:rgba(61,214,191,.14)} }
+  .choice.wrong{border-color:var(--exam); background:rgba(224,68,63,.09)}
+  .choice.wrong .cnum{color:var(--exam)}
+  .choice.picked{box-shadow:inset 0 0 0 1.5px currentColor}
+  .fb{margin-top:9px; border-radius:11px; padding:9px 11px; font-size:12px; line-height:1.55; color:var(--text2)}
+  .fb b{display:inline-block; font-size:11.5px; border-radius:6px; padding:1px 6px; margin-right:6px; color:#fff}
+  .fb.ok{background:rgba(15,157,138,.09); border:1px solid rgba(15,157,138,.25)}
+  .fb.ok b{background:var(--vac)}
+  .fb.no{background:rgba(224,68,63,.08); border:1px solid rgba(224,68,63,.22)}
+  .fb.no b{background:var(--exam)}
+  .fb.model{background:var(--surface2); border:1px solid var(--line)}
+  .fb.model b{background:var(--accent)}
+  .fb p{margin-top:5px}
+  .fb .fbsub{color:var(--muted); font-size:11.5px}
+  .shortbox{
+    width:100%; margin-top:9px; background:var(--surface2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 11px; font-size:13px; line-height:1.5; resize:vertical; font-family:inherit;
+  }
+  .qfoot{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px}
+  .btn.ok.on{background:var(--vac); border-color:var(--vac); color:#fff}
+  .btn.no.on{background:var(--exam); border-color:var(--exam); color:#fff}
+  .selfmark{font-size:11px; font-weight:800; color:var(--muted)}
+  .selfmark.o{color:var(--vac)}
+  .selfmark.x{color:var(--exam)}
+
+  /* ---------- wide ---------- */
+  @media (min-width:900px){
+    .exam-grid{flex-direction:row; align-items:flex-start; gap:16px}
+    .exam-left{display:flex; flex-direction:column; gap:16px; flex:0 0 41%; min-width:0}
+    .exam-left .card + .card{margin-top:0}
+    .exam-quiz{flex:1 1 auto; min-width:0}
+    .subj-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  }
+  @media (min-width:1100px){
+    .subj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:900px){
+    body{font-size:15px}
+    .wrap{padding:0 22px}
+    .hero h1{font-size:22px}
+    .dday{grid-template-columns:repeat(4,1fr); gap:12px}
+    .tabbar{justify-content:center; gap:4px}
+    .tabbtn{flex:0 1 190px}
+    .cal-layout{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr); gap:16px; align-items:start}
+    .cal-layout .side{position:sticky; top:16px}
+    .cal-layout .side .card:first-child{margin-top:0}
+    .day{aspect-ratio:auto; height:76px}
+    .day .dnum{font-size:14px}
+    .money-layout{display:grid; grid-template-columns:minmax(280px,360px) minmax(0,1fr); gap:16px; align-items:start}
+    .money-layout .card + .card{margin-top:0}
+    .stock-layout{display:grid; grid-template-columns:minmax(280px,380px) minmax(0,1fr); gap:16px; align-items:start}
+    .stock-layout .card + .card{margin-top:0}
+    .stat-grid{grid-template-columns:1fr 1fr}
+    .sheet{border-radius:22px; margin-bottom:6vh; max-height:82vh}
+    .backdrop{align-items:center}
+    .txlist,.hold{max-width:none}
+  }
+  @media (min-width:1100px){
+    .day{height:84px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>👨‍👧‍👦 서윤·서준 일정표</h1>
+      <div class="today-label" id="todayLabel"></div>
+    </div>
+    <div class="dday" id="ddayStrip"></div>
+    <div class="meet" role="note" aria-label="이번 주 만남 시간">
+      <span class="meet-ic" aria-hidden="true">🤝</span>
+      <div class="meet-tx">
+        <strong class="meet-main">이번 주 만남 시간 : 일요일 오후 3시</strong>
+        <span class="meet-sub">2026년 12월 6일 (일) 15:00</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ TAB 1 : 달력 ============ -->
+  <section class="pane on" id="pane-cal">
+    <div class="cal-layout">
+      <div>
+        <div class="card cal-card">
+          <div class="cal-head">
+            <button class="icon-btn" id="prevMonth" aria-label="이전 달">‹</button>
+            <div class="cal-title" id="calTitle">2026년 12월</div>
+            <button class="icon-btn" id="nextMonth" aria-label="다음 달">›</button>
+          </div>
+          <div class="month-chips" id="monthChips"></div>
+          <div class="filters" id="kidFilters">
+            <button class="chip on" data-filter="all">전체</button>
+            <button class="chip" data-filter="sy">서윤</button>
+            <button class="chip" data-filter="sj">서준</button>
+          </div>
+          <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="legend">
+            <span><i class="dot c-exam"></i>시험</span>
+            <span><i class="dot c-school"></i>학교</span>
+            <span><i class="dot c-vac"></i>방학</span>
+            <span><i class="dot c-holiday"></i>공휴일</span>
+            <span><i class="dot c-personal"></i>개인</span>
+            <span><i class="band"></i>두 아이 방학 겹침</span>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="card" id="dayPanel"></div>
+        <div class="card" id="upcoming"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 : 용돈 ============ -->
+  <section class="pane" id="pane-money">
+    <div class="money-layout">
+      <div>
+        <div class="card">
+          <div class="card-h">
+            <h2>용돈 관리</h2>
+            <span class="sub" id="moneyKidName">서윤</span>
+          </div>
+          <div class="seg kid" id="moneyKidSeg">
+            <button class="on" data-v="sy">서윤</button>
+            <button data-v="sj">서준</button>
+          </div>
+          <div class="stat-grid" id="moneyStats"></div>
+          <div class="rowline" id="moneyBaseRow"></div>
+          <button class="btn block primary" id="addTxBtn" style="margin-top:12px">+ 내역 추가</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-h">
+            <h2>입출금 내역</h2>
+            <span class="sub" id="txCount"></span>
+          </div>
+          <div id="txWrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4 : 기말·기출 ============ -->
+  <section class="pane" id="pane-exam">
+    <div class="card exam-hero">
+      <div class="exam-top">
+        <div>
+          <div class="exam-title">📝 서윤 기말고사 <span class="exam-dday" id="examDday">D-11</span></div>
+          <div class="exam-sub">2026.12.14(월)~12.16(수) · 태랑중 2학년 · 지필 5과목</div>
+        </div>
+        <div class="badge">⏳ 세부 쪽수·시간표 실시계획 가정통신문 대기 중<span>1시간마다 학교 누리집 확인 중</span></div>
+        <button class="btn sm" type="button" onclick="window.print()">🖨 인쇄하기 (PDF 저장)</button>
+      </div>
+      <div class="filters exam-chips" id="examChips">
+        <button class="chip on" data-sub="all">전체</button>
+        <button class="chip" data-sub="ko">국어</button>
+        <button class="chip" data-sub="en">영어</button>
+        <button class="chip" data-sub="ma">수학</button>
+        <button class="chip" data-sub="sc">과학</button>
+        <button class="chip" data-sub="tg">기술·가정</button>
+      </div>
+    </div>
+    <div id="examBody" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ============ TAB 3 : 주식 ============ -->
+  <section class="pane" id="pane-stock">
+    <div class="stock-layout">
+      <div>
+        <div class="card">
+          <div class="card-h">
+            <h2>전체 합산</h2>
+            <span class="sub">두 계좌</span>
+          </div>
+          <div class="acct-sum" id="stockTotal"></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-h">
+            <h2>계좌</h2>
+            <span class="sub" id="stockKidName">서윤 계좌</span>
+          </div>
+          <div class="seg kid" id="stockKidSeg">
+            <button class="on" data-v="sy">서윤</button>
+            <button data-v="sj">서준</button>
+          </div>
+          <div class="cash-row">
+            <span class="lbl">예수금</span>
+            <input type="text" inputmode="numeric" data-money id="cashInput" placeholder="0" aria-label="예수금">
+            <span class="unit">원</span>
+          </div>
+          <div class="acct-sum" id="acctSummary" style="margin-top:10px"></div>
+          <button class="btn block primary" id="addHoldBtn" style="margin-top:12px">+ 종목 추가</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-h">
+            <h2>보유 종목</h2>
+            <span class="sub" id="holdCount"></span>
+          </div>
+          <div id="holdWrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="ask">여기서 추가·수정한 일정·용돈·주식 내역은 이 브라우저에만 저장됩니다</div>
+    <p class="note" style="margin-top:8px">다른 기기나 브라우저에서는 보이지 않으니, 옮길 때는 같은 파일을 그 기기에서 열어 다시 입력해 주세요.</p>
+    <p class="note">기본 학사일정은 NEIS 2026학년도 기준입니다. 여기서 직접 추가·수정한 내용만 저장되며, 학사일정 원본은 바뀌지 않습니다.<br>기말·기출 탭의 범위는 태랑중 2026학년도 2학기 평가계획·교수학습 계획(11.3. 수정) 기준입니다.</p>
+  </footer>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-tab="cal"><span class="ic">📅</span>달력·일정</button>
+  <button class="tabbtn" data-tab="money"><span class="ic">💰</span>용돈</button>
+  <button class="tabbtn" data-tab="stock"><span class="ic">📈</span>주식계좌</button>
+  <button class="tabbtn" data-tab="exam"><span class="ic">📝</span>기말·기출</button>
+</nav>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">제목</h3>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 유틸 ================= */
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const toKey = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  const parseKey = (k) => { const p = String(k).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  const todayKey = () => toKey(new Date());
+  const curMonth = () => todayKey().slice(0, 7);
+  const diffDays = (a, b) => Math.round((parseKey(a) - parseKey(b)) / 86400000);
+  const WD = ["일","월","화","수","목","금","토"];
+  const num = (s) => { const n = Number(String(s == null ? "" : s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
+  const won = (n) => (Math.round(Number(n) || 0)).toLocaleString("ko-KR");
+  const KRW = (n) => won(n) + "원";
+  const signedKRW = (n) => { const v = Math.round(Number(n) || 0); return (v > 0 ? "+" : v < 0 ? "-" : "") + won(Math.abs(v)) + "원"; };
+  const signedPct = (n) => { const v = Number(n) || 0; return (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2) + "%"; };
+  const cls4 = (n) => (n > 0 ? "up" : n < 0 ? "down" : "flat");
+  const uid = () => "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function dayLabel(k, withDow) {
+    const d = parseKey(k);
+    return (d.getMonth() + 1) + "." + d.getDate() + (withDow ? "(" + WD[d.getDay()] + ")" : "");
+  }
+  function rangeText(ev) {
+    if (!ev.end || ev.end === ev.start) return dayLabel(ev.start, true);
+    const a = parseKey(ev.start), b = parseKey(ev.end);
+    if (a.getFullYear() !== b.getFullYear()) return dayLabel(ev.start, false) + " ~ " + b.getFullYear() + "." + dayLabel(ev.end, false);
+    return dayLabel(ev.start, false) + " ~ " + dayLabel(ev.end, true);
+  }
+
+  function lsGet(key, fb) {
+    try { const raw = localStorage.getItem(key); if (raw === null) return fb; const v = JSON.parse(raw); return v === null ? fb : v; }
+    catch (e) { return fb; }
+  }
+  function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  /* ================= 데이터 ================= */
+  const KIDS = { sy: { name: "서윤", full: "서윤(태랑중2)" }, sj: { name: "서준", full: "서준(태랑초6)" }, all: { name: "공통" } };
+  const CATS = { exam: { label: "시험" }, school: { label: "학교" }, vac: { label: "방학" }, holiday: { label: "공휴일" }, personal: { label: "개인" } };
+  const CAT_ORDER = { exam: 0, school: 1, vac: 2, holiday: 3, personal: 4 };
+
+  // NEIS 기준 기본 학사일정 — localStorage에 절대 쓰지 않는다(초기 진입 시 덮어쓰기 방지)
+  const BASE_EVENTS = [
+    { id: "all-meet-1206", kid: "all", start: "2026-12-06", end: "",        title: "이번 주 만남 시간 (오후 3시)", cat: "personal" },
+    { id: "sy-exam",    kid: "sy", start: "2026-12-14", end: "2026-12-16", title: "2학기 기말고사", cat: "exam" },
+    { id: "sy-day",     kid: "sy", start: "2026-12-18", end: "",           title: "학급체험의 날", cat: "school" },
+    { id: "sy-club",    kid: "sy", start: "2026-12-21", end: "",           title: "동아리 평가", cat: "school" },
+    { id: "sy-fest",    kid: "sy", start: "2026-12-24", end: "",           title: "송림제 (학교 축제)", cat: "school" },
+    { id: "sy-vote",    kid: "sy", start: "2026-12-30", end: "",           title: "학생회장선거", cat: "school" },
+    { id: "sy-end",     kid: "sy", start: "2027-01-07", end: "",           title: "1·2학년 종업식", cat: "school" },
+    { id: "sy-vac",     kid: "sy", start: "2027-01-08", end: "2027-02-28", title: "겨울방학 (52일)", cat: "vac" },
+
+    { id: "sj-vacday",  kid: "sj", start: "2026-12-30", end: "",           title: "겨울방학식", cat: "school" },
+    { id: "sj-vac",     kid: "sj", start: "2026-12-31", end: "2027-01-29", title: "겨울방학 (30일)", cat: "vac" },
+    { id: "sj-open",    kid: "sj", start: "2027-02-01", end: "",           title: "겨울개학식", cat: "school" },
+    { id: "sj-grad",    kid: "sj", start: "2027-02-11", end: "",           title: "6학년 졸업식", cat: "school" },
+    { id: "sj-endvac",  kid: "sj", start: "2027-02-12", end: "2027-02-26", title: "학년말 방학 (15일)", cat: "vac" },
+
+    { id: "all-xmas",   kid: "all", start: "2026-12-25", end: "",          title: "성탄절", cat: "holiday" },
+    { id: "all-new",    kid: "all", start: "2027-01-01", end: "",          title: "신정", cat: "holiday" },
+    { id: "all-lunar",  kid: "all", start: "2027-02-07", end: "2027-02-10", title: "설 연휴", cat: "holiday" }
+  ];
+
+  const DDAY_CARDS = [
+    { label: "서윤 기말고사", start: "2026-12-14", end: "2026-12-16", sub: "12/14~16 · 태랑중2", tone: "var(--exam)" },
+    { label: "서준 방학식",   start: "2026-12-30", end: "2026-12-30", sub: "12/30(수) · 태랑초6", tone: "var(--school)" },
+    { label: "공통 방학",     start: "2027-01-08", end: "2027-01-29", sub: "1/8~1/29 · 22일", tone: "var(--vac)" },
+    { label: "서준 졸업식",   start: "2027-02-11", end: "2027-02-11", sub: "2027.2.11(목)", tone: "var(--holiday)" }
+  ];
+
+  const MONTHS = ["2026-12", "2027-01", "2027-02"];
+
+  // 기말고사 범위·기출 데이터 — downloads/seoyoon-finals-2026-2 의 문항과 같습니다.
+  /*EXAM_DATA_START*/
+  const EXAM_DATA = [{"id":"ko","name":"국어","weight":"30%","method":"선택형 100%(100점)","scope":"1(2) 문학 속의 삶 · 2(1) 글과 자료 평가하며 읽기 · 2(2) 복합양식 자료를 활용하여 글 쓰기 · 4(1) 점검하고 조정하며 읽기 · 4(2) 현실을 재현하는 매체 자료","caution":"1(2) 문학 속의 삶은 국어B(김봉규 선생님) 9월 진도라 중간고사 범위였을 수 있습니다. 기말 평가계획에는 3(2)·4(1)·4(2)·2(1)·2(2)가 잡혀 있으니, 문학 감상 문항은 참고용으로 푸세요.","colors":"#3d5afe","checklist":[{"id":"ko-1","text":"1(2) 문학 속의 삶 — 작품에 반영된 사회·문화적 상황 파악"},{"id":"ko-2","text":"2(1) 글과 자료 평가하며 읽기 — 타당성·신뢰성 평가"},{"id":"ko-3","text":"2(1) 표현 방법의 적절성 — 그래프·통계의 왜곡 찾기"},{"id":"ko-4","text":"2(2) 복합양식 자료를 활용하여 글 쓰기 — 자료 선별과 출처 표시"},{"id":"ko-5","text":"4(1) 점검하고 조정하며 읽기 — 읽기 과정 점검 질문 만들기"},{"id":"ko-6","text":"4(1) 독서 상황·수준에 맞는 글 선정하기"},{"id":"ko-7","text":"4(2) 현실을 재현하는 매체 자료 — 광고의 선택과 배제"},{"id":"ko-8","text":"3(2) 갈등을 조정하는 대화 — 감정·바람을 진솔하게 표현하기"}],"questions":[{"id":"ko-01","unit":"1(2) 문학 속의 삶","level":"기본","type":"mc","stem":"다음 글을 읽고 물음에 답하시오.\n\n아버지는 새벽 네 시에 일어나 도시락을 쌌다. 굴뚝에서 뿜어 나온 연기가 골짜기를 덮으면, 골목 어귀에 모인 아낙들이 그 연기를 한참 올려다보았다. “오늘도 무사해야 할 텐데.” 탄광촌의 아침은 그렇게 시작되었다. 아이들은 연기가 걷히는 시간을 세며 학교에 갔다. 마을 사람들은 서로의 집 형편을 몰라도, 굴뚝의 연기만은 함께 보았다.\n\n이 작품에 반영된 사회·문화적 상황으로 가장 적절한 것은?","table":null,"choices":["전쟁으로 가족이 흩어지고 이산의 아픔을 겪는 모습이 나타난다.","산업화 과정에서 형성된 탄광촌 사람들의 삶과 공동체적 연대가 나타난다.","외국인 노동자가 늘어나며 다문화 가정이 생겨나는 모습이 나타난다.","정보화 사회로 접어들며 새로운 매체가 일상에 자리 잡는 모습이 나타난다.","농촌을 떠나 도시에서 새로운 직업을 구하는 청년의 좌절이 나타난다."],"answer":2,"answerText":"","explain":"굴뚝의 연기, 탄광촌, 새벽에 도시락을 싸는 아버지, 연기를 함께 올려다보는 이웃의 모습에서 산업화 시기 탄광촌 공동체의 삶과 연대가 드러난다. 전쟁·이산, 다문화, 정보화, 도시 이주는 이 글의 배경과 맞지 않는다."},{"id":"ko-02","unit":"1(2) 문학 속의 삶","level":"보통","type":"mc","stem":"위 글에서 사회·문화적 상황이 인물의 삶에 영향을 준 방식으로 가장 적절한 것은?","table":null,"choices":["공동체가 겪는 불안이 인물의 일상과 정서에 스며들어 있다.","인물의 갈등이 오로지 개인의 성격 차이에서 비롯된다.","인물이 시대 상황과 무관하게 개인의 행복만을 추구한다.","사회적 상황이 배경으로만 제시되고 인물과 상호 작용하지 않는다.","시대적 배경이 구체적으로 드러나지 않아 사회·문화적 상황을 알 수 없다."],"answer":1,"answerText":"","explain":"‘오늘도 무사해야 할 텐데’라는 이웃의 말과 연기를 함께 바라보는 장면은, 위험한 노동을 하는 공동체의 불안이 인물들의 일상과 정서에 자연스럽게 배어 있음을 보여 준다. 배경은 인물의 삶과 분리된 장식이 아니라 정서를 만들어 내는 힘으로 작용한다."},{"id":"ko-03","unit":"2(1) 글과 자료 평가하며 읽기","level":"보통","type":"mc","stem":"다음 자료를 평가한 내용으로 가장 적절한 것은?\n\n<자료> ○○시는 ‘관내 중학생 500명’을 대상으로 하루 독서 시간을 조사하였다. 조사는 2026년 9월 한 달 동안 온라인 설문으로 실시되었고, 결과는 시 교육청 누리집에 공개되었다. 응답자 가운데 62%가 ‘하루 30분 미만’이라고 답했다.","table":null,"choices":["자료의 신뢰성을 판단하려면 조사 대상과 시기, 방법을 먼저 확인해야 한다.","교육청이 공개한 자료이므로 조사 방법을 따질 필요가 없다.","응답자 수가 많을수록 신뢰도가 낮아지므로 500명은 부적절하다.","퍼센트로 제시된 자료는 신뢰할 수 없으므로 수치를 쓰지 않아야 한다.","조사 결과가 공개되었으므로 표본이 대표성을 갖는지는 문제되지 않는다."],"answer":1,"answerText":"","explain":"자료의 신뢰성은 누가(조사 대상), 언제·어떻게(시기·방법), 얼마나 대표성 있게 조사했는지를 확인해 판단한다. 공개 여부나 기관의 이름만으로 신뢰성이 보장되지 않는다."},{"id":"ko-04","unit":"2(1) 표현 방법의 적절성","level":"심화","type":"mc","stem":"다음 광고 자료를 평가한 내용으로 적절하지 않은 것은?\n\n<자료> “우리 학원 수강생의 95%가 성적이 올랐습니다!” 광고의 그래프는 세로축을 90점부터 시작해 92점에서 95점으로의 변화를 가파른 상승처럼 보이게 하였다. 조사 대상은 ‘수강생 가운데 설문에 응답한 40명’이었다.","table":null,"choices":["세로축을 90점부터 시작해 작은 변화가 크게 보이도록 과장하였다.","설문에 응답한 학생만을 대상으로 삼아 전체 수강생의 결과로 일반화하기 어렵다.","‘성적이 올랐다’의 판단 기준(어떤 시험, 몇 점 상승)이 제시되어 있지 않다.","수강생 수와 응답자 수를 함께 밝혀 독자가 스스로 판단하게 해야 한다.","수치가 정확히 제시되었으므로 광고의 표현 방식은 문제가 없다."],"answer":5,"answerText":"","explain":"수치가 정확해도 축을 임의로 잘라 과장하거나, 응답자만 골라 전체로 일반화하면 독자를 오도한다. 따라서 ⑤가 적절하지 않은 평가이다."},{"id":"ko-05","unit":"2(1) 글과 자료 평가하며 읽기","level":"보통","type":"mc","stem":"다음 글의 주장과 근거를 평가한 내용으로 가장 적절한 것은?\n\n“우리 학교에도 교내 자전거 대여소를 만들어야 한다. 서울시가 운영하는 공공 자전거의 이용 건수가 지난해보다 20% 늘었기 때문이다.”","table":null,"choices":["근거가 주장과 전혀 관련이 없으므로 주장은 성립하지 않는다.","다른 지역의 사례가 우리 학교에도 해당하는지 뒷받침할 근거가 더 필요하다.","수치가 제시되었으므로 근거의 타당성을 더 따질 필요가 없다.","주장이 분명하지 않으므로 근거를 먼저 바꾸어야 한다.","이용 건수가 늘었다는 사실만으로 우리 학교 학생의 요구가 증명된다."],"answer":2,"answerText":"","explain":"서울시 공공 자전거 이용 증가는 관련 있는 근거이긴 하지만, 우리 학교의 통학 거리·학생 수요·주차 공간 같은 조건이 다르므로 그대로 적용할 수 있는지 확인하는 근거가 더 필요하다."},{"id":"ko-06","unit":"2(2) 복합양식 자료를 활용하여 글 쓰기","level":"보통","type":"mc","stem":"‘학교 급식 잔반 줄이기’를 주장하는 글을 쓰려고 한다. 복합양식 자료를 활용하는 방법으로 적절하지 않은 것은?","table":null,"choices":["통계 자료를 쓸 때에는 조사 기관과 조사 시기를 함께 밝힌다.","사진이나 그림은 주장과 관련 있는 것만 골라 배치한다.","자료의 내용을 그대로 옮겨 오고 출처는 생략한다.","그래프의 수치와 글의 내용이 어긋나지 않게 한다.","자료가 뜻하는 바를 독자가 알 수 있도록 짧은 설명을 덧붙인다."],"answer":3,"answerText":"","explain":"복합양식 자료를 활용할 때에는 출처를 밝혀 신뢰성을 확보해야 한다. 자료를 그대로 옮기고 출처를 생략하면 표절이 되고, 독자가 자료의 근거를 확인할 수도 없다."},{"id":"ko-07","unit":"2(2) 복합양식 자료를 활용하여 글 쓰기","level":"심화","type":"short","stem":"다음 조건에 맞게 2~3문장으로 쓰시오.\n\n<조건> ① 다음 통계 자료를 1개 이상 활용할 것 ② 자료의 출처를 밝힐 것 ③ 급식 잔반을 줄이자는 주장을 담을 것\n\n<자료> 교육부 조사(2025)에 따르면, 우리나라 학교 급식의 1인당 하루 평균 잔반량은 100g이었다.","table":null,"choices":[],"answer":0,"answerText":"예시 답안: 교육부 조사(2025)에 따르면 우리나라 학교 급식의 1인당 하루 평균 잔반량은 100g이다. 이는 학생 한 명이 하루에 밥 한 공기 가까운 양을 버린다는 뜻이다. 그러므로 우리 학교도 먹을 만큼만 받는 급식 문화를 만들어 잔반을 줄여야 한다.","explain":"채점 기준 — ① 자료의 수치(1인당 하루 100g)를 활용했는가 ② 출처(교육부, 2025)를 밝혔는가 ③ 잔반을 줄이자는 주장이 분명한가. 세 요소가 모두 드러나면 만점."},{"id":"ko-08","unit":"4(1) 점검하고 조정하며 읽기","level":"기본","type":"mc","stem":"설명하는 글을 읽는 도중에 자신의 읽기 과정을 점검하기 위한 질문으로 가장 적절한 것은?","table":null,"choices":["이 글에는 모두 몇 개의 문단이 있는가?","내가 이 글을 읽는 목적은 무엇이고, 핵심 내용을 제대로 파악했는가?","이 글을 쓴 사람은 몇 살인가?","이 글에서 가장 긴 문장은 어느 것인가?","이 글의 글자 수는 몇 자인가?"],"answer":2,"answerText":"","explain":"읽기 과정 점검은 읽기 목적에 비추어 이해가 되었는지, 모르는 부분은 없는지, 전략을 바꿀 필요는 없는지를 스스로 묻는 활동이다. 문단 수·글자 수·글쓴이의 나이는 점검 질문으로 적절하지 않다."},{"id":"ko-09","unit":"4(1) 독서 상황·수준에 맞는 글 선정","level":"보통","type":"mc","stem":"환경 공학에 관심이 많은 학생이 진로 탐색을 위해 읽을 책을 고르려 한다. 가장 적절한 선정 기준은?","table":null,"choices":["친구들이 재미있다고 말한 소설을 고른다.","내용이 어려워도 두꺼운 전문 서적을 고른다.","관심 분야이면서 설명이 쉽고 출처가 분명한 책을 고른다.","표지가 눈에 띄는 책을 고른다.","가장 최근에 팔린 책이면 분야는 상관하지 않는다."],"answer":3,"answerText":"","explain":"독서 상황과 수준에 맞는 글을 고를 때에는 관심·목적에 맞는지, 이해 가능한 수준인지, 정보의 출처가 믿을 만한지를 함께 살핀다."},{"id":"ko-10","unit":"4(2) 현실을 재현하는 매체 자료","level":"보통","type":"mc","stem":"다음 광고를 분석한 내용으로 가장 적절한 것은?\n\n화장품 광고는 모델의 얼굴만 크게 비추고, 사용 전후 사진의 촬영 조건(조명·보정 여부)은 밝히지 않았다. 배경 음악은 밝고 빠른 곡을 사용했다.","table":null,"choices":["현실을 있는 그대로 전달하므로 객관적인 정보라고 볼 수 있다.","일부만 선택해 보여 주고 조건을 숨겨 실제보다 좋아 보이게 한다.","배경 음악은 제품의 효능과 직접 관련이 있으므로 근거가 된다.","얼굴을 크게 보여 주었으므로 정보의 누락은 없다.","사용 전후 사진은 항상 같은 조건에서 촬영되므로 문제가 없다."],"answer":2,"answerText":"","explain":"매체 자료는 대상을 재현할 때 무엇을 선택하고 무엇을 배제하는지에 따라 의미가 달라진다. 촬영 조건을 숨기고 결과만 클로즈업하면 실제보다 좋아 보이게 하는 재현이다."}]},{"id":"en","name":"영어","weight":"30%","method":"선택형 80%(80점) + 서·논술형 20%(20점)","scope":"Lesson 7. Let's Enjoy Festivals · Lesson 8. Time Travel — 교과서는 동아출판(윤정미)","caution":"서·논술형 20%가 있으므로 어법 문제뿐 아니라 <조건> 영작(어순·시제·철자)까지 손으로 써 보세요.","colors":"#0f9d8a","checklist":[{"id":"en-1","text":"L7 어휘 — festival, parade, harvest, lantern, tradition"},{"id":"en-2","text":"L7 의사소통 — 선호 묻고 답하기 / 이유 묻고 답하기"},{"id":"en-3","text":"L7 문법 — 가주어 it (It is ~ to부정사)"},{"id":"en-4","text":"L7 문법 — 5형식 call A B (목적어 + 명사)"},{"id":"en-5","text":"L7 본문 — Seasonal Festivals Around the World"},{"id":"en-6","text":"L8 어휘 — whisper, calm, panic, huge, foolish"},{"id":"en-7","text":"L8 문법 — 현재완료 (경험·완료·계속)"},{"id":"en-8","text":"L8 문법 — -thing + 형용사 어순"},{"id":"en-9","text":"L8 문법 — to부정사의 형용사적 용법 / 목적격보어"},{"id":"en-10","text":"L8 본문 — A Butterfly That Changed the Future"},{"id":"en-11","text":"서술형 — 조건 영작 (현재완료 + such)"}],"questions":[{"id":"en-01","unit":"L7 어휘","level":"기본","type":"mc","stem":"다음 영영풀이에 해당하는 단어는?\n\na public celebration in which many people walk or march through the streets, often with music and costumes","table":null,"choices":["parade","harvest","lantern","tradition","season"],"answer":1,"answerText":"","explain":"parade = 거리 행진, 퍼레이드. harvest(수확), lantern(등), tradition(전통), season(계절)은 뜻이 다르다."},{"id":"en-02","unit":"L8 어휘","level":"기본","type":"mc","stem":"다음 영영풀이에 해당하는 단어는?\n\nto speak in a very quiet voice so that only people close to you can hear","table":null,"choices":["shout","whisper","announce","scream","breathe"],"answer":2,"answerText":"","explain":"whisper = 속삭이다. shout·scream은 큰 소리로 외치다, announce는 알리다, breathe는 숨 쉬다."},{"id":"en-03","unit":"L7 문법 가주어 it","level":"보통","type":"mc","stem":"다음 두 문장의 의미가 같도록 빈칸에 들어갈 말을 바르게 짝지은 것은?\n\nTo learn about other cultures is interesting.\n= ____ is interesting ____ ____ about other cultures.","table":null,"choices":["It – learn","It – to learn","That – to learn","It – learning","This – learn"],"answer":2,"answerText":"","explain":"to부정사(진주어)가 주어로 오면 길어지므로 It을 가주어로 두고 진주어 to learn을 뒤로 보낸다. → It is interesting to learn about other cultures."},{"id":"en-04","unit":"L7 문법 call A B","level":"보통","type":"mc","stem":"다음 중 어법상 옳은 문장은?","table":null,"choices":["People call it the Splash Festival.","People call it as the Splash Festival.","People call the Splash Festival to it.","People call it is the Splash Festival.","People call it the Splash Festival is fun."],"answer":1,"answerText":"","explain":"call은 5형식 동사로 call + 목적어 + 목적격 보어(명사) 형태를 쓴다. People call it the Splash Festival. (사람들은 그것을 물축제라고 부른다.)"},{"id":"en-05","unit":"L7 의사소통","level":"기본","type":"mc","stem":"대화의 빈칸에 들어갈 말로 가장 적절한 것은?\n\nA: Which do you like more, spring or fall?\nB: ______________________\nA: Why do you like it more?\nB: The cool weather is perfect for hiking.","table":null,"choices":["I like spring.","I like fall more.","I do not like either of them.","That sounds like a good idea.","Yes, I like hiking very much."],"answer":2,"answerText":"","explain":"이유로 ‘선선한 날씨가 하이킹에 좋다’고 답했으므로 가을을 더 좋아한다는 답이 와야 한다. Which do you like more?에는 I like fall more.로 답한다."},{"id":"en-06","unit":"L8 현재완료","level":"기본","type":"mc","stem":"빈칸에 들어갈 말로 가장 적절한 것은?\n\nA: Have you ever ____ a traditional lantern festival?\nB: Yes, I have. I went to one last year.","table":null,"choices":["see","saw","seen","seeing","to see"],"answer":3,"answerText":"","explain":"현재완료 Have you ever + 과거분사 형태로 경험을 묻는다. see – saw – seen이므로 seen이 맞고, last year처럼 과거를 나타내는 말이 있으면 대답은 과거시제로 한다."},{"id":"en-07","unit":"L8 현재완료 vs 과거시제","level":"보통","type":"mc","stem":"다음 중 어법상 틀린 문장은?","table":null,"choices":["I have visited Jeju three times.","She has lived here since 2020.","We have met him yesterday.","Have you finished your homework?","He has just arrived at the station."],"answer":3,"answerText":"","explain":"yesterday처럼 끝난 과거 시점을 나타내는 부사와 현재완료는 함께 쓸 수 없다. We met him yesterday.로 써야 한다."},{"id":"en-08","unit":"L8 -thing + 형용사","level":"보통","type":"mc","stem":"빈칸에 들어갈 말로 옳은 것은?\n\nA: Is there ____ in the box?\nB: Yes, there is a small gift for you.","table":null,"choices":["anything interesting","interesting anything","anything interested","interested anything","any interesting thing"],"answer":1,"answerText":"","explain":"-thing으로 끝나는 대명사를 수식하는 형용사는 뒤에 온다. (anything interesting) 또한 ‘흥미로운’은 interesting, ‘흥미를 느끼는’은 interested이다."},{"id":"en-09","unit":"L8 to부정사","level":"심화","type":"mc","stem":"다음 문장에서 to부정사의 쓰임과 같은 것은?\n\nKai wants Sora to follow his instructions.","table":null,"choices":["I want to travel around the world.","My mom asked me to clean my room.","It is fun to swim in the sea.","I have a lot of work to do today.","He made his brother laugh."],"answer":2,"answerText":"","explain":"wants Sora to follow는 목적격보어로 쓰인 to부정사(5형식)이다. ② asked me to clean도 같은 쓰임. ①은 목적어, ③은 진주어, ④는 형용사적 용법, ⑤는 원형 부정사이다."},{"id":"en-10","unit":"L7 본문 독해","level":"보통","type":"mc","stem":"다음 글의 주제로 가장 적절한 것은?\n\nFestivals around the world celebrate the seasons in different ways. In Thailand, people pour water on each other during Songkran to wash away bad luck. In Germany, Oktoberfest began as a wedding celebration and now welcomes millions of visitors every fall. In Korea, families gather on Chuseok to share food and give thanks for the harvest. These festivals show that people everywhere mark the changing seasons with food, music, and time together.","table":null,"choices":["세계 여러 나라 축제가 계절을 기념하는 다양한 방식","태국 물축제가 관광객에게 인기 있는 이유","독일 축제 음식의 종류와 조리법","추석에 가족이 모이는 이유와 세배 예절","축제를 준비할 때 필요한 안전 수칙"],"answer":1,"answerText":"","explain":"첫 문장과 마지막 문장이 글의 주제를 밝히고, 태국·독일·한국의 축제가 각각 계절을 기념하는 방식의 예로 제시된다."},{"id":"en-11","unit":"L8 본문 독해","level":"심화","type":"mc","stem":"다음 글의 내용과 일치하지 않는 것은?\n\nIn 1961, Edward Lorenz typed numbers into a weather computer. When he restarted the program, he used numbers rounded to three decimal places instead of six. The result was a completely different forecast. A tiny change in the starting numbers had changed the whole picture. He called this the butterfly effect: a small choice now can change the future in a big way.","table":null,"choices":["로런츠는 날씨를 계산하는 컴퓨터 프로그램을 사용하였다.","프로그램을 다시 시작할 때 그는 소수점 아래 자릿수를 줄여 입력하였다.","숫자를 조금 바꾸었더니 예보 결과가 완전히 달라졌다.","그는 작은 변화가 미래를 크게 바꿀 수 있다고 설명하였다.","처음 입력한 숫자를 그대로 다시 넣었더니 같은 결과가 나왔다."],"answer":5,"answerText":"","explain":"그는 소수점 아래 여섯 자리 대신 세 자리로 반올림한 숫자를 넣었고, 그 결과 예보가 완전히 달라졌다. 같은 숫자를 넣어 같은 결과가 나왔다는 내용은 없다."},{"id":"en-12","unit":"서술형 — 현재완료 + such","level":"심화","type":"short","stem":"다음 우리말을 <조건>에 맞게 영작하시오.\n\n‘나는 그렇게 아름다운 축제를 한 번도 본 적이 없다.’\n<조건> ① 현재완료를 쓸 것 ② such를 쓸 것 ③ 8단어 이상으로 쓸 것","table":null,"choices":[],"answer":0,"answerText":"I have never seen such a beautiful festival.","explain":"경험을 나타내는 현재완료(have + p.p.)와 ‘그렇게 ~한’의 such + (a/an) + 형용사 + 명사 어순을 모두 써야 한다. never의 위치는 have와 p.p. 사이이다."}]},{"id":"ma","name":"수학","weight":"30%","method":"선택형 100%(100점)","scope":"7. 도형의 닮음과 피타고라스 정리(닮음의 뜻·성질, 삼각형의 닮음 조건, 평행선 사이 선분의 길이의 비, 무게중심, 닮음의 활용, 피타고라스 정리) · 8. 경우의 수와 확률","caution":"수행평가 ‘삼각형의 닮음 조건(20점)’이 따로 있으니, 닮음 조건을 말로 설명하는 연습(AA·SAS·SSS)을 꼭 해 두세요.","colors":"#7b48d8","checklist":[{"id":"ma-1","text":"닮음의 뜻과 닮은 도형의 성질 (닮음비, 넓이비·부피비)"},{"id":"ma-2","text":"삼각형의 닮음 조건 (AA·SAS·SSS) 판별"},{"id":"ma-3","text":"평행선 사이의 선분의 길이의 비"},{"id":"ma-4","text":"삼각형 두 변의 중점 연결 / 중점연결정리"},{"id":"ma-5","text":"삼각형의 무게중심과 넓이"},{"id":"ma-6","text":"닮음의 활용 (직각삼각형, 사다리꼴)"},{"id":"ma-7","text":"피타고라스 정리와 직각삼각형 판별"},{"id":"ma-8","text":"피타고라스 정리 활용 (높이·넓이·대각선)"},{"id":"ma-9","text":"경우의 수 (합의 법칙·곱의 법칙, 이웃하여 서는 경우)"},{"id":"ma-10","text":"확률의 뜻과 기본 성질 (여사건, 비복원)"}],"questions":[{"id":"ma-01","unit":"닮은 도형의 성질","level":"기본","type":"mc","stem":"다음 중 항상 서로 닮은 도형인 것은?","table":null,"choices":["두 직사각형","두 마름모","두 등변사다리꼴","한 변의 길이가 다른 두 정삼각형","두 부채꼴"],"answer":4,"answerText":"","explain":"정삼각형은 세 각이 모두 60°로 같고 세 변의 길이의 비도 같으므로 크기와 관계없이 항상 닮음이다. 직사각형·마름모·등변사다리꼴·부채꼴은 각이나 변의 비가 달라질 수 있다."},{"id":"ma-02","unit":"닮음비와 넓이의 비","level":"보통","type":"mc","stem":"△ABC ∽ △DEF이고 AB = 6cm, DE = 9cm이다. △ABC의 넓이가 20cm²일 때, △DEF의 넓이는?","table":null,"choices":["30cm²","40cm²","45cm²","50cm²","60cm²"],"answer":3,"answerText":"","explain":"닮음비가 6 : 9 = 2 : 3이므로 넓이의 비는 2² : 3² = 4 : 9이다. 20 : (△DEF) = 4 : 9에서 △DEF = 45cm²."},{"id":"ma-03","unit":"삼각형의 닮음 조건","level":"보통","type":"mc","stem":"다음 조건 중 두 삼각형 △ABC와 △DEF가 닮음임을 알 수 있는 것은?","table":null,"choices":["∠A = ∠D, ∠B = ∠E","AB = 6, BC = 8, ∠B = 40°, DE = 9, EF = 12, ∠E = 50°","AB : DE = BC : EF = 2 : 3, ∠C = ∠F","∠A = ∠D, AB : DE = BC : EF","∠A = 50°, ∠B = 60°, ∠D = 60°, ∠E = 70°"],"answer":1,"answerText":"","explain":"두 각의 크기가 각각 같으면 닮음(AA 닮음)이다. ②는 끼인각이 다르고, ③은 두 변의 비와 끼인각이 아닌 각을 비교해 SAS가 되지 않으며, ④는 끼인각 ∠B와 ∠E가 같은지 알 수 없고, ⑤는 대응하는 각이 같지 않다."},{"id":"ma-04","unit":"평행선 사이 선분의 비","level":"기본","type":"mc","stem":"△ABC에서 DE ∥ BC이고 AD = 4cm, DB = 6cm, AE = 6cm일 때, EC의 길이는?","table":null,"choices":["6cm","7.5cm","8cm","9cm","10cm"],"answer":4,"answerText":"","explain":"DE ∥ BC이므로 AD : DB = AE : EC, 4 : 6 = 6 : EC에서 4 × EC = 36, EC = 9cm."},{"id":"ma-05","unit":"삼각형 두 변의 중점 연결","level":"보통","type":"mc","stem":"△ABC에서 AB, AC의 중점을 각각 M, N이라 하자. MN = 8cm, ∠AMN = 70°일 때, BC의 길이와 ∠B의 크기를 차례로 나열한 것은?","table":null,"choices":["16cm, 70°","16cm, 110°","8cm, 70°","16cm, 55°","8cm, 110°"],"answer":1,"answerText":"","explain":"삼각형의 두 변의 중점을 연결한 선분은 나머지 변과 평행하고 길이는 그 절반이다. BC = 2 × 8 = 16cm이고, MN ∥ BC이므로 동위각으로 ∠B = ∠AMN = 70°."},{"id":"ma-06","unit":"무게중심","level":"심화","type":"mc","stem":"넓이가 90cm²인 △ABC의 무게중심을 G, 변 BC의 중점을 M이라 할 때, △GBM의 넓이는?","table":null,"choices":["10cm²","15cm²","20cm²","22.5cm²","30cm²"],"answer":2,"answerText":"","explain":"무게중심과 세 꼭짓점을 이은 선분은 삼각형의 넓이를 삼등분하므로 △GBC = 90 ÷ 3 = 30cm². M이 BC의 중점이므로 △GBM = 30 ÷ 2 = 15cm²."},{"id":"ma-07","unit":"닮음의 활용 (직각삼각형)","level":"보통","type":"mc","stem":"∠A = 90°인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 H라 한다. BH = 4cm, CH = 9cm일 때, AH의 길이는?","table":null,"choices":["5cm","6cm","6.5cm","7cm","8cm"],"answer":2,"answerText":"","explain":"△HBA ∽ △HAC (AA 닮음)이므로 BH : AH = AH : CH, 즉 AH² = BH × CH = 4 × 9 = 36. AH > 0이므로 AH = 6cm."},{"id":"ma-08","unit":"피타고라스 정리","level":"기본","type":"mc","stem":"세 변의 길이가 다음과 같은 삼각형 중 직각삼각형인 것은?","table":null,"choices":["4cm, 5cm, 6cm","6cm, 8cm, 10cm","5cm, 7cm, 9cm","7cm, 9cm, 11cm","8cm, 11cm, 14cm"],"answer":2,"answerText":"","explain":"가장 긴 변의 제곱이 나머지 두 변의 제곱의 합과 같으면 직각삼각형이다. 6² + 8² = 36 + 64 = 100 = 10²이므로 ②만 직각삼각형이다."},{"id":"ma-09","unit":"피타고라스 정리 활용","level":"보통","type":"mc","stem":"두 변의 길이가 13cm, 밑변의 길이가 10cm인 이등변삼각형의 넓이는?","table":null,"choices":["48cm²","60cm²","65cm²","120cm²","130cm²"],"answer":2,"answerText":"","explain":"밑변에 수선을 내리면 밑변이 5cm씩 나뉜다. 높이 h는 h² + 5² = 13², h² = 144, h = 12cm. 넓이 = 10 × 12 ÷ 2 = 60cm²."},{"id":"ma-10","unit":"경우의 수","level":"보통","type":"mc","stem":"A, B를 포함한 5명이 한 줄로 설 때, A와 B가 이웃하여 서는 경우의 수는?","table":null,"choices":["24","36","48","60","120"],"answer":3,"answerText":"","explain":"A와 B를 한 묶음으로 보면 4명을 한 줄로 세우는 경우의 수는 4! = 24이고, 묶음 안에서 A, B가 자리를 바꾸는 경우가 2가지이므로 24 × 2 = 48."},{"id":"ma-11","unit":"확률","level":"심화","type":"mc","stem":"빨간 공 4개와 파란 공 3개가 들어 있는 주머니에서 공을 한 개씩 두 번 꺼낼 때, 두 번 모두 빨간 공이 나올 확률은? (단, 꺼낸 공은 다시 넣지 않는다.)","table":null,"choices":["1/7","2/7","3/7","4/7","8/49"],"answer":2,"answerText":"","explain":"처음에 빨간 공이 나올 확률은 4/7, 그다음 남은 6개 중 빨간 공 3개에서 나올 확률은 3/6 = 1/2이다. 4/7 × 1/2 = 2/7."},{"id":"ma-12","unit":"닮음의 활용 (사다리꼴)","level":"심화","type":"short","stem":"AD ∥ EF ∥ BC인 사다리꼴 ABCD에서 AD = 8cm, BC = 16cm, AE : EB = 3 : 1이다. 대각선 AC와 EF의 교점을 G라 할 때, EF의 길이를 풀이 과정과 함께 구하시오.","table":null,"choices":[],"answer":0,"answerText":"14cm — △ABC에서 EG ∥ BC이므로 EG : BC = AE : AB = 3 : 4, EG = 16 × 3/4 = 12cm. △CDA에서 GF ∥ AD이고 CG : CA = BE : BA = 1 : 4이므로 GF = 8 × 1/4 = 2cm. 따라서 EF = EG + GF = 12 + 2 = 14cm.","explain":"채점 기준 — ① EG를 구하는 비례식(3:4) ② GF를 구하는 비례식(1:4) ③ EG + GF로 EF를 구함. 각 단계 3점, 답 1점."},{"id":"ma-13","unit":"피타고라스 정리 활용","level":"보통","type":"short","stem":"가로 8m, 세로 6m인 직사각형 모양의 운동장에 대각선으로 안전 펜스를 세우려 한다. 필요한 펜스의 길이를 풀이 과정과 함께 구하시오.","table":null,"choices":[],"answer":0,"answerText":"10m — 직사각형의 대각선의 길이를 x라 하면 x² = 8² + 6² = 64 + 36 = 100이고 x > 0이므로 x = 10(m)이다.","explain":"채점 기준 — 피타고라스 정리를 세운 식 6점, 계산과 답 4점. 단위(m)를 쓰지 않으면 1점 감점."}]},{"id":"sc","name":"과학","weight":"30%","method":"선택형 100%(100점)","scope":"Ⅴ. 식물과 에너지(광합성·호흡) · Ⅵ. 동물과 에너지(중간 이후: 배설·세포호흡) · Ⅶ. 전기와 자기(중간 이후: 전자기력·전동기) · Ⅷ. 별과 우주(연주시차·등급·별의 색과 표면 온도·우리은하·우주 팽창)","caution":"1학년 범위인 ‘Ⅴ. 힘의 작용’은 2학년 평가계획에 없으니 공부하지 않아도 됩니다. 수행평가로 전압-전류 실험, 소화 과정, 전자기력, 시차 실험이 반영되니 보고서 내용도 다시 보세요.","colors":"#e0443f","checklist":[{"id":"sc-1","text":"Ⅴ. 광합성 — 조건(빛·이산화탄소·물)과 산물(포도당·산소)"},{"id":"sc-2","text":"Ⅴ. 광합성 — 녹말 검출(아이오딘-아이오딘화칼륨) 실험 해석"},{"id":"sc-3","text":"Ⅴ. 식물의 호흡 — 미토콘드리아, 밤낮 모두 일어남"},{"id":"sc-4","text":"Ⅵ. 세포 호흡 — 유기물 분해, 에너지·이산화탄소·물"},{"id":"sc-5","text":"Ⅵ. 배설 — 사구체 여과와 세뇨관 재흡수"},{"id":"sc-6","text":"Ⅵ. 배설 — 콩팥·허파·피부·간의 배설물"},{"id":"sc-7","text":"Ⅶ. 전자기력 — 전류·자기장과 힘의 방향, 세기"},{"id":"sc-8","text":"Ⅶ. 전동기 — 코일이 계속 회전하는 원리(정류자)"},{"id":"sc-9","text":"Ⅷ. 연주시차 — 시차와 거리의 관계"},{"id":"sc-10","text":"Ⅷ. 등급 — 겉보기 등급·절대 등급과 밝기 차"},{"id":"sc-11","text":"Ⅷ. 별의 색과 표면 온도"},{"id":"sc-12","text":"Ⅷ. 우리은하의 구조와 우주 팽창(허블 법칙)"}],"questions":[{"id":"sc-01","unit":"Ⅴ. 광합성의 조건","level":"기본","type":"mc","stem":"잎을 하루 동안 암처리한 뒤, 잎의 일부를 알루미늄 포일로 감싸 빛을 차단하고 6시간 동안 햇빛에 두었다. 이어서 잎을 에탄올에 넣고 물중탕으로 탈색한 후 아이오딘-아이오딘화칼륨 용액을 떨어뜨렸더니, 포일로 싼 부분은 갈색, 나머지 부분은 청람색으로 변했다. 이 실험으로 알 수 있는 것은?","table":null,"choices":["광합성에는 이산화탄소가 필요하다.","광합성에는 빛이 필요하다.","광합성은 밤에만 일어난다.","호흡은 빛이 있을 때만 일어난다.","녹말은 뿌리에만 저장된다."],"answer":2,"answerText":"","explain":"빛을 차단한 부분에서는 녹말이 만들어지지 않아 갈색(아이오딘 반응 없음)으로, 빛을 받은 부분에서는 녹말이 생겨 청람색으로 나타났다. 따라서 광합성에는 빛이 필요하다."},{"id":"sc-02","unit":"Ⅴ. 광합성의 산물","level":"기본","type":"mc","stem":"광합성으로 만들어진 포도당에 대한 설명으로 옳은 것은?","table":null,"choices":["잎에서 녹말로 바뀌어 저장되거나 다른 기관으로 운반된다.","호흡에 쓰이지 않고 모두 밖으로 내보내진다.","빛이 없는 밤에만 만들어진다.","산소와 결합해 물을 만든다.","뿌리에서만 만들어져 잎으로 운반된다."],"answer":1,"answerText":"","explain":"광합성으로 만들어진 포도당은 잎에서 녹말로 바뀌어 저장되거나, 설탕 등으로 바뀌어 체관을 통해 다른 기관으로 운반되어 생장과 호흡에 쓰인다."},{"id":"sc-03","unit":"Ⅴ. 식물의 호흡","level":"보통","type":"mc","stem":"식물의 호흡에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["미토콘드리아에서 일어난다.","산소를 이용해 유기물을 분해하고 에너지를 얻는다.","낮과 밤 모두 일어난다.","호흡 결과 이산화탄소와 물이 만들어진다.","호흡은 빛이 있을 때만 일어난다."],"answer":5,"answerText":"","explain":"호흡은 빛과 관계없이 하루 종일 일어난다. 낮에는 광합성량이 호흡량보다 많아 겉으로 보면 산소를 내보내는 것처럼 보일 뿐이다."},{"id":"sc-04","unit":"Ⅵ. 세포 호흡","level":"보통","type":"mc","stem":"동물의 세포 호흡에 대한 설명으로 가장 적절한 것은?","table":null,"choices":["산소를 이용해 유기물을 분해하여 에너지를 얻는다.","이산화탄소를 이용해 포도당을 만든다.","빛에너지를 화학 에너지로 바꾼다.","세포질에서만 일어나고 미토콘드리아와는 관계없다.","물을 분해해 산소를 만든다."],"answer":1,"answerText":"","explain":"세포 호흡은 미토콘드리아에서 산소를 이용해 유기물(포도당)을 분해하고, 에너지와 함께 이산화탄소·물을 만드는 과정이다. 포도당 합성은 광합성이다."},{"id":"sc-05","unit":"Ⅵ. 오줌의 생성","level":"보통","type":"mc","stem":"콩팥에서 오줌이 만들어지는 과정에 대한 설명으로 옳은 것은?","table":null,"choices":["사구체에서 여과된 물질이 모두 오줌으로 나간다.","세뇨관에서 여과된 물질을 모두 다시 흡수한다.","사구체에서 여과된 후 세뇨관에서 필요한 물질을 재흡수한다.","오줌은 콩팥에서 만들어져 간으로 이동한다.","재흡수는 사구체에서 일어난다."],"answer":3,"answerText":"","explain":"사구체에서 혈액 성분이 여과되어 보먼주머니로 들어가고, 세뇨관을 지나며 포도당·아미노산·필요한 물과 무기염류가 모세혈관으로 재흡수된다. 남은 것이 오줌이 된다."},{"id":"sc-06","unit":"Ⅵ. 배설 기관","level":"기본","type":"mc","stem":"배설 기관과 그 기관에서 내보내는 배설물의 연결로 옳지 않은 것은?","table":null,"choices":["콩팥 — 오줌","허파 — 이산화탄소와 수증기","피부 — 땀","간 — 요소","콩팥 — 요소"],"answer":4,"answerText":"","explain":"간은 암모니아로부터 요소를 만들어 콩팥으로 보내지만, 요소 자체를 몸 밖으로 내보내는 배설 기관은 콩팥이다. 간은 배설 기관이라기보다 요소를 만드는 기관이다."},{"id":"sc-07","unit":"Ⅵ. 배설","level":"심화","type":"short","stem":"콩팥에서 오줌이 만들어지는 과정을 ‘여과’와 ‘재흡수’라는 말을 모두 사용하여 두 문장 이상으로 설명하시오.","table":null,"choices":[],"answer":0,"answerText":"콩팥의 사구체에서 혈액이 여과되어 보먼주머니로 물, 요소, 포도당, 무기염류 등이 빠져나간다. 이어서 세뇨관을 지나면서 포도당, 아미노산, 필요한 물과 무기염류가 모세혈관으로 재흡수되고, 남은 물질이 오줌이 되어 요관을 통해 방광으로 이동한다.","explain":"채점 기준 — ① 사구체에서의 여과 ② 세뇨관에서의 재흡수 ③ 재흡수되는 물질(포도당·아미노산·물 등)을 예로 들었는가. 세 요소를 모두 쓰면 만점."},{"id":"sc-08","unit":"Ⅶ. 전자기력","level":"보통","type":"mc","stem":"자기장 속에 놓인 도선에 전류가 흐를 때 도선이 받는 힘(전자기력)에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["전류의 세기가 셀수록 힘이 커진다.","자기장이 셀수록 힘이 커진다.","전류의 방향을 반대로 하면 힘의 방향도 반대가 된다.","도선이 자기장과 나란히 놓일 때 힘이 가장 크다.","전류의 방향과 자기장의 방향을 모두 반대로 하면 힘의 방향은 그대로다."],"answer":4,"answerText":"","explain":"도선이 자기장과 나란히 놓이면 힘을 받지 않고, 자기장과 수직일 때 힘이 가장 크다. 전류·자기장의 방향을 각각 반대로 하면 힘의 방향은 두 번 바뀌어 원래와 같아진다."},{"id":"sc-09","unit":"Ⅶ. 전동기","level":"보통","type":"mc","stem":"전동기의 코일이 계속해서 회전할 수 있는 까닭으로 가장 적절한 것은?","table":null,"choices":["코일에 흐르는 전류의 세기가 계속 커지기 때문이다.","정류자가 전류의 방향을 바꾸어 코일이 받는 힘의 방향이 바뀌기 때문이다.","자기장의 세기가 계속 세지기 때문이다.","코일의 재질이 바뀌기 때문이다.","전류가 흐르지 않아도 자기장만으로 회전하기 때문이다."],"answer":2,"answerText":"","explain":"코일이 반 바퀴 돌면 힘의 방향이 반대가 되어 더 돌지 못하게 되는데, 정류자가 그 순간 전류의 방향을 바꾸어 힘의 방향을 다시 돌려 주므로 계속 회전한다."},{"id":"sc-10","unit":"Ⅷ. 연주시차","level":"보통","type":"mc","stem":"두 별의 연주 시차를 측정하였더니 별 A는 0.2″, 별 B는 0.1″이었다. 이에 대한 설명으로 옳은 것은?","table":{"head":["별","연주 시차"],"rows":[["A","0.2″"],["B","0.1″"]]},"choices":["A가 B보다 지구에서 멀다.","B가 A보다 지구에서 가깝다.","연주 시차가 클수록 별까지의 거리가 가깝다.","두 별의 겉보기 등급은 반드시 같다.","연주 시차로는 별까지의 거리를 알 수 없다."],"answer":3,"answerText":"","explain":"연주 시차는 가까운 별일수록 크게 나타난다. 시차가 0.2″인 A가 0.1″인 B보다 가깝다."},{"id":"sc-11","unit":"Ⅷ. 별의 등급","level":"보통","type":"mc","stem":"겉보기 등급이 1등급인 별과 6등급인 별의 밝기 차이는?","table":null,"choices":["2배","5배","10배","50배","100배"],"answer":5,"answerText":"","explain":"등급이 5차이 나면 밝기는 100배(약 2.5배씩 5번) 차이 난다. 등급이 작을수록 밝은 별이다."},{"id":"sc-12","unit":"Ⅷ. 별의 색과 표면 온도","level":"기본","type":"mc","stem":"별의 색과 표면 온도의 관계에 대한 설명으로 옳은 것은?","table":null,"choices":["푸른색 별이 붉은색 별보다 표면 온도가 높다.","붉은색 별이 푸른색 별보다 표면 온도가 높다.","색과 표면 온도는 관계가 없다.","노란색 별의 표면 온도가 가장 높다.","모든 별의 표면 온도는 같다."],"answer":1,"answerText":"","explain":"별의 색은 표면 온도에 따라 달라진다. 푸른색(약 2만 K 이상) → 흰색 → 노란색 → 주황색 → 붉은색(약 3천 K) 순으로 표면 온도가 낮아진다."},{"id":"sc-13","unit":"Ⅷ. 우주 팽창","level":"심화","type":"short","stem":"세 은하까지의 거리와 후퇴 속도를 조사하였다. (1) 이 표에서 알 수 있는 규칙을 쓰고, (2) 이 규칙이 우주 팽창을 어떻게 뒷받침하는지 서술하시오.","table":{"head":["은하","거리(Mpc)","후퇴 속도(km/s)"],"rows":[["A","100","7,000"],["B","200","14,000"],["C","400","28,000"]]},"choices":[],"answer":0,"answerText":"(1) 은하까지의 거리가 2배가 되면 후퇴 속도도 2배가 된다. 즉 은하의 후퇴 속도는 거리에 비례한다(허블 법칙). (2) 모든 은하가 우리은하로부터 멀어지고, 멀리 있는 은하일수록 빠르게 멀어진다는 것은 은하 사이의 공간 자체가 팽창하고 있음을 뜻한다.","explain":"채점 기준 — (1) 거리와 후퇴 속도가 비례한다는 규칙 6점 (2) 은하가 멀어지는 것이 공간 자체의 팽창을 뜻한다는 설명 6점."}]},{"id":"tg","name":"기술·가정","weight":"50%","method":"선택형 100%(100점) · 중간고사 없음","scope":"기술 Ⅳ. 건설 기술과 건설 구조물(의미와 발달·종류와 혁신·건설 과정과 관리) · 가정 Ⅲ-3. 청소년의 진로설계, Ⅰ. 가족의 이해와 건강한 가족(변화하는 가족·가족 문화의 변화·대인 관계와 갈등 해결·성폭력과 가정폭력 대처)","caution":"중간고사가 없어 반영 비율이 50%로 가장 큽니다. 기술 3단원과 가정 3개 단원이 골고루 나오니 용어(사장교·현수교, BIM, 발달 과업, 뉴노멀)를 정확히 외우세요.","colors":"#d98700","checklist":[{"id":"tg-1","text":"Ⅳ-1-1. 건설 기술의 의미와 발달 과정"},{"id":"tg-2","text":"Ⅳ-1-2. 건설 구조물의 종류와 특성 (교량·댐·터널·항만)"},{"id":"tg-3","text":"Ⅳ-1-2. 건설 구조물의 혁신 사례 (BIM·모듈러·3D 프린팅)"},{"id":"tg-4","text":"Ⅳ-1-3. 건설 과정(계획→설계→시공→유지관리)과 관리"},{"id":"tg-5","text":"Ⅳ-2-1. 건축 구조물 문제 해결과 안전·지속가능성"},{"id":"tg-6","text":"Ⅲ-3. 전 생애적 관점의 진로 설계와 발달 과업"},{"id":"tg-7","text":"Ⅲ-3. 진로 설계 과정(자기 이해→직업 탐색→의사 결정→실행)"},{"id":"tg-8","text":"Ⅰ-1. 변화하는 가족과 가족 문화 (뉴노멀)"},{"id":"tg-9","text":"Ⅰ-2. 대인 관계의 이해와 갈등 해결 (I-메시지)"},{"id":"tg-10","text":"Ⅰ-3. 성폭력·가정폭력의 이해와 대처"}],"questions":[{"id":"tg-01","unit":"건설 기술의 의미와 발달","level":"기본","type":"mc","stem":"건설 기술의 발달 과정을 시대 순으로 바르게 나열한 것은?","table":null,"choices":["돌과 흙을 쌓은 구조물 → 나무와 흙으로 만든 움집 → 철근 콘크리트 구조물 → 스마트 건설","나무와 흙으로 만든 움집 → 돌과 흙을 쌓은 구조물 → 철근 콘크리트 구조물 → 스마트 건설","철근 콘크리트 구조물 → 움집 → 스마트 건설 → 돌과 흙을 쌓은 구조물","움집 → 철근 콘크리트 구조물 → 돌과 흙을 쌓은 구조물 → 스마트 건설","스마트 건설 → 철근 콘크리트 구조물 → 움집 → 돌을 쌓은 구조물"],"answer":2,"answerText":"","explain":"인류는 나무·흙·짚으로 움집을 짓는 데서 시작해 돌과 흙을 쌓아 성벽·피라미드 등을 만들었고, 산업 혁명 이후 철과 콘크리트를 이용한 대형 구조물, 최근에는 정보 통신 기술을 활용한 스마트 건설로 발전하였다."},{"id":"tg-02","unit":"건설 구조물의 종류","level":"보통","type":"mc","stem":"건설 구조물과 그 특징의 연결로 옳지 않은 것은?","table":null,"choices":["현수교 — 케이블이 주탑에 매달려 교량의 무게를 지지한다.","사장교 — 주탑에서 비스듬히 뻗은 케이블이 상판을 직접 지지한다.","아치 댐 — 아치 모양으로 물의 압력을 양쪽 기슭에 전달한다.","터널 — 산이나 바다 밑을 지나도록 굴착하여 만든 통로이다.","중력식 댐 — 물의 압력을 케이블로 지지한다."],"answer":5,"answerText":"","explain":"중력식 댐은 콘크리트 자체의 무게(중력)로 물의 압력을 버티는 구조이다. 케이블로 지지하는 것은 현수교·사장교이다."},{"id":"tg-03","unit":"건설 구조물의 혁신","level":"보통","type":"mc","stem":"건설 기술의 혁신 사례에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["BIM은 3차원 정보 모델을 이용해 설계·시공·유지관리를 통합 관리한다.","모듈러 건축은 부품을 공장에서 제작해 현장에서 조립한다.","3D 프린팅 건축은 콘크리트 등을 층층이 쌓아 구조물을 만든다.","스마트 건설은 드론·센서·로봇으로 공정과 안전을 관리한다.","BIM은 종이 도면을 대체할 수 없어 설계 단계에서만 쓰인다."],"answer":5,"answerText":"","explain":"BIM은 설계뿐 아니라 시공·유지관리 전 과정에서 활용되며, 도면·자재·공정 정보를 통합해 오류와 비용을 줄인다."},{"id":"tg-04","unit":"건설 과정과 관리","level":"기본","type":"mc","stem":"건설 구조물이 만들어지는 과정을 순서대로 바르게 나열한 것은?","table":null,"choices":["설계 → 계획 → 시공 → 유지관리","계획 → 설계 → 시공 → 유지관리","계획 → 시공 → 설계 → 유지관리","시공 → 계획 → 설계 → 유지관리","설계 → 시공 → 계획 → 유지관리"],"answer":2,"answerText":"","explain":"먼저 필요성과 타당성을 검토하는 계획, 구조 계산과 도면 작성인 설계, 설계에 따라 짓는 시공, 완공 후 점검·보수하는 유지관리 순서로 진행된다."},{"id":"tg-05","unit":"건설 과정과 관리","level":"심화","type":"mc","stem":"지속가능한 건설과 안전한 구조물을 만들기 위한 방법으로 가장 적절한 것은?","table":null,"choices":["공사비를 줄이기 위해 안전 점검 횟수를 줄인다.","친환경 자재를 쓰고, 에너지 효율과 유지관리 계획을 함께 세운다.","공사 기간을 줄이기 위해 설계 검토를 생략한다.","주변 환경과의 조화는 구조물의 안전과 관계없으므로 고려하지 않는다.","유지관리는 비용이 들므로 완공 후에는 하지 않는다."],"answer":2,"answerText":"","explain":"지속가능한 건설은 자재 생산부터 시공·사용·해체까지 환경 영향과 안전, 유지관리를 함께 고려한다. 비용·기간을 이유로 안전 점검이나 설계 검토를 줄이는 것은 부적절하다."},{"id":"tg-06","unit":"Ⅲ-3. 진로 설계와 발달 과업","level":"기본","type":"mc","stem":"전 생애적 관점에서 청소년기의 주요 발달 과업으로 가장 적절한 것은?","table":null,"choices":["자아 정체성을 확립하고 자신의 적성을 탐색한다.","은퇴 후의 여가 생활을 설계한다.","직장에서의 승진을 준비한다.","자녀의 교육을 책임진다.","노후 연금 수령 계획을 세운다."],"answer":1,"answerText":"","explain":"청소년기는 자신이 누구이며 무엇을 잘하는지 탐색하여 자아 정체성을 확립하고, 다양한 직업 세계를 알아보며 진로를 설계하는 시기이다."},{"id":"tg-07","unit":"Ⅲ-3. 진로 설계 과정","level":"보통","type":"mc","stem":"진로 설계 과정을 순서대로 바르게 나열한 것은? (가) 직업 세계 탐색 (나) 자기 이해 (다) 실행과 점검 (라) 진로 의사 결정","table":null,"choices":["(나) → (가) → (라) → (다)","(가) → (나) → (라) → (다)","(나) → (라) → (가) → (다)","(라) → (나) → (가) → (다)","(나) → (가) → (다) → (라)"],"answer":1,"answerText":"","explain":"자기 이해(흥미·적성·가치관)를 바탕으로 직업 세계를 탐색하고, 여러 대안을 비교해 의사 결정을 한 뒤 실행하며 점검·수정한다."},{"id":"tg-08","unit":"Ⅰ-1. 변화하는 가족","level":"보통","type":"mc","stem":"변화하는 가족에 대한 설명으로 옳지 않은 것은?","table":null,"choices":["한부모 가족, 조손 가족, 다문화 가족 등 가족의 형태가 다양해졌다.","1인 가구와 비혼 가구가 늘어나는 등 가족의 범위가 달라지고 있다.","가족 구성원의 역할이 성별에 따라 고정되어 있다는 인식이 줄었다.","가족의 형태가 달라져도 가족 생활의 보편적 가치와 기능은 유지된다.","가족은 반드시 부모와 자녀로 구성되어야 한다."],"answer":5,"answerText":"","explain":"가족은 부모와 자녀라는 하나의 형태로 고정되지 않는다. 다양한 가족 형태를 인정하고, 각 가족의 보편성과 고유한 가치를 존중하는 태도가 필요하다."},{"id":"tg-09","unit":"Ⅰ-2. 대인 관계와 갈등 해결","level":"보통","type":"mc","stem":"친구와의 갈등 상황에서 자신의 감정과 바람을 표현한 말로 가장 적절한 것은?","table":null,"choices":["너는 항상 그렇게 이기적이야.","네가 밥을 먹자는 약속을 자꾸 바꿔서 나는 서운했어. 다음에는 미리 시간을 정해 줬으면 좋겠어.","네가 그랬으니까 내가 화를 내는 건 당연해.","됐어, 다시는 말 안 할게.","너는 왜 그렇게 생각하는지 이해가 안 돼."],"answer":2,"answerText":"","explain":"I-메시지로 상대의 행동을 지적하기보다 그 상황에서 느낀 감정과 바라는 점을 구체적으로 전달하는 표현이 갈등 해결에 도움이 된다. ‘항상’, ‘당연히’ 같은 단정적 표현은 상대를 방어적으로 만든다."},{"id":"tg-10","unit":"Ⅰ-3. 성폭력·가정폭력 대처","level":"보통","type":"mc","stem":"성폭력이나 가정폭력 상황에 대한 대처 방안으로 옳지 않은 것은?","table":null,"choices":["위험할 때에는 안전한 곳으로 이동하고 112에 신고한다.","증거가 될 수 있는 사진이나 대화 기록을 남겨 둔다.","가정폭력 상담 1366에 도움을 요청한다.","상황이 커질까 봐 주변에 알리지 않고 참는다.","믿을 만한 어른이나 선생님에게 알리고 보호를 요청한다."],"answer":4,"answerText":"","explain":"폭력은 참아서 해결되지 않는다. 안전 확보, 신고, 증거 보전, 주변과 전문 기관에 알리기 등 적극적인 대처가 필요하다."}]}];
+  /*EXAM_DATA_END*/
+
+  /* ================= 저장 ================= */
+  const K_CUSTOM = "kids.events.custom";
+  const K_ACC = { sy: "kids.allowance.sy", sj: "kids.allowance.sj" };
+  const K_STK = { sy: "kids.stocks.sy", sj: "kids.stocks.sj" };
+
+  function getCustoms() { const a = lsGet(K_CUSTOM, []); return Array.isArray(a) ? a.filter(e => e && e.id && e.start && e.title) : []; }
+  function setCustoms(a) { lsSet(K_CUSTOM, a); }
+
+  function getAllEvents() {
+    const base = BASE_EVENTS.map(e => ({ id: e.id, kid: e.kid, start: e.start, end: e.end || e.start, title: e.title, cat: e.cat, custom: false }));
+    const mine = getCustoms().map(e => ({ id: e.id, kid: KIDS[e.kid] ? e.kid : "all", start: e.start, end: e.end || e.start, title: e.title, cat: CATS[e.cat] ? e.cat : "personal", custom: true }));
+    return base.concat(mine);
+  }
+  const matchFilter = (ev, f) => (f === "all" ? true : ev.kid === f || ev.kid === "all");
+  const eventsOn = (k, f) => getAllEvents().filter(e => matchFilter(e, f) && e.start <= k && k <= e.end);
+
+  function getAcc(kid) {
+    const o = lsGet(K_ACC[kid], null) || {};
+    const start = typeof o.start === "string" && /^\d{4}-\d{2}$/.test(o.start) ? o.start : curMonth();
+    return {
+      base: Math.max(0, num(o.base)),
+      start: start,
+      entries: Array.isArray(o.entries) ? o.entries.filter(x => x && x.id && x.date).map(x => ({
+        id: x.id, kind: x.kind === "out" ? "out" : "in", label: String(x.label || ""),
+        amount: Math.abs(num(x.amount)), date: String(x.date).slice(0, 10)
+      })) : []
+    };
+  }
+  function setAcc(kid, acc) { lsSet(K_ACC[kid], acc); }
+
+  function getStock(kid) {
+    const o = lsGet(K_STK[kid], null) || {};
+    return {
+      cash: Math.max(0, num(o.cash)),
+      holdings: Array.isArray(o.holdings) ? o.holdings.filter(h => h && h.name).map(h => ({
+        id: h.id || uid(), name: String(h.name), qty: Math.max(0, num(h.qty)),
+        avg: Math.max(0, num(h.avg)), price: Math.max(0, num(h.price))
+      })) : []
+    };
+  }
+  function setStock(kid, s) { lsSet(K_STK[kid], s); }
+
+  function monthsBetween(s, e) {
+    const a = String(s).split("-").map(Number), b = String(e).split("-").map(Number);
+    let cur = a[0] * 12 + (a[1] - 1), last = b[0] * 12 + (b[1] - 1);
+    if (!isFinite(cur) || !isFinite(last) || cur > last) return [];
+    if (last - cur > 35) cur = last - 35;
+    const out = [];
+    for (let i = cur; i <= last; i++) out.push(Math.floor(i / 12) + "-" + pad2((i % 12) + 1));
+    return out;
+  }
+
+  /* ================= 상태 ================= */
+  const state = { tab: "cal", filter: "all", month: "2026-12", selected: null, moneyKid: "sy", stockKid: "sy" };
+
+  function initMonth() {
+    const m = curMonth();
+    if (MONTHS.indexOf(m) >= 0) state.month = m;
+    else state.month = (m > "2027-02") ? "2027-02" : "2026-12";
+    const t = todayKey();
+    state.selected = (t.slice(0, 7) === state.month) ? t : state.month + "-01";
+  }
+
+  /* ================= D-Day ================= */
+  function ddayInfo(ev) {
+    const t = todayKey();
+    if (t < ev.start) return { main: "D-" + diffDays(ev.start, t), note: "남음", done: false };
+    if (t <= ev.end) return { main: "D-DAY", note: "진행 중", done: false };
+    return { main: "완료", note: diffDays(t, ev.end) + "일 지남", done: true };
+  }
+  function renderDday() {
+    const t = new Date();
+    $("#todayLabel").textContent = t.getFullYear() + "년 " + (t.getMonth() + 1) + "월 " + t.getDate() + "일 (" + WD[t.getDay()] + ")";
+    $("#ddayStrip").innerHTML = DDAY_CARDS.map(c => {
+      const info = ddayInfo(c);
+      return '<div class="dday-card' + (info.done ? " done" : "") + '" style="--tone:' + c.tone + '">' +
+        '<span class="dl">● ' + esc(c.label) + '</span>' +
+        '<span class="dv">' + info.main + '</span>' +
+        '<span class="ds">' + esc(c.sub) + '</span>' +
+        '</div>';
+    }).join("");
+  }
+
+  /* ================= 달력 ================= */
+  function renderCalendar() {
+    const parts = state.month.split("-").map(Number), y = parts[0], m = parts[1];
+    $("#calTitle").textContent = y + "년 " + m + "월";
+    $("#monthChips").innerHTML = MONTHS.map(mk => {
+      const mm = Number(mk.split("-")[1]);
+      return '<button class="mchip' + (mk === state.month ? " on" : "") + '" data-month="' + mk + '">' + mm + "월</button>";
+    }).join("");
+    const i = MONTHS.indexOf(state.month);
+    $("#prevMonth").disabled = i <= 0;
+    $("#nextMonth").disabled = i >= MONTHS.length - 1;
+
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    const days = new Date(y, m, 0).getDate();
+    const t = todayKey();
+    let html = "";
+    for (let p = 0; p < firstDow; p++) html += '<div class="day blank"></div>';
+    for (let d = 1; d <= days; d++) {
+      const k = y + "-" + pad2(m) + "-" + pad2(d);
+      const dow = new Date(y, m - 1, d).getDay();
+      const evs = eventsOn(k, state.filter);
+      const cats = [];
+      evs.forEach(e => { if (cats.indexOf(e.cat) < 0) cats.push(e.cat); });
+      const isHol = dow === 0 || evs.some(e => e.cat === "holiday");
+      let cls = "day";
+      if (dow === 0) cls += " sun";
+      if (dow === 6) cls += " sat";
+      if (isHol) cls += " hol";
+      if (k === t) cls += " today";
+      if (k === state.selected) cls += " sel";
+      if (k >= "2027-01-08" && k <= "2027-01-29") cls += " overlap";
+      let dots = cats.slice(0, 4).map(c => '<i class="dot c-' + c + '"></i>').join("");
+      if (cats.length > 4) dots += '<i class="more">+' + (cats.length - 4) + "</i>";
+      html += '<button class="' + cls + '" data-date="' + k + '" aria-label="' + k + '">' +
+        '<span class="dnum">' + d + "</span>" +
+        '<span class="dots">' + dots + "</span>" +
+        "</button>";
+    }
+    $("#calGrid").innerHTML = html;
+  }
+
+  /* ================= 선택 날짜 패널 ================= */
+  function evItemHTML(ev) {
+    return '<li class="evitem">' +
+      '<span class="kbadge k-' + ev.kid + '">' + KIDS[ev.kid].name + "</span>" +
+      '<div class="evmain">' +
+        '<div class="evtitle">' + esc(ev.title) + (ev.custom ? '<span class="tagmine">내 일정</span>' : "") + "</div>" +
+        '<div class="evmeta">' + esc(rangeText(ev)) + " · " + (CATS[ev.cat] ? CATS[ev.cat].label : "개인") + "</div>" +
+      "</div>" +
+      (ev.custom ? '<button class="del" data-del-ev="' + esc(ev.id) + '" aria-label="일정 삭제">✕</button>' : "") +
+      "</li>";
+  }
+
+  function renderDayPanel() {
+    const k = state.selected;
+    const box = $("#dayPanel");
+    if (!k) { box.innerHTML = '<div class="empty">날짜를 선택해 주세요</div>'; return; }
+    const d = parseKey(k);
+    const evs = eventsOn(k, state.filter).sort((a, b) => (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]) || a.title.localeCompare(b.title, "ko"));
+    const isOv = k >= "2027-01-08" && k <= "2027-01-29";
+    box.innerHTML =
+      '<div class="panel-head">' +
+        "<div>" +
+          "<h2>" + (d.getMonth() + 1) + "월 " + d.getDate() + "일 <span class=\"wd\">(" + WD[d.getDay()] + ")</span></h2>" +
+          '<p class="sub">' + (evs.length ? evs.length + "개의 일정" : "등록된 일정 없음") + (isOv ? " · 두 아이 방학 겹침" : "") + "</p>" +
+        "</div>" +
+        '<button class="btn sm primary" id="addEventBtn">+ 일정 추가</button>' +
+      "</div>" +
+      (evs.length ? '<ul class="evlist">' + evs.map(evItemHTML).join("") + "</ul>" : '<div class="empty small">이 날은 일정이 없습니다.<br>시험·학원·약속을 추가해 두세요.</div>');
+    $("#addEventBtn").onclick = () => openEventForm(k);
+  }
+
+  function renderUpcoming() {
+    const t = todayKey();
+    const all = getAllEvents().filter(e => matchFilter(e, state.filter));
+    const up = all.filter(e => e.end >= t).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0)).slice(0, 10);
+    const past = all.filter(e => e.end < t).sort((a, b) => (a.end < b.end ? 1 : -1)).slice(0, 6);
+    const itemHTML = (ev) => {
+      const info = ddayInfo(ev);
+      const hot = !info.done && (info.main === "D-DAY" || (info.main.indexOf("D-") === 0 && Number(info.main.slice(2)) <= 7));
+      return '<li class="upitem">' +
+        '<div class="update">' + dayLabel(ev.start, false).split(".")[0] + "월<b>" + dayLabel(ev.start, false).split(".")[1] + "일</b></div>" +
+        '<div class="upbody">' +
+          '<div class="uptitle">' + esc(ev.title) + "</div>" +
+          '<div class="upmeta">' + esc(KIDS[ev.kid].name) + (ev.end !== ev.start ? " · " + esc(rangeText(ev)) : "") + "</div>" +
+        "</div>" +
+        '<span class="ddchip' + (hot ? " hot" : "") + '">' + info.main + "</span>" +
+        "</li>";
+    };
+    let html = '<div class="card-h"><h2>다가오는 일정</h2><span class="sub">' + (state.filter === "all" ? "전체" : KIDS[state.filter].name) + "</span></div>";
+    if (up.length) html += '<ul class="uplist">' + up.map(itemHTML).join("") + "</ul>";
+    else if (past.length) {
+      html += '<div class="empty small">앞으로 예정된 일정이 없습니다.</div>' +
+        '<div class="card-h" style="margin-top:4px"><h2 style="font-size:13px">지난 일정</h2></div>' +
+        '<ul class="uplist">' + past.map(itemHTML).join("") + "</ul>";
+    } else {
+      html += '<div class="empty small">표시할 일정이 없습니다.</div>';
+    }
+    $("#upcoming").innerHTML = html;
+  }
+
+  /* ================= 모달 ================= */
+  const backdrop = $("#backdrop");
+  function openSheet(title, bodyHTML, mount) {
+    $("#sheetTitle").textContent = title;
+    $("#sheetBody").innerHTML = bodyHTML;
+    backdrop.hidden = false;
+    requestAnimationFrame(() => backdrop.classList.add("show"));
+    if (mount) mount($("#sheetBody"));
+  }
+  function closeSheet() {
+    backdrop.classList.remove("show");
+    setTimeout(() => { backdrop.hidden = true; }, 180);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) closeSheet();
+  });
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
+
+  function segHTML(id, options, current) {
+    return '<div class="seg" id="' + id + '">' + options.map(o =>
+      '<button type="button" data-v="' + o.v + '"' + (o.v === current ? ' class="on"' : "") + ">" + esc(o.label) + "</button>"
+    ).join("") + "</div>";
+  }
+  function bindSeg(root, id, onChange) {
+    const seg = $("#" + id, root);
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-v]");
+      if (!b) return;
+      $$("button", seg).forEach(x => x.classList.toggle("on", x === b));
+      onChange(b.dataset.v);
+    });
+  }
+
+  function confirmBox(msg, onYes) {
+    openSheet("확인", '<p class="confirm-msg">' + esc(msg) + "</p>" +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn danger" id="okBtn">삭제</button></div>',
+      (b) => { $("#okBtn", b).onclick = () => { closeSheet(); onYes(); }; });
+  }
+
+  /* ================= 일정 추가 ================= */
+  function openEventForm(dateKey) {
+    const dk = dateKey || state.selected || todayKey();
+    const preKid = state.filter === "all" ? "sy" : state.filter;
+    let kid = preKid, cat = "personal";
+    openSheet("일정 추가",
+      '<label class="field"><span>아이</span>' +
+        segHTML("fKid", [{ v: "sy", label: "서윤" }, { v: "sj", label: "서준" }, { v: "all", label: "공통" }], kid) + "</label>" +
+      '<label class="field"><span>날짜</span><input type="date" id="fDate" value="' + dk + '"></label>' +
+      '<label class="field"><span>제목</span><input type="text" id="fTitle" maxlength="40" placeholder="예: 수학 학원 보강" autocomplete="off"></label>' +
+      '<label class="field"><span>구분</span>' +
+        segHTML("fCat", [{ v: "exam", label: "시험" }, { v: "vac", label: "방학" }, { v: "school", label: "학교" }, { v: "personal", label: "개인" }], cat) + "</label>" +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="fSave">저장</button></div>',
+      (b) => {
+        bindSeg(b, "fKid", v => { kid = v; });
+        bindSeg(b, "fCat", v => { cat = v; });
+        $("#fTitle", b).focus();
+        $("#fSave", b).onclick = () => {
+          const title = $("#fTitle", b).value.trim();
+          const date = $("#fDate", b).value;
+          if (!title) { $("#fTitle", b).focus(); $("#fTitle", b).style.outline = "2px solid var(--exam)"; return; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $("#fDate", b).style.outline = "2px solid var(--exam)"; return; }
+          const list = getCustoms();
+          list.push({ id: uid(), kid: kid, start: date, end: date, title: title, cat: cat });
+          setCustoms(list);
+          state.selected = date;
+          if (MONTHS.indexOf(date.slice(0, 7)) >= 0) state.month = date.slice(0, 7);
+          closeSheet();
+          renderAll();
+        };
+      });
+  }
+
+  /* ================= 용돈 ================= */
+  function allowanceSummary(kid) {
+    const acc = getAcc(kid);
+    const nowM = curMonth();
+    const auto = acc.base > 0 ? monthsBetween(acc.start, nowM).map(m => ({
+      id: "auto-" + m, auto: true, kind: "in", label: "월 용돈", amount: acc.base, date: m + "-01"
+    })) : [];
+    const rows = auto.concat(acc.entries.map(e => Object.assign({}, e, { auto: false })));
+    let balance = 0, monthIn = 0, monthOut = 0;
+    rows.forEach(r => {
+      const m = String(r.date).slice(0, 7);
+      const amt = num(r.amount);
+      if (r.kind === "in") { balance += amt; if (m === nowM) monthIn += amt; }
+      else { balance -= amt; if (m === nowM) monthOut += amt; }
+    });
+    rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.auto === b.auto ? 0 : a.auto ? 1 : -1)));
+    return { acc: acc, rows: rows, balance: balance, monthIn: monthIn, monthOut: monthOut };
+  }
+
+  function renderMoney() {
+    const kid = state.moneyKid;
+    const s = allowanceSummary(kid);
+    $("#moneyKidName").textContent = KIDS[kid].name + " · " + (kid === "sy" ? "태랑중2" : "태랑초6");
+    $$("#moneyKidSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === kid));
+
+    $("#moneyStats").innerHTML =
+      '<div class="stat hero-stat"><span>현재 잔액</span><b>' + KRW(s.balance) + "</b></div>" +
+      '<div class="stat"><span>이번 달 사용</span><b class="' + (s.monthOut > 0 ? "up" : "") + '">' + KRW(s.monthOut) + "</b></div>" +
+      '<div class="stat"><span>이번 달 입금</span><b>' + KRW(s.monthIn) + "</b></div>";
+
+    const stParts = s.acc.start.split("-");
+    const stText = stParts[0] + "년 " + Number(stParts[1]) + "월";
+    $("#moneyBaseRow").innerHTML =
+      '<span class="lbl">월 용돈 기준액<br><span style="font-weight:500;font-size:11px;color:var(--muted)">' +
+        (s.acc.base > 0 ? esc(stText) + "부터 매달 자동 입금" : "아직 정하지 않았어요") + "</span></span>" +
+      '<span class="val">' + (s.acc.base > 0 ? KRW(s.acc.base) : "—") +
+        ' <button class="mini-btn" id="editBaseBtn" style="margin-left:6px">설정</button></span>';
+    $("#editBaseBtn").onclick = openBaseForm;
+
+    $("#txCount").textContent = s.rows.length ? s.rows.length + "건" : "";
+    if (!s.rows.length) {
+      $("#txWrap").innerHTML = '<div class="empty small">아직 내역이 없습니다.<br>월 기준액을 정하거나 첫 내역을 추가해 보세요.</div>';
+      return;
+    }
+    let html = "", lastM = "";
+    s.rows.forEach(r => {
+      const m = String(r.date).slice(0, 7);
+      if (m !== lastM) {
+        lastM = m;
+        html += '<li class="txmonth">' + Number(m.slice(0, 4)) + "년 " + Number(m.slice(5, 7)) + "월</li>";
+      }
+      html += '<li class="tx">' +
+        '<span class="tdate">' + dayLabel(r.date, false) + "</span>" +
+        '<span class="tmain"><span class="tlabel">' + esc(r.label || (r.kind === "in" ? "입금" : "지출")) + "</span>" +
+          "<span class=\"tsub\">" + (r.auto ? "매달 자동 입금" : (r.kind === "in" ? "입금" : "사용")) + "</span></span>" +
+        '<span class="tamt ' + r.kind + '">' + (r.kind === "in" ? "+" : "−") + won(r.amount) + "</span>" +
+        (r.auto ? "" : '<button class="del" data-del-tx="' + esc(r.id) + '" aria-label="내역 삭제">✕</button>') +
+        "</li>";
+    });
+    $("#txWrap").innerHTML = '<ul class="txlist">' + html + "</ul>";
+  }
+
+  function openBaseForm() {
+    const acc = getAcc(state.moneyKid);
+    openSheet(KIDS[state.moneyKid].name + " 월 용돈 설정",
+      '<label class="field"><span>월 기준액 (원)</span><input type="text" inputmode="numeric" data-money id="bBase" value="' + (acc.base ? won(acc.base) : "") + '" placeholder="예: 30,000"></label>' +
+      '<label class="field"><span>자동 입금 시작 월</span><input type="month" id="bStart" value="' + acc.start + '"></label>' +
+      '<p class="note" style="margin:0 0 4px">시작 월부터 이번 달까지 매달 1일 기준액이 자동 입금으로 잡힙니다. 0원으로 두면 자동 입금은 없습니다.</p>' +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="bSave">저장</button></div>',
+      (b) => {
+        $("#bSave", b).onclick = () => {
+          const base = Math.max(0, Math.round(num($("#bBase", b).value)));
+          const start = $("#bStart", b).value || curMonth();
+          const cur = getAcc(state.moneyKid);
+          setAcc(state.moneyKid, { base: base, start: start, entries: cur.entries });
+          closeSheet();
+          renderMoney();
+        };
+      });
+  }
+
+  function openTxForm() {
+    const kid = state.moneyKid;
+    let kind = "in";
+    openSheet("내역 추가",
+      '<label class="field"><span>구분</span>' + segHTML("tKind", [{ v: "in", label: "입금" }, { v: "out", label: "사용" }], kind) + "</label>" +
+      '<label class="field"><span>항목명</span><input type="text" id="tLabel" maxlength="30" placeholder="예: 세뱃돈 / 문구점" autocomplete="off"></label>' +
+      '<label class="field"><span>금액 (원)</span><input type="text" inputmode="numeric" data-money id="tAmount" placeholder="0"></label>' +
+      '<label class="field"><span>날짜</span><input type="date" id="tDate" value="' + todayKey() + '"></label>' +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="tSave">저장</button></div>',
+      (b) => {
+        bindSeg(b, "tKind", v => { kind = v; });
+        $("#tLabel", b).focus();
+        $("#tSave", b).onclick = () => {
+          const label = $("#tLabel", b).value.trim();
+          const amount = Math.round(num($("#tAmount", b).value));
+          const date = $("#tDate", b).value || todayKey();
+          if (amount <= 0) { $("#tAmount", b).style.outline = "2px solid var(--exam)"; $("#tAmount", b).focus(); return; }
+          if (!label) { $("#tLabel", b).style.outline = "2px solid var(--exam)"; $("#tLabel", b).focus(); return; }
+          const p = getAcc(kid);
+          p.entries.push({ id: uid(), kind: kind, label: label, amount: amount, date: date });
+          setAcc(kid, p);
+          closeSheet();
+          renderMoney();
+        };
+      });
+  }
+
+  /* ================= 주식 ================= */
+  function calcAccount(s) {
+    let cost = 0, value = 0;
+    s.holdings.forEach(h => { cost += h.qty * h.avg; value += h.qty * h.price; });
+    const pnl = value - cost;
+    const rate = cost > 0 ? (pnl / cost) * 100 : 0;
+    return { cost: cost, value: value, pnl: pnl, rate: rate, total: s.cash + value };
+  }
+
+  function statHTML(label, value, cls) {
+    return '<div class="stat"><span>' + esc(label) + "</span><b" + (cls ? ' class="' + cls + '"' : "") + ">" + value + "</b></div>";
+  }
+
+  function renderStock() {
+    const kid = state.stockKid;
+    const s = getStock(kid);
+    const c = calcAccount(s);
+    const sOther = getStock(kid === "sy" ? "sj" : "sy");
+    const cOther = calcAccount(sOther);
+    const tCost = c.cost + cOther.cost, tValue = c.value + cOther.value;
+    const tPnl = c.pnl + cOther.pnl, tRate = tCost > 0 ? (tPnl / tCost) * 100 : 0;
+    const tCash = s.cash + sOther.cash;
+
+    $("#stockKidName").textContent = KIDS[kid].name + " 계좌";
+    $$("#stockKidSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === kid));
+
+    $("#stockTotal").innerHTML =
+      statHTML("예수금 합계", KRW(tCash)) +
+      statHTML("평가금액 합계", KRW(tValue)) +
+      statHTML("투자원금 합계", KRW(tCost)) +
+      statHTML("평가손익 합계", signedKRW(tPnl), cls4(tPnl)) +
+      statHTML("전체 수익률", signedPct(tRate), cls4(tPnl)) +
+      statHTML("총자산 (예수금 포함)", KRW(tCash + tValue));
+
+    $("#acctSummary").innerHTML =
+      statHTML("투자원금", KRW(c.cost)) +
+      statHTML("평가금액", KRW(c.value)) +
+      statHTML("평가손익", signedKRW(c.pnl), cls4(c.pnl)) +
+      statHTML("수익률", signedPct(c.rate), cls4(c.pnl)) +
+      '<div class="stat" style="grid-column:1/-1"><span>총자산 (예수금 + 평가금액)</span><b>' + KRW(c.total) + "</b></div>";
+
+    const cashInput = $("#cashInput");
+    if (document.activeElement !== cashInput) cashInput.value = s.cash ? won(s.cash) : "";
+
+    $("#holdCount").textContent = s.holdings.length ? s.holdings.length + "종목" : "";
+    if (!s.holdings.length) {
+      $("#holdWrap").innerHTML = '<div class="empty small">보유 종목이 없습니다.<br>종목명·수량·평균매수가·현재가를 넣으면 수익률이 자동 계산됩니다.</div>';
+      return;
+    }
+    $("#holdWrap").innerHTML = s.holdings.map(h => {
+      const cost = h.qty * h.avg, value = h.qty * h.price, pnl = value - cost;
+      const rate = cost > 0 ? (pnl / cost) * 100 : 0;
+      return '<div class="hold">' +
+        '<div class="hold-top"><span class="hold-name">' + esc(h.name) + "</span>" +
+          '<span class="hold-acts"><button class="mini-btn" data-edit-hold="' + esc(h.id) + '">수정</button>' +
+          '<button class="mini-btn" data-del-hold="' + esc(h.id) + '">삭제</button></span></div>' +
+        '<div class="hold-mid">' + won(h.qty) + "주 · 평균 " + KRW(h.avg) + " · 현재 " + KRW(h.price) + "</div>" +
+        '<div class="hold-grid">' +
+          "<div><span>투자원금</span><b>" + won(cost) + "</b></div>" +
+          "<div><span>평가금액</span><b>" + won(value) + "</b></div>" +
+          '<div><span>평가손익</span><b class="' + cls4(pnl) + '">' + signedKRW(pnl) + "</b></div>" +
+          '<div><span>수익률</span><b class="' + cls4(pnl) + '">' + signedPct(rate) + "</b></div>" +
+        "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function openHoldForm(holdingId) {
+    const kid = state.stockKid;
+    const s = getStock(kid);
+    const h = holdingId ? s.holdings.filter(x => x.id === holdingId)[0] : null;
+    openSheet(h ? "종목 수정" : "종목 추가",
+      '<label class="field"><span>종목명</span><input type="text" id="hName" maxlength="24" placeholder="예: 삼성전자" autocomplete="off" value="' + (h ? esc(h.name) : "") + '"></label>' +
+      '<div class="grid2">' +
+        '<label class="field"><span>수량</span><input type="text" inputmode="decimal" id="hQty" placeholder="0" value="' + (h ? h.qty : "") + '"></label>' +
+        '<label class="field"><span>평균매수가 (원)</span><input type="text" inputmode="numeric" data-money id="hAvg" placeholder="0" value="' + (h ? (h.avg ? won(h.avg) : "") : "") + '"></label>' +
+      "</div>" +
+      '<label class="field"><span>현재가 (원)</span><input type="text" inputmode="numeric" data-money id="hPrice" placeholder="0" value="' + (h ? (h.price ? won(h.price) : "") : "") + '"></label>' +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="hSave">저장</button></div>',
+      (b) => {
+        $("#hName", b).focus();
+        $("#hSave", b).onclick = () => {
+          const name = $("#hName", b).value.trim();
+          const qty = num($("#hQty", b).value);
+          const avg = num($("#hAvg", b).value);
+          const price = num($("#hPrice", b).value);
+          if (!name) { $("#hName", b).style.outline = "2px solid var(--exam)"; $("#hName", b).focus(); return; }
+          if (qty <= 0) { $("#hQty", b).style.outline = "2px solid var(--exam)"; $("#hQty", b).focus(); return; }
+          const cur = getStock(kid);
+          if (h) {
+            cur.holdings = cur.holdings.map(x => x.id === h.id ? { id: h.id, name: name, qty: qty, avg: avg, price: price } : x);
+          } else {
+            cur.holdings.push({ id: uid(), name: name, qty: qty, avg: avg, price: price });
+          }
+          setStock(kid, cur);
+          closeSheet();
+          renderStock();
+        };
+      });
+  }
+
+  /* ================= 기말·기출 ================= */
+  const EXAM_D = { start: "2026-12-14", end: "2026-12-16" };
+  const CIRC = ["①", "②", "③", "④", "⑤"];
+  const revealed = {};      // 서술형 정답 공개 상태(메모리에만)
+  let examSub = "all";
+  try { const v = sessionStorage.getItem("ks.exam.sub"); if (v) examSub = v; } catch (e) {}
+
+  const examSubject = (id) => EXAM_DATA.filter(s => s.id === id)[0] || null;
+  const kChk = (sid, n) => "ks.exam.chk." + sid + "." + n;
+  const kPick = (qid) => "ks.exam.pick." + qid;
+  const kMark = (qid) => "ks.exam.mark." + qid;
+  const kNote = (qid) => "ks.exam.ans." + qid;
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  const examChk = (sid, n) => lsGet(kChk(sid, n), false) === true;
+  function examPick(qid) { const v = lsGet(kPick(qid), null); return (typeof v === "number" && v >= 1 && v <= 5) ? v : null; }
+  function examMark(qid) { const v = lsGet(kMark(qid), null); return (v === "o" || v === "x") ? v : null; }
+  function examNote(qid) { const v = lsGet(kNote(qid), ""); return typeof v === "string" ? v : ""; }
+
+  function examScore(s) {
+    let done = 0, right = 0;
+    s.questions.forEach(q => {
+      if (q.type === "mc") {
+        const p = examPick(q.id);
+        if (p !== null) { done++; if (p === q.answer) right++; }
+      } else {
+        const m = examMark(q.id);
+        if (m) { done++; if (m === "o") right++; }
+      }
+    });
+    return { done: done, right: right, total: s.questions.length };
+  }
+  function examChkCount(s) {
+    let n = 0;
+    s.checklist.forEach((c, i) => { if (examChk(s.id, i + 1)) n++; });
+    return n;
+  }
+
+  function tableHTML(tb) {
+    return '<table class="qtable"><thead><tr>' + tb.head.map(h => '<th>' + esc(h) + "</th>").join("") + "</tr></thead><tbody>" +
+      tb.rows.map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  }
+
+  function feedbackHTML(q, ok) {
+    if (q.type === "mc") {
+      return '<div class="fb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "정답" : "오답") + "</b>" + (ok ? "" : "정답 ") + CIRC[q.answer - 1] +
+        "<p>" + esc(q.explain) + "</p></div>";
+    }
+    return '<div class="fb model"><b>모범 답안</b><p>' + esc(q.answerText) + "</p><p class=\"fbsub\">" + esc(q.explain) + "</p></div>";
+  }
+
+  function qCard(q, n) {
+    const pick = examPick(q.id);
+    const mark = examMark(q.id);
+    let h = '<div class="qcard" data-card="' + q.id + '">';
+    h += '<div class="qmeta"><span class="qnum">Q' + n + "</span><span class=\"qtag\">" + esc(q.unit) + '</span><span class="qtag lv">' + esc(q.level) + "</span>" +
+      (q.type === "short" ? '<span class="qtag short">서술형</span>' : "") + "</div>";
+    h += '<p class="qstem">' + esc(q.stem).replace(/\n/g, "<br>") + "</p>";
+    if (q.table) h += tableHTML(q.table);
+    if (q.type === "mc") {
+      h += '<div class="choices">' + q.choices.map((c, i) => {
+        let cls = "choice";
+        if (pick !== null) {
+          if (i + 1 === q.answer) cls += " answer";
+          if (i + 1 === pick && pick !== q.answer) cls += " wrong";
+          if (i + 1 === pick) cls += " picked";
+        }
+        return '<button type="button" class="' + cls + '" data-q="' + q.id + '" data-i="' + (i + 1) + '">' +
+          '<span class="cnum">' + CIRC[i] + '</span><span class="ctext">' + esc(c) + "</span></button>";
+      }).join("") + "</div>";
+      if (pick !== null) h += feedbackHTML(q, pick === q.answer);
+    } else {
+      h += '<textarea class="shortbox" data-note="' + q.id + '" rows="3" placeholder="답을 써 보세요 (자동 저장)">' + esc(examNote(q.id)) + "</textarea>";
+      h += '<div class="qfoot">' +
+        '<button type="button" class="btn sm" data-reveal="' + q.id + '">' + (revealed[q.id] ? "정답 접기" : "정답 보기") + "</button>" +
+        '<button type="button" class="btn sm ok' + (mark === "o" ? " on" : "") + '" data-mark="o" data-q="' + q.id + '">맞음</button>' +
+        '<button type="button" class="btn sm no' + (mark === "x" ? " on" : "") + '" data-mark="x" data-q="' + q.id + '">틀림</button>' +
+        (mark ? '<span class="selfmark ' + mark + '">' + (mark === "o" ? "스스로 맞음" : "스스로 틀림") + "</span>" : "") +
+        "</div>";
+      if (revealed[q.id]) h += feedbackHTML(q, mark === "o");
+    }
+    return h + "</div>";
+  }
+
+  function quizHTML(s) {
+    const sc = examScore(s);
+    const pct = sc.done ? Math.round(sc.right / sc.done * 100) : 0;
+    const head = '<div class="card-h"><h2>기출문제 바로 풀기</h2><span class="sub">' + s.questions.length + '문항</span></div>' +
+      '<div class="score-bar"><div><b>' + sc.right + '</b>문항 정답 <span>/ ' + sc.total + "문항 " +
+      (sc.done ? "(" + pct + "% · " + sc.done + "문항 풀이)" : "· 아직 풀이 전") + "</span></div>" +
+      '<div class="score-acts"><button type="button" class="btn sm" data-exam="redo">오답만 다시 풀기</button>' +
+      '<button type="button" class="btn sm" data-exam="reset">기록 지우기</button></div></div>' +
+      '<p class="exam-note">보기를 누르면 바로 채점되고 해설이 열립니다. 서술형은 답을 쓰고 ‘정답 보기’로 스스로 채점하세요.</p>';
+    return head + s.questions.map((q, i) => qCard(q, i + 1)).join("");
+  }
+
+  function renderExamOverview(box) {
+    box.innerHTML = '<div class="subj-grid">' + EXAM_DATA.map(s => {
+      const sc = examScore(s), cc = examChkCount(s);
+      const pct = Math.round(cc / s.checklist.length * 100);
+      return '<button type="button" class="subj-card" data-sub="' + s.id + '" style="--c:' + s.colors + '">' +
+        '<div class="sc-top"><span class="sc-name">' + esc(s.name) + '</span><span class="sc-w">반영 ' + esc(s.weight) + "</span></div>" +
+        '<div class="sc-scope">' + esc(s.scope) + "</div>" +
+        '<div class="sc-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="sc-foot"><span>체크 ' + cc + "/" + s.checklist.length + "</span><span>기출 " + sc.done + "/" + sc.total + " · 정답 " + sc.right + "</span></div>" +
+        "</button>";
+    }).join("") + "</div>";
+  }
+
+  function renderExamSubject(box, s) {
+    const cc = examChkCount(s);
+    const chk = s.checklist.map((item, i) => {
+      const on = examChk(s.id, i + 1);
+      return '<button type="button" class="chk' + (on ? " on" : "") + '" data-chk="' + (i + 1) + '">' +
+        '<span class="box">' + (on ? "✓" : "") + '</span><span class="ct">' + esc(item.text) + "</span></button>";
+    }).join("");
+    box.innerHTML =
+      '<div class="exam-grid">' +
+        '<div class="exam-left">' +
+          '<div class="card exam-range">' +
+            '<div class="card-h"><h2>' + esc(s.name) + ' 시험 범위</h2><span class="sub">반영 ' + esc(s.weight) + "</span></div>" +
+            '<div class="kv"><span>평가 방법</span><b>' + esc(s.method) + "</b></div>" +
+            '<div class="kv"><span>범위</span><b>' + esc(s.scope) + "</b></div>" +
+            '<p class="caution">' + esc(s.caution) + "</p>" +
+          "</div>" +
+          '<div class="card exam-chk">' +
+            '<div class="card-h"><h2>단원 체크리스트</h2><span class="sub" id="chkCount">' + cc + "/" + s.checklist.length + "</span></div>" +
+            '<div class="chklist" id="chkList">' + chk + "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="card exam-quiz" id="examQuiz">' + quizHTML(s) + "</div>" +
+      "</div>";
+  }
+
+  function renderExamBody() {
+    const box = $("#examBody");
+    if (!box) return;
+    if (examSub === "all") { renderExamOverview(box); return; }
+    const s = examSubject(examSub);
+    if (!s) { examSub = "all"; renderExamOverview(box); return; }
+    renderExamSubject(box, s);
+  }
+
+  function renderExam() {
+    const el = $("#examDday");
+    if (el) {
+      const info = ddayInfo(EXAM_D);
+      el.textContent = info.main === "D-DAY" ? "시험 기간" : info.main;
+      el.classList.toggle("past", info.done);
+    }
+    $$("#examChips .chip").forEach(b => b.classList.toggle("on", b.dataset.sub === examSub));
+    renderExamBody();
+  }
+
+  function setExamSub(id) {
+    examSub = id;
+    try { sessionStorage.setItem("ks.exam.sub", id); } catch (e) {}
+    $$("#examChips .chip").forEach(b => b.classList.toggle("on", b.dataset.sub === id));
+    renderExamBody();
+  }
+
+  function repaintQuiz() {
+    const s = examSubject(examSub);
+    const box = $("#examQuiz");
+    if (!s || !box) return;
+    const y = window.scrollY;
+    box.innerHTML = quizHTML(s);
+    window.scrollTo(0, y);
+  }
+
+  if ($("#pane-exam")) {
+    $("#pane-exam").addEventListener("click", (e) => {
+      const chip = e.target.closest("#examChips .chip");
+      if (chip) { setExamSub(chip.dataset.sub); return; }
+      const card = e.target.closest(".subj-card");
+      if (card) { setExamSub(card.dataset.sub); return; }
+      const chk = e.target.closest(".chk");
+      if (chk) {
+        const s = examSubject(examSub); if (!s) return;
+        const n = Number(chk.dataset.chk);
+        const on = !examChk(s.id, n);
+        lsSet(kChk(s.id, n), on);
+        chk.classList.toggle("on", on);
+        const bx = $(".box", chk); if (bx) bx.textContent = on ? "✓" : "";
+        const el = $("#chkCount"); if (el) el.textContent = examChkCount(s) + "/" + s.checklist.length;
+        return;
+      }
+      const ch = e.target.closest(".choice");
+      if (ch) { lsSet(kPick(ch.dataset.q), Number(ch.dataset.i)); repaintQuiz(); return; }
+      const rv = e.target.closest("[data-reveal]");
+      if (rv) { const id = rv.dataset.reveal; revealed[id] = !revealed[id]; repaintQuiz(); return; }
+      const mk = e.target.closest("[data-mark]");
+      if (mk) {
+        const id = mk.dataset.q;
+        const cur = examMark(id);
+        lsSet(kMark(id), cur === mk.dataset.mark ? null : mk.dataset.mark);
+        repaintQuiz(); return;
+      }
+      const act = e.target.closest("[data-exam]");
+      if (act) {
+        const s = examSubject(examSub); if (!s) return;
+        if (act.dataset.exam === "redo") {
+          s.questions.forEach(q => {
+            if (q.type === "mc") {
+              const p = examPick(q.id);
+              if (p !== null && p !== q.answer) lsDel(kPick(q.id));
+            } else if (examMark(q.id) === "x") {
+              lsDel(kMark(q.id)); lsDel(kNote(q.id));
+            }
+          });
+        } else if (act.dataset.exam === "reset") {
+          s.questions.forEach(q => { lsDel(kPick(q.id)); lsDel(kMark(q.id)); lsDel(kNote(q.id)); });
+        }
+        repaintQuiz(); return;
+      }
+    });
+    $("#pane-exam").addEventListener("input", (e) => {
+      const ta = e.target.closest("textarea[data-note]");
+      if (ta) lsSet(kNote(ta.dataset.note), ta.value.slice(0, 800));
+    });
+  }
+
+  /* ================= 탭 ================= */
+  function setTab(tab) {
+    state.tab = tab;
+    $$(".tabbtn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    $$(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + tab));
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (tab === "money") renderMoney();
+    if (tab === "stock") renderStock();
+    if (tab === "exam") renderExam();
+  }
+
+  /* ================= 렌더 ================= */
+  function renderAll() {
+    renderDday();
+    renderCalendar();
+    renderDayPanel();
+    renderUpcoming();
+    renderMoney();
+    renderStock();
+    if (state.tab === "exam") renderExam();
+  }
+
+  /* ================= 이벤트 ================= */
+  $("#tabbar").addEventListener("click", (e) => {
+    const b = e.target.closest(".tabbtn");
+    if (b) setTab(b.dataset.tab);
+  });
+
+  $("#kidFilters").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    state.filter = b.dataset.filter;
+    $$("#kidFilters .chip").forEach(x => x.classList.toggle("on", x === b));
+    renderCalendar();
+    renderDayPanel();
+    renderUpcoming();
+  });
+
+  $("#calGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".day[data-date]");
+    if (!b) return;
+    state.selected = b.dataset.date;
+    renderCalendar();
+    renderDayPanel();
+    renderUpcoming();
+  });
+
+  $("#monthChips").addEventListener("click", (e) => {
+    const b = e.target.closest(".mchip");
+    if (!b) return;
+    state.month = b.dataset.month;
+    if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01";
+    renderCalendar();
+    renderDayPanel();
+  });
+
+  $("#prevMonth").onclick = () => {
+    const i = MONTHS.indexOf(state.month);
+    if (i > 0) { state.month = MONTHS[i - 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
+  };
+  $("#nextMonth").onclick = () => {
+    const i = MONTHS.indexOf(state.month);
+    if (i < MONTHS.length - 1) { state.month = MONTHS[i + 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
+  };
+
+  $("#dayPanel").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-ev]");
+    if (!del) return;
+    const id = del.dataset.delEv;
+    confirmBox("이 일정을 삭제할까요? 삭제한 일정은 되돌릴 수 없습니다.", () => {
+      setCustoms(getCustoms().filter(x => x.id !== id));
+      renderAll();
+    });
+  });
+
+  $("#moneyKidSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.moneyKid = b.dataset.v;
+    renderMoney();
+  });
+  $("#addTxBtn").onclick = openTxForm;
+
+  $("#txWrap").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-tx]");
+    if (!del) return;
+    const id = del.dataset.delTx;
+    const kid = state.moneyKid;
+    confirmBox("이 내역을 삭제할까요?", () => {
+      const p = getAcc(kid);
+      p.entries = p.entries.filter(x => x.id !== id);
+      setAcc(kid, p);
+      renderMoney();
+    });
+  });
+
+  $("#stockKidSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.stockKid = b.dataset.v;
+    renderStock();
+  });
+  $("#addHoldBtn").onclick = () => openHoldForm(null);
+
+  $("#holdWrap").addEventListener("click", (e) => {
+    const ed = e.target.closest("[data-edit-hold]");
+    if (ed) { openHoldForm(ed.dataset.editHold); return; }
+    const dl = e.target.closest("[data-del-hold]");
+    if (dl) {
+      const id = dl.dataset.delHold;
+      const kid = state.stockKid;
+      confirmBox("이 종목을 삭제할까요?", () => {
+        const cur = getStock(kid);
+        cur.holdings = cur.holdings.filter(x => x.id !== id);
+        setStock(kid, cur);
+        renderStock();
+      });
+    }
+  });
+
+  // 예수금 저장 (블러/엔터 시) — DOM 재렌더 없이 수치만 갱신
+  const cashInput = $("#cashInput");
+  function saveCash() {
+    const v = Math.max(0, Math.round(num(cashInput.value)));
+    const s = getStock(state.stockKid);
+    s.cash = v;
+    setStock(state.stockKid, s);
+    cashInput.value = v ? won(v) : "";
+    renderStock();
+  }
+  cashInput.addEventListener("change", saveCash);
+  cashInput.addEventListener("blur", saveCash);
+  cashInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); cashInput.blur(); } });
+
+  // 금액 입력 콤마 포맷
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el && el.matches && el.matches("input[data-money]")) {
+      el.style.outline = "";
+    }
+  }, true);
+  document.addEventListener("blur", (e) => {
+    const el = e.target;
+    if (el && el.matches && el.matches("input[data-money]")) {
+      const n = num(el.value);
+      el.value = n ? won(n) : "";
+    }
+  }, true);
+
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderAll(); });
+
+  /* ================= 시작 ================= */
+  initMonth();
+  renderAll();
+})();
+</script>
+</body>
+</html>
