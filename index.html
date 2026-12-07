@@ -100,6 +100,37 @@
     .meet-main{font-size:19px}
     .meet-sub{font-size:13.5px}
   }
+  .meet{cursor:pointer; justify-content:space-between; transition:transform .08s ease}
+  .meet:active{transform:scale(.99)}
+  .meet-left{display:flex; align-items:center; gap:13px; min-width:0}
+  .meet-edit{
+    flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--meet-ink);
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28);
+    border-radius:999px; padding:5px 10px;
+  }
+
+  /* ---------- 다음 일정 자유 메모 ---------- */
+  .next-note-card{margin-top:12px}
+  .free-compose{display:flex; gap:8px; align-items:stretch}
+  .free-compose textarea{
+    flex:1; min-width:0; resize:vertical; min-height:54px;
+    background:var(--surface2); border:1px solid var(--line); border-radius:12px;
+    padding:10px 12px; font:inherit; font-size:14px; font-weight:600; color:var(--text); line-height:1.45;
+  }
+  .free-compose textarea::placeholder{color:var(--muted); font-weight:500}
+  .free-compose .btn{flex:0 0 auto; padding:0 16px}
+  .free-list{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .free-item{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+  }
+  .free-text{flex:1; min-width:0; font-size:14px; font-weight:600; color:var(--text); white-space:pre-wrap; word-break:break-word; line-height:1.45}
+  .free-actions{display:flex; gap:4px; flex:0 0 auto}
+  .free-act{
+    font-size:11.5px; font-weight:700; color:var(--muted);
+    padding:4px 8px; border-radius:8px; background:var(--surface); border:1px solid var(--line);
+  }
+  .free-act.del{color:var(--exam)}
 
   /* ---------- generic ---------- */
   main{padding-top:14px}
@@ -370,11 +401,12 @@
   .sheet-head h3{font-size:16px; font-weight:800; letter-spacing:-.3px}
   .field{display:block; margin-bottom:11px}
   .field > span{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px}
-  .field input{
+  .field input, .field textarea{
     width:100%; background:var(--surface2); border:1px solid var(--line); border-radius:11px;
-    padding:11px 12px; font-size:15px; font-weight:600;
+    padding:11px 12px; font-size:15px; font-weight:600; font-family:inherit; color:var(--text);
   }
-  .field input::placeholder{color:var(--muted); font-weight:500}
+  .field textarea{resize:vertical; line-height:1.45}
+  .field input::placeholder, .field textarea::placeholder{color:var(--muted); font-weight:500}
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .modal-actions{display:flex; gap:8px; margin-top:14px}
   .modal-actions .btn{flex:1; padding:12px}
@@ -529,12 +561,15 @@
       <div class="today-label" id="todayLabel"></div>
     </div>
     <div class="dday" id="ddayStrip"></div>
-    <div class="meet" role="note" aria-label="이번 주 만남 시간">
-      <span class="meet-ic" aria-hidden="true">🤝</span>
-      <div class="meet-tx">
-        <strong class="meet-main">이번 주 만남 시간 : 일요일 오후 3시</strong>
-        <span class="meet-sub">2026년 12월 6일 (일) 15:00</span>
+    <div class="meet" id="meetBanner" role="button" tabindex="0" aria-label="다음 만남 일정 수정">
+      <div class="meet-left">
+        <span class="meet-ic" aria-hidden="true">🤝</span>
+        <div class="meet-tx">
+          <strong class="meet-main" id="meetMain">이번 주 만남 시간 : 일요일 오후 3시</strong>
+          <span class="meet-sub" id="meetSub">2026년 12월 6일 (일) 15:00</span>
+        </div>
       </div>
+      <span class="meet-edit">수정</span>
     </div>
   </div>
 </header>
@@ -583,6 +618,7 @@
         <div class="card" id="upcoming"></div>
       </div>
     </div>
+    <div class="card next-note-card" id="nextNotesCard"></div>
   </section>
 
   <!-- ============ TAB 2 : 용돈 ============ -->
@@ -798,6 +834,8 @@
 
   /* ================= 저장 ================= */
   const K_CUSTOM = "kids.events.custom";
+  const K_MEET = "kids.next.meet";
+  const K_NOTES = "kids.next.notes";
   const K_ACC = { sy: "kids.allowance.sy", sj: "kids.allowance.sj" };
   const K_STK = { sy: "kids.stocks.sy", sj: "kids.stocks.sj" };
 
@@ -939,7 +977,6 @@
       const k = y + "-" + pad2(m) + "-" + pad2(d);
       const dow = new Date(y, m - 1, d).getDay();
       const evs = eventsOn(k, state.filter);
-      const aca = acaOn(k);
       const cats = [];
       evs.forEach(e => { if (cats.indexOf(e.cat) < 0) cats.push(e.cat); });
       const isHol = dow === 0 || evs.some(e => e.cat === "holiday");
@@ -950,7 +987,7 @@
       if (k === t) cls += " today";
       if (k === state.selected) cls += " sel";
       if (k >= "2027-01-08" && k <= "2027-01-29") cls += " overlap";
-      let dots = (aca.length ? '<i class="dot c-academy"></i>' : "") + cats.slice(0, 4).map(c => '<i class="dot c-' + c + '"></i>').join("");
+      let dots = cats.slice(0, 4).map(c => '<i class="dot c-' + c + '"></i>').join("");
       if (cats.length > 4) dots += '<i class="more">+' + (cats.length - 4) + "</i>";
       html += '<button class="' + cls + '" data-date="' + k + '" aria-label="' + k + '">' +
         '<span class="dnum">' + d + "</span>" +
@@ -989,12 +1026,10 @@
     if (!k) { box.innerHTML = '<div class="empty">날짜를 선택해 주세요</div>'; return; }
     const d = parseKey(k);
     const evs = eventsOn(k, state.filter).sort((a, b) => (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]) || a.title.localeCompare(b.title, "ko"));
-    const aca = acaOn(k);
     const isOv = k >= "2027-01-08" && k <= "2027-01-29";
     const counts = [];
     if (evs.length) counts.push(evs.length + "개 일정");
-    if (aca.length) counts.push("학원 " + aca.length + "개");
-    const listHTML = evs.map(evItemHTML).join("") + aca.map(acaItemHTML).join("");
+    const listHTML = evs.map(evItemHTML).join("");
     box.innerHTML =
       '<div class="panel-head">' +
         "<div>" +
@@ -1104,6 +1139,97 @@
           if (MONTHS.indexOf(date.slice(0, 7)) >= 0) state.month = date.slice(0, 7);
           closeSheet();
           renderAll();
+        };
+      });
+  }
+
+  /* ================= 다음 일정 (상단 배너 & 자유 메모) ================= */
+  const DEFAULT_MEET = { main: "이번 주 만남 시간 : 일요일 오후 3시", sub: "2026년 12월 6일 (일) 15:00" };
+  function getMeet() {
+    const m = lsGet(K_MEET, null);
+    return (m && typeof m.main === "string") ? m : DEFAULT_MEET;
+  }
+  function renderMeet() {
+    const m = getMeet();
+    $("#meetMain").textContent = m.main || "다음 만남 일정을 입력해 주세요";
+    $("#meetSub").textContent = m.sub || "";
+    $("#meetSub").style.display = m.sub ? "" : "none";
+  }
+  function openMeetForm() {
+    const m = getMeet();
+    openSheet("다음 일정 수정",
+      '<label class="field"><span>제목</span><input type="text" id="mMain" maxlength="60" value="' + esc(m.main) + '" placeholder="예: 다음 만남 : 토요일 오후 2시"></label>' +
+      '<label class="field"><span>일시·메모 (선택)</span><input type="text" id="mSub" maxlength="80" value="' + esc(m.sub) + '" placeholder="예: 2026년 12월 13일 (일) 15:00 · 공릉"></label>' +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="mSave">저장</button></div>',
+      (b) => {
+        $("#mMain", b).focus();
+        $("#mSave", b).onclick = () => {
+          const main = $("#mMain", b).value.trim();
+          const sub = $("#mSub", b).value.trim();
+          if (!main) { $("#mMain", b).focus(); $("#mMain", b).style.outline = "2px solid var(--exam)"; return; }
+          lsSet(K_MEET, { main: main, sub: sub });
+          closeSheet();
+          renderMeet();
+        };
+      });
+  }
+
+  function getFreeNotes() {
+    const a = lsGet(K_NOTES, []);
+    return Array.isArray(a) ? a.filter(n => n && n.id && typeof n.text === "string") : [];
+  }
+  function setFreeNotes(a) { lsSet(K_NOTES, a); }
+  function renderFreeNotes() {
+    const box = $("#nextNotesCard");
+    if (!box) return;
+    const notes = getFreeNotes();
+    const listHTML = notes.length
+      ? '<ul class="free-list">' + notes.map(n =>
+          '<li class="free-item">' +
+            '<div class="free-text">' + esc(n.text) + '</div>' +
+            '<div class="free-actions">' +
+              '<button type="button" class="free-act" data-edit-note="' + esc(n.id) + '">수정</button>' +
+              '<button type="button" class="free-act del" data-del-note="' + esc(n.id) + '">삭제</button>' +
+            '</div>' +
+          '</li>'
+        ).join("") + '</ul>'
+      : '<div class="empty small" style="padding:14px 8px 4px">등록된 다음 일정이 없습니다.<br>위 칸에 자유롭게 적고 추가를 눌러 주세요.</div>';
+    box.innerHTML =
+      '<div class="card-h"><h2>📝 다음 일정</h2><span class="sub">자유 기재 · 자동 저장</span></div>' +
+      '<div class="free-compose">' +
+        '<textarea id="freeNoteInput" rows="2" placeholder="다음 일정이나 메모를 자유롭게 적어 주세요&#10;(예: 12/13(일) 오후 3시 만나기, 겨울방학 여행 계획)"></textarea>' +
+        '<button type="button" class="btn primary sm" id="freeNoteAddBtn">추가</button>' +
+      '</div>' +
+      listHTML;
+
+    const add = () => {
+      const ta = $("#freeNoteInput", box);
+      const text = ta.value.trim();
+      if (!text) { ta.focus(); ta.style.outline = "2px solid var(--exam)"; return; }
+      const list = getFreeNotes();
+      list.unshift({ id: uid(), text: text });
+      setFreeNotes(list);
+      renderFreeNotes();
+    };
+    $("#freeNoteAddBtn", box).onclick = add;
+    $("#freeNoteInput", box).addEventListener("input", (e) => { e.target.style.outline = ""; });
+  }
+  function openFreeNoteEdit(id) {
+    const notes = getFreeNotes();
+    const target = notes.find(n => n.id === id);
+    if (!target) return;
+    openSheet("다음 일정 수정",
+      '<label class="field"><span>내용</span><textarea id="fnText" rows="4" placeholder="자유롭게 적어 주세요">' + esc(target.text) + '</textarea></label>' +
+      '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="fnSave">저장</button></div>',
+      (b) => {
+        const ta = $("#fnText", b);
+        ta.focus();
+        $("#fnSave", b).onclick = () => {
+          const text = ta.value.trim();
+          if (!text) { ta.focus(); ta.style.outline = "2px solid var(--exam)"; return; }
+          setFreeNotes(notes.map(n => n.id === id ? { id: n.id, text: text } : n));
+          closeSheet();
+          renderFreeNotes();
         };
       });
   }
@@ -1552,16 +1678,34 @@
   /* ================= 렌더 ================= */
   function renderAll() {
     renderDday();
+    renderMeet();
     renderAcademy();
     renderCalendar();
     renderDayPanel();
     renderUpcoming();
+    renderFreeNotes();
     renderMoney();
     renderStock();
     if (state.tab === "exam") renderExam();
   }
 
   /* ================= 이벤트 ================= */
+  $("#meetBanner").addEventListener("click", openMeetForm);
+  $("#meetBanner").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openMeetForm(); }
+  });
+  $("#nextNotesCard").addEventListener("click", (e) => {
+    const ed = e.target.closest("[data-edit-note]");
+    if (ed) { openFreeNoteEdit(ed.dataset.editNote); return; }
+    const dl = e.target.closest("[data-del-note]");
+    if (dl) {
+      const id = dl.dataset.delNote;
+      confirmBox("이 다음 일정을 삭제할까요?", () => {
+        setFreeNotes(getFreeNotes().filter(x => x.id !== id));
+        renderFreeNotes();
+      });
+    }
+  });
   $("#tabbar").addEventListener("click", (e) => {
     const b = e.target.closest(".tabbtn");
     if (b) setTab(b.dataset.tab);
