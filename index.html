@@ -76,33 +76,45 @@
   .dday-card .ds{font-size:11.5px; color:var(--muted); font-weight:500}
   .dday-card.done .dv{color:var(--muted); font-size:16px}
 
-  /* ---------- 이번 주 만남 시간 ---------- */
+  /* ---------- 바로 다음 일정 (주말 만남 기준) ---------- */
   .meet{
-    display:flex; align-items:center; gap:13px;
-    margin:12px 0 4px; padding:14px 16px;
+    display:flex; flex-direction:column; gap:9px;
+    margin:12px 0 4px; padding:13px 15px;
     border-radius:16px; border:1px solid rgba(255,255,255,.22);
     background:linear-gradient(125deg, var(--meet-a), var(--meet-b));
     color:var(--meet-ink); box-shadow:var(--meet-shadow);
+    cursor:pointer; transition:transform .08s ease;
   }
+  .meet:active{transform:scale(.99)}
+  .meet-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
   .meet-ic{
-    flex:0 0 auto; width:42px; height:42px; border-radius:13px;
-    display:grid; place-items:center; font-size:21px; line-height:1;
+    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+    display:grid; place-items:center; font-size:20px; line-height:1;
     background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.26);
   }
-  .meet-tx{min-width:0; display:flex; flex-direction:column; gap:3px}
+  .meet-tx{min-width:0; display:flex; flex-direction:column; gap:2px}
+  .meet-kicker{font-size:10.5px; font-weight:800; letter-spacing:.2px; color:var(--meet-sub); text-transform:uppercase}
   .meet-main{
-    font-size:16px; font-weight:800; letter-spacing:-.3px;
+    font-size:15.5px; font-weight:800; letter-spacing:-.3px;
     color:var(--meet-ink); font-family:inherit;
   }
-  .meet-sub{font-size:12.5px; font-weight:600; color:var(--meet-sub)}
-  @media (min-width:760px){
-    .meet{padding:16px 20px}
-    .meet-main{font-size:19px}
-    .meet-sub{font-size:13.5px}
+  .meet-sub{font-size:12px; font-weight:600; color:var(--meet-sub)}
+  .meet-next-small{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    padding-top:8px; border-top:1px solid rgba(255,255,255,.18);
+    font-size:11.5px; font-weight:600; color:var(--meet-sub); line-height:1.35;
   }
-  .meet{cursor:pointer; justify-content:space-between; transition:transform .08s ease}
-  .meet:active{transform:scale(.99)}
-  .meet-left{display:flex; align-items:center; gap:13px; min-width:0}
+  .meet-next-small b{
+    font-size:10.5px; font-weight:800; color:var(--meet-ink);
+    background:rgba(255,255,255,.18); border-radius:6px; padding:1.5px 6px;
+  }
+  @media (min-width:760px){
+    .meet{padding:15px 18px}
+    .meet-main{font-size:18px}
+    .meet-sub{font-size:13px}
+    .meet-next-small{font-size:12px}
+  }
+  .meet-left{display:flex; align-items:center; gap:12px; min-width:0}
   .meet-edit{
     flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--meet-ink);
     background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28);
@@ -306,6 +318,34 @@
   }
   .ddchip.hot{background:rgba(224,68,63,.13); color:var(--exam)}
   @media (prefers-color-scheme: dark){ .ddchip.hot{background:rgba(255,115,110,.16)} }
+  .split-dash{display:grid; grid-template-columns:1fr; gap:10px}
+  @media (min-width:640px) and (max-width:899px){ .split-dash{grid-template-columns:1fr 1fr} }
+  .kid-col{
+    background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:11px 12px;
+    border-top:3px solid var(--accent);
+  }
+  .kid-col.sj{border-top-color:var(--vac)}
+  .kid-col-h{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px}
+  .kid-col-t{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800; letter-spacing:-.2px}
+  .kid-col.sy .kid-col-t{color:var(--accent-ink)}
+  .kid-col.sj .kid-col-t{color:var(--vac)}
+  .kid-cnt{font-size:11px; font-weight:700; color:var(--muted)}
+  .upitem.clickable{cursor:pointer}
+  .upitem.clickable:active{opacity:.75}
+  .wk-tag{
+    font-size:9.5px; font-weight:800; color:var(--holiday);
+    background:rgba(217,135,0,.14); padding:1px 5px; border-radius:5px; margin-left:4px;
+  }
+  .next-tag{
+    font-size:9.5px; font-weight:800; color:#fff;
+    background:var(--accent); padding:1px 5px; border-radius:5px; margin-left:4px;
+  }
+  .kid-col.sj .next-tag{background:var(--vac)}
+  .preset-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+  .preset-btn{
+    font-size:11.5px; font-weight:700; color:var(--accent-ink);
+    background:var(--accent-soft); border-radius:999px; padding:5px 10px;
+  }
 
   /* ---------- money ---------- */
   .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
@@ -562,14 +602,18 @@
     </div>
     <div class="dday" id="ddayStrip"></div>
     <div class="meet" id="meetBanner" role="button" tabindex="0" aria-label="다음 만남 일정 수정">
-      <div class="meet-left">
-        <span class="meet-ic" aria-hidden="true">🤝</span>
-        <div class="meet-tx">
-          <strong class="meet-main" id="meetMain">이번 주 만남 시간 : 일요일 오후 3시</strong>
-          <span class="meet-sub" id="meetSub">2026년 12월 6일 (일) 15:00</span>
+      <div class="meet-top">
+        <div class="meet-left">
+          <span class="meet-ic" aria-hidden="true">🤝</span>
+          <div class="meet-tx">
+            <span class="meet-kicker">바로 다음 일정</span>
+            <strong class="meet-main" id="meetMain">이번 주 일요일 만남</strong>
+            <span class="meet-sub" id="meetSub"></span>
+          </div>
         </div>
+        <span class="meet-edit">수정</span>
       </div>
-      <span class="meet-edit">수정</span>
+      <div class="meet-next-small" id="meetNextSmall"></div>
     </div>
   </div>
 </header>
@@ -812,7 +856,17 @@
     { label: "서준 졸업식",   start: "2027-02-11", end: "2027-02-11", sub: "2027.2.11(목)", tone: "var(--holiday)" }
   ];
 
-  const MONTHS = ["2026-12", "2027-01", "2027-02"];
+  const BASE_MONTHS = ["2026-12", "2027-01", "2027-02"];
+  function getMonths() {
+    const set = new Set(BASE_MONTHS);
+    const cm = curMonth();
+    if (/^\d{4}-\d{2}$/.test(cm)) set.add(cm);
+    getCustoms().forEach(e => {
+      if (e.start && /^\d{4}-\d{2}/.test(e.start)) set.add(e.start.slice(0, 7));
+      if (e.end && /^\d{4}-\d{2}/.test(e.end)) set.add(e.end.slice(0, 7));
+    });
+    return Array.from(set).sort();
+  }
 
   // 서윤 주간 학원 시간표 — 매주 반복. 시간이 바뀌면 이 배열만 고치면 됩니다.
   const ACADEMY = {
@@ -897,9 +951,10 @@
   const state = { tab: "cal", filter: "all", month: "2026-12", selected: null, moneyKid: "sy", stockKid: "sy" };
 
   function initMonth() {
+    const months = getMonths();
     const m = curMonth();
-    if (MONTHS.indexOf(m) >= 0) state.month = m;
-    else state.month = (m > "2027-02") ? "2027-02" : "2026-12";
+    if (months.indexOf(m) >= 0) state.month = m;
+    else state.month = (m > months[months.length - 1]) ? months[months.length - 1] : months[0];
     const t = todayKey();
     state.selected = (t.slice(0, 7) === state.month) ? t : state.month + "-01";
   }
@@ -958,15 +1013,19 @@
 
   /* ================= 달력 ================= */
   function renderCalendar() {
+    const months = getMonths();
+    if (months.indexOf(state.month) < 0) state.month = months[0];
     const parts = state.month.split("-").map(Number), y = parts[0], m = parts[1];
     $("#calTitle").textContent = y + "년 " + m + "월";
-    $("#monthChips").innerHTML = MONTHS.map(mk => {
+    $("#monthChips").innerHTML = months.map(mk => {
       const mm = Number(mk.split("-")[1]);
-      return '<button class="mchip' + (mk === state.month ? " on" : "") + '" data-month="' + mk + '">' + mm + "월</button>";
+      const yy = Number(mk.split("-")[0]);
+      const label = (yy !== 2026 && mk !== "2027-01" && mk !== "2027-02") ? (String(yy).slice(2) + "." + mm + "월") : (mm + "월");
+      return '<button class="mchip' + (mk === state.month ? " on" : "") + '" data-month="' + mk + '">' + label + "</button>";
     }).join("");
-    const i = MONTHS.indexOf(state.month);
+    const i = months.indexOf(state.month);
     $("#prevMonth").disabled = i <= 0;
-    $("#nextMonth").disabled = i >= MONTHS.length - 1;
+    $("#nextMonth").disabled = i >= months.length - 1;
 
     const firstDow = new Date(y, m - 1, 1).getDay();
     const days = new Date(y, m, 0).getDate();
@@ -1042,33 +1101,52 @@
     $("#addEventBtn").onclick = () => openEventForm(k);
   }
 
+  function isWeekendDate(k) {
+    const dow = parseKey(k).getDay();
+    return dow === 0 || dow === 6;
+  }
+
   function renderUpcoming() {
     const t = todayKey();
-    const all = getAllEvents().filter(e => matchFilter(e, state.filter));
-    const up = all.filter(e => e.end >= t).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0)).slice(0, 10);
-    const past = all.filter(e => e.end < t).sort((a, b) => (a.end < b.end ? 1 : -1)).slice(0, 6);
-    const itemHTML = (ev) => {
-      const info = ddayInfo(ev);
-      const hot = !info.done && (info.main === "D-DAY" || (info.main.indexOf("D-") === 0 && Number(info.main.slice(2)) <= 7));
-      return '<li class="upitem">' +
-        '<div class="update">' + dayLabel(ev.start, false).split(".")[0] + "월<b>" + dayLabel(ev.start, false).split(".")[1] + "일</b></div>" +
-        '<div class="upbody">' +
-          '<div class="uptitle">' + esc(ev.title) + "</div>" +
-          '<div class="upmeta">' + esc(KIDS[ev.kid].name) + (ev.end !== ev.start ? " · " + esc(rangeText(ev)) : "") + "</div>" +
+    const all = getAllEvents();
+    const renderCol = (kidKey, title, clsName) => {
+      const list = all.filter(e => (e.kid === kidKey || e.kid === "all") && e.end >= t)
+        .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : (a.custom === b.custom ? 0 : a.custom ? -1 : 1)));
+      const rowsHTML = list.map((ev, idx) => {
+        const info = ddayInfo(ev);
+        const hot = !info.done && (info.main === "D-DAY" || (info.main.indexOf("D-") === 0 && Number(info.main.slice(2)) <= 7));
+        const wk = isWeekendDate(ev.start) || (ev.end !== ev.start && isWeekendDate(ev.end));
+        return '<li class="upitem clickable" data-jump-date="' + esc(ev.start) + '">' +
+          '<div class="update">' + dayLabel(ev.start, false).split(".")[0] + "월<b>" + dayLabel(ev.start, false).split(".")[1] + "일</b></div>" +
+          '<div class="upbody">' +
+            '<div class="uptitle">' + esc(ev.title) +
+              (idx === 0 ? '<span class="next-tag">바로 다음</span>' : "") +
+              (wk ? '<span class="wk-tag">주말</span>' : "") +
+              (ev.custom ? '<span class="tagmine" style="margin-left:4px">내 일정</span>' : "") +
+            "</div>" +
+            '<div class="upmeta">' + (ev.kid === "all" ? "공통 · " : "") + esc(rangeText(ev)) + " · " + (CATS[ev.cat] ? CATS[ev.cat].label : "개인") + "</div>" +
+          "</div>" +
+          (ev.custom ? '<button type="button" class="del" data-del-ev="' + esc(ev.id) + '" aria-label="일정 삭제">✕</button>' : "") +
+          '<span class="ddchip' + (hot ? " hot" : "") + '">' + info.main + "</span>" +
+          "</li>";
+      }).join("");
+      return '<div class="kid-col ' + clsName + '">' +
+        '<div class="kid-col-h">' +
+          '<div class="kid-col-t">' + title + ' <span class="kid-cnt">' + list.length + '건</span></div>' +
+          '<button type="button" class="mini-btn" data-add-kid="' + kidKey + '">+ 추가</button>' +
         "</div>" +
-        '<span class="ddchip' + (hot ? " hot" : "") + '">' + info.main + "</span>" +
-        "</li>";
+        (rowsHTML ? '<ul class="uplist">' + rowsHTML + "</ul>" : '<div class="empty small">예정된 일정이 없습니다.</div>') +
+      "</div>";
     };
-    let html = '<div class="card-h"><h2>다가오는 일정</h2><span class="sub">' + (state.filter === "all" ? "전체" : KIDS[state.filter].name) + "</span></div>";
-    if (up.length) html += '<ul class="uplist">' + up.map(itemHTML).join("") + "</ul>";
-    else if (past.length) {
-      html += '<div class="empty small">앞으로 예정된 일정이 없습니다.</div>' +
-        '<div class="card-h" style="margin-top:4px"><h2 style="font-size:13px">지난 일정</h2></div>' +
-        '<ul class="uplist">' + past.map(itemHTML).join("") + "</ul>";
-    } else {
-      html += '<div class="empty small">표시할 일정이 없습니다.</div>';
-    }
-    $("#upcoming").innerHTML = html;
+
+    let cols = "";
+    if (state.filter === "sy") cols = renderCol("sy", "👧 서윤 일정", "sy");
+    else if (state.filter === "sj") cols = renderCol("sj", "👦 서준 일정", "sj");
+    else cols = renderCol("sy", "👧 서윤 일정", "sy") + renderCol("sj", "👦 서준 일정", "sj");
+
+    $("#upcoming").innerHTML =
+      '<div class="card-h"><h2>서윤·서준 일정 대시보드</h2><span class="sub">날짜 누르면 달력 이동</span></div>' +
+      '<div class="split-dash">' + cols + "</div>";
   }
 
   /* ================= 모달 ================= */
@@ -1111,63 +1189,148 @@
   }
 
   /* ================= 일정 추가 ================= */
-  function openEventForm(dateKey) {
+  function openEventForm(dateKey, presetKid) {
     const dk = dateKey || state.selected || todayKey();
-    const preKid = state.filter === "all" ? "sy" : state.filter;
+    const preKid = presetKid || (state.filter === "all" ? "sy" : state.filter);
     let kid = preKid, cat = "personal";
     openSheet("일정 추가",
-      '<label class="field"><span>아이</span>' +
-        segHTML("fKid", [{ v: "sy", label: "서윤" }, { v: "sj", label: "서준" }, { v: "all", label: "공통" }], kid) + "</label>" +
+      '<div class="field"><span>아이</span>' +
+        segHTML("fKid", [{ v: "sy", label: "서윤" }, { v: "sj", label: "서준" }, { v: "all", label: "공통" }], kid) + "</div>" +
       '<label class="field"><span>날짜</span><input type="date" id="fDate" value="' + dk + '"></label>' +
-      '<label class="field"><span>제목</span><input type="text" id="fTitle" maxlength="40" placeholder="예: 수학 학원 보강" autocomplete="off"></label>' +
-      '<label class="field"><span>구분</span>' +
-        segHTML("fCat", [{ v: "exam", label: "시험" }, { v: "vac", label: "방학" }, { v: "school", label: "학교" }, { v: "academy", label: "학원" }, { v: "personal", label: "개인" }], cat) + "</label>" +
+      '<label class="field"><span>제목</span><input type="text" id="fTitle" maxlength="40" placeholder="예: 수학 학원 보강 · 주말 가족 식사" autocomplete="off"></label>' +
+      '<div class="field"><span>구분</span>' +
+        segHTML("fCat", [{ v: "exam", label: "시험" }, { v: "vac", label: "방학" }, { v: "school", label: "학교" }, { v: "academy", label: "학원" }, { v: "personal", label: "개인" }], cat) + "</div>" +
       '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="fSave">저장</button></div>',
       (b) => {
         bindSeg(b, "fKid", v => { kid = v; });
         bindSeg(b, "fCat", v => { cat = v; });
-        $("#fTitle", b).focus();
-        $("#fSave", b).onclick = () => {
-          const title = $("#fTitle", b).value.trim();
-          const date = $("#fDate", b).value;
-          if (!title) { $("#fTitle", b).focus(); $("#fTitle", b).style.outline = "2px solid var(--exam)"; return; }
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $("#fDate", b).style.outline = "2px solid var(--exam)"; return; }
+        const titleEl = $("#fTitle", b);
+        const dateEl = $("#fDate", b);
+        titleEl.focus();
+        const doSave = () => {
+          const title = titleEl.value.trim();
+          const date = dateEl.value;
+          if (!title) { titleEl.focus(); titleEl.style.outline = "2px solid var(--exam)"; return; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { dateEl.focus(); dateEl.style.outline = "2px solid var(--exam)"; return; }
           const list = getCustoms();
           list.push({ id: uid(), kid: kid, start: date, end: date, title: title, cat: cat });
           setCustoms(list);
+          if (state.filter !== "all" && kid !== "all" && state.filter !== kid) {
+            state.filter = "all";
+            $$("#kidFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === "all"));
+          }
           state.selected = date;
-          if (MONTHS.indexOf(date.slice(0, 7)) >= 0) state.month = date.slice(0, 7);
+          state.month = date.slice(0, 7);
           closeSheet();
           renderAll();
         };
+        $("#fSave", b).onclick = doSave;
+        titleEl.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doSave(); } });
       });
   }
 
-  /* ================= 다음 일정 (상단 배너 & 자유 메모) ================= */
-  const DEFAULT_MEET = { main: "이번 주 만남 시간 : 일요일 오후 3시", sub: "2026년 12월 6일 (일) 15:00" };
+  /* ================= 바로 다음 일정 & 다음 일정 (주말 단위 고려) ================= */
+  function nextWeekendDate(weeksAhead, targetDow) {
+    const now = new Date();
+    const curDow = now.getDay();
+    let diff = targetDow - curDow;
+    if (diff < 0) diff += 7;
+    diff += weeksAhead * 7;
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    return toKey(d);
+  }
+  function formatKoreanDate(k) {
+    const d = parseKey(k);
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+  }
+  function getDefaultWeekendMeet() {
+    const sun = nextWeekendDate(0, 0);
+    const sat = nextWeekendDate(0, 6);
+    const d = parseKey(sun);
+    const isToday = sun === todayKey();
+    return {
+      date: sun,
+      main: (isToday ? "오늘 일요일 만남 (오후 3시)" : "이번 주말 만남 · " + (d.getMonth() + 1) + "/" + d.getDate() + "(일) 오후 3시"),
+      sub: formatKoreanDate(sun) + " 15:00 · 토(" + dayLabel(sat, false) + ") 가능",
+      auto: true
+    };
+  }
   function getMeet() {
     const m = lsGet(K_MEET, null);
-    return (m && typeof m.main === "string") ? m : DEFAULT_MEET;
+    const t = todayKey();
+    if (m && typeof m.main === "string") {
+      if (m.date && /^\d{4}-\d{2}-\d{2}$/.test(m.date)) {
+        if (m.date >= t) return m;
+        return getDefaultWeekendMeet();
+      }
+      if (m.main.indexOf("12월 6일") < 0 && (!m.sub || m.sub.indexOf("12월 6일") < 0)) return m;
+    }
+    return getDefaultWeekendMeet();
   }
   function renderMeet() {
     const m = getMeet();
-    $("#meetMain").textContent = m.main || "다음 만남 일정을 입력해 주세요";
-    $("#meetSub").textContent = m.sub || "";
-    $("#meetSub").style.display = m.sub ? "" : "none";
+    const t = todayKey();
+    let subText = m.sub || "";
+    if (m.date && m.date >= t) {
+      const dd = diffDays(m.date, t);
+      const ddStr = dd === 0 ? "D-DAY" : "D-" + dd;
+      if (subText.indexOf("D-") < 0) subText = (subText ? subText + " · " : "") + ddStr;
+    }
+    $("#meetMain").textContent = m.main || "바로 다음 일정을 입력해 주세요";
+    $("#meetSub").textContent = subText;
+    $("#meetSub").style.display = subText ? "" : "none";
+
+    // 작은 크기로 다음 일정 (바로 다음 일정 이후 이어지는 일정 + 다음 주말)
+    const up = getAllEvents().filter(e => e.end >= t && (!m.date || e.start !== m.date || e.title !== m.main))
+      .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+    const parts = [];
+    up.slice(0, 2).forEach(ev => {
+      parts.push(dayLabel(ev.start, true) + " " + KIDS[ev.kid].name + " " + ev.title);
+    });
+    const nextSun = nextWeekendDate(1, 0);
+    if (!m.date || nextSun > m.date) {
+      parts.push("다음 주말 " + dayLabel(nextSun, true));
+    }
+    const nextBox = $("#meetNextSmall");
+    if (nextBox) {
+      nextBox.innerHTML = parts.length
+        ? '<b>다음 일정</b> <span>' + parts.map(esc).join(" · ") + "</span>"
+        : '<b>다음 일정</b> <span>예정된 다음 일정이 없습니다</span>';
+    }
   }
   function openMeetForm() {
     const m = getMeet();
-    openSheet("다음 일정 수정",
-      '<label class="field"><span>제목</span><input type="text" id="mMain" maxlength="60" value="' + esc(m.main) + '" placeholder="예: 다음 만남 : 토요일 오후 2시"></label>' +
-      '<label class="field"><span>일시·메모 (선택)</span><input type="text" id="mSub" maxlength="80" value="' + esc(m.sub) + '" placeholder="예: 2026년 12월 13일 (일) 15:00 · 공릉"></label>' +
+    const thisSat = nextWeekendDate(0, 6);
+    const thisSun = nextWeekendDate(0, 0);
+    const nextSat = nextWeekendDate(1, 6);
+    const nextSun = nextWeekendDate(1, 0);
+    openSheet("바로 다음 일정 수정",
+      '<div class="preset-row">' +
+        '<button type="button" class="preset-btn" data-wk="' + thisSat + '|토요일 만남 · ' + dayLabel(thisSat, false) + '(토)">이번 주 토</button>' +
+        '<button type="button" class="preset-btn" data-wk="' + thisSun + '|일요일 만남 · ' + dayLabel(thisSun, false) + '(일) 오후 3시">이번 주 일</button>' +
+        '<button type="button" class="preset-btn" data-wk="' + nextSat + '|다음 주 토요일 만남 · ' + dayLabel(nextSat, false) + '(토)">다음 주 토</button>' +
+        '<button type="button" class="preset-btn" data-wk="' + nextSun + '|다음 주 일요일 만남 · ' + dayLabel(nextSun, false) + '(일) 오후 3시">다음 주 일</button>' +
+      "</div>" +
+      '<label class="field"><span>날짜</span><input type="date" id="mDate" value="' + esc(m.date || thisSun) + '"></label>' +
+      '<label class="field"><span>제목</span><input type="text" id="mMain" maxlength="60" value="' + esc(m.main) + '" placeholder="예: 이번 주말 만남 : 일요일 오후 3시"></label>' +
+      '<label class="field"><span>일시·메모 (선택)</span><input type="text" id="mSub" maxlength="80" value="' + esc(m.sub) + '" placeholder="예: 15:00 · 공릉"></label>' +
       '<div class="modal-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="mSave">저장</button></div>',
       (b) => {
+        $$("[data-wk]", b).forEach(btn => {
+          btn.onclick = () => {
+            const p = btn.dataset.wk.split("|");
+            $("#mDate", b).value = p[0];
+            $("#mMain", b).value = p[1];
+            $("#mSub", b).value = formatKoreanDate(p[0]);
+          };
+        });
         $("#mMain", b).focus();
         $("#mSave", b).onclick = () => {
+          const date = $("#mDate", b).value;
           const main = $("#mMain", b).value.trim();
           const sub = $("#mSub", b).value.trim();
           if (!main) { $("#mMain", b).focus(); $("#mMain", b).style.outline = "2px solid var(--exam)"; return; }
-          lsSet(K_MEET, { main: main, sub: sub });
+          lsSet(K_MEET, { date: date || "", main: main, sub: sub });
           closeSheet();
           renderMeet();
         };
@@ -1740,13 +1903,41 @@
   });
 
   $("#prevMonth").onclick = () => {
-    const i = MONTHS.indexOf(state.month);
-    if (i > 0) { state.month = MONTHS[i - 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
+    const months = getMonths();
+    const i = months.indexOf(state.month);
+    if (i > 0) { state.month = months[i - 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
   };
   $("#nextMonth").onclick = () => {
-    const i = MONTHS.indexOf(state.month);
-    if (i < MONTHS.length - 1) { state.month = MONTHS[i + 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
+    const months = getMonths();
+    const i = months.indexOf(state.month);
+    if (i < months.length - 1) { state.month = months[i + 1]; if (state.selected.slice(0, 7) !== state.month) state.selected = state.month + "-01"; renderCalendar(); renderDayPanel(); }
   };
+
+  $("#upcoming").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-ev]");
+    if (del) {
+      e.stopPropagation();
+      const id = del.dataset.delEv;
+      confirmBox("이 일정을 삭제할까요? 삭제한 일정은 되돌릴 수 없습니다.", () => {
+        setCustoms(getCustoms().filter(x => x.id !== id));
+        renderAll();
+      });
+      return;
+    }
+    const addBtn = e.target.closest("[data-add-kid]");
+    if (addBtn) {
+      openEventForm(state.selected, addBtn.dataset.addKid);
+      return;
+    }
+    const jump = e.target.closest("[data-jump-date]");
+    if (jump) {
+      const dk = jump.dataset.jumpDate;
+      state.selected = dk;
+      state.month = dk.slice(0, 7);
+      renderCalendar();
+      renderDayPanel();
+    }
+  });
 
   $("#dayPanel").addEventListener("click", (e) => {
     const del = e.target.closest("[data-del-ev]");
