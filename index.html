@@ -272,6 +272,11 @@
   @media (prefers-color-scheme: dark){ .tagaca{background:rgba(92,200,245,.16)} }
   .evitem.aca{border-left:3px solid var(--academy)}
 
+  /* ---------- 서준 학원 시간표 (서윤 카드와 같은 톤, 오늘 강조만 서준 컬러) ---------- */
+  .aca-card.sj .aca-tile.on{border-color:var(--vac); background:rgba(15,157,138,.09); box-shadow:inset 0 0 0 1px var(--vac)}
+  .aca-card.sj .aca-tile .d .now{background:var(--vac)}
+  @media (prefers-color-scheme: dark){ .aca-card.sj .aca-tile.on{background:rgba(61,214,191,.13)} }
+
   /* ---------- day panel ---------- */
   .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px}
   .panel-head h2{font-size:16px; font-weight:800; letter-spacing:-.3px}
@@ -630,6 +635,14 @@
       <div class="aca-sum" id="acaSum"></div>
       <div class="aca-week" id="acaWeek"></div>
     </div>
+    <div class="card aca-card sj">
+      <div class="card-h">
+        <h2>🏫 서준 학원 시간표</h2>
+        <span class="sub">월~금 · 매주 반복</span>
+      </div>
+      <div class="aca-sum" id="acaSumSj"></div>
+      <div class="aca-week" id="acaWeekSj"></div>
+    </div>
     <div class="cal-layout">
       <div>
         <div class="card cal-card">
@@ -879,7 +892,18 @@
       { dow: 5, subject: "수학", from: "20:00", to: "22:00" }
     ]
   };
-  const ACA_COLOR = { "영어": "var(--accent)", "수학": "var(--school)" };
+  // 서준 주간 학원 시간표 — 매주 반복. 시간이 바뀌면 이 배열만 고치면 됩니다.
+  const ACADEMY_SJ = {
+    kid: "sj",
+    items: [
+      { dow: 1, subject: "수학학원", from: "16:00", to: "18:00" },
+      { dow: 2, subject: "수학학원", from: "16:00", to: "18:00" },
+      { dow: 3, subject: "수학학원", from: "16:00", to: "18:00" },
+      { dow: 4, subject: "지혜의숲", from: "15:30", to: "17:30" },
+      { dow: 5, subject: "수학학원", from: "16:00", to: "18:00" }
+    ]
+  };
+  const ACA_COLOR = { "영어": "var(--accent)", "수학": "var(--school)", "수학학원": "var(--school)", "지혜의숲": "var(--vac)" };
 
   // 기말고사 범위·기출 데이터 — downloads/seoyoon-finals-2026-2 의 문항과 같습니다.
   /*EXAM_DATA_START*/
@@ -980,11 +1004,10 @@
   }
 
   /* ================= 학원 시간표 ================= */
-  function renderAcademy() {
-    const sumBox = $("#acaSum"), weekBox = $("#acaWeek");
+  function renderAcademyCard(sched, sumBox, weekBox) {
     if (!sumBox || !weekBox) return;
     const groups = [];
-    ACADEMY.items.forEach(it => {
+    sched.items.forEach(it => {
       const key = it.subject + "|" + it.from + "|" + it.to;
       let g = null;
       groups.forEach(x => { if (x.key === key) g = x; });
@@ -998,7 +1021,7 @@
     ).join("");
     const todayDow = new Date().getDay();
     weekBox.innerHTML = [1, 2, 3, 4, 5].map(d => {
-      const it = ACADEMY.items.filter(x => x.dow === d)[0];
+      const it = sched.items.filter(x => x.dow === d)[0];
       if (!it) {
         return '<div class="aca-tile off"><span class="d">' + WD[d] + '</span><span class="s">–</span><span class="t">학원 없음</span></div>';
       }
@@ -1009,6 +1032,10 @@
         '<span class="t">' + it.from + "<br><em>~" + it.to + "</em></span>" +
         "</div>";
     }).join("");
+  }
+  function renderAcademy() {
+    renderAcademyCard(ACADEMY, $("#acaSum"), $("#acaWeek"));
+    renderAcademyCard(ACADEMY_SJ, $("#acaSumSj"), $("#acaWeekSj"));
   }
 
   /* ================= 달력 ================= */
